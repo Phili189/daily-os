@@ -1,0 +1,15 @@
+# Local secrets & credentials — NEVER commit!
+mcp/fitbit_credentials.json
+mcp/fitbit_tokens.json
+mcp/garmin_credentials.json
+icloud_credentials.json
+github_config.json
+.env
+*.env
+
+# Local runtime logs & Python caches
+autostart.log
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/__pycache__/
