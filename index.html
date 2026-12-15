@@ -1282,254 +1282,448 @@ let LIVE_FITBIT = {
       // 4. COMPLETE STUDY PLAN DATA (WiSe 26/27 · Frankfurt UAS Bauingenieurwesen)
       // =====================================================================
       const SUBJ_META = {
-        Baustatik:  { color: 'var(--c-statik)', code: 'H 1', prio: 'Stufe 1 · Anker' },
-        Geotechnik: { color: 'var(--c-geo)', code: 'H 3.2', prio: 'Stufe 2 · Schema-F' },
-        Baubetrieb: { color: 'var(--c-baubetrieb)', code: 'H 4.2', prio: 'Stufe 2 · Schema-F' },
-        Stahlbau:   { color: 'var(--c-stahl)', code: 'H 7a', prio: 'Stufe 1 · Anker' },
-        Holzbau:    { color: 'var(--c-holz)', code: 'H 7b', prio: 'Stufe 1 · Anker' },
-        Wasser:     { color: 'var(--c-wasser)', code: 'H 6.2', prio: 'Stufe 3 · Sprint Jan' },
-        Verkehr:    { color: 'var(--c-verkehr)', code: 'H 5.2', prio: 'Stufe 3 · Sprint Jan' },
+        Baustatik:  { color: 'var(--c-statik)', code: 'H 1', prio: 'Block B · 23.02.' },
+        Geotechnik: { color: 'var(--c-geo)', code: 'H 3.2', prio: 'Block B · 22.02.' },
+        Baubetrieb: { color: 'var(--c-baubetrieb)', code: 'H 4.2', prio: 'Block A · 05.02.' },
+        Stahlbau:   { color: 'var(--c-stahl)', code: 'H 7a', prio: 'Block B · 25.02.' },
+        Holzbau:    { color: 'var(--c-holz)', code: 'H 7b', prio: 'Block B · 18.02.' },
+        Wasser:     { color: 'var(--c-wasser)', code: 'H 6.2', prio: 'Block A · 02.02.' },
+        Verkehr:    { color: 'var(--c-verkehr)', code: 'H 5.2', prio: 'Block A · 10.02.' },
         Puffer:     { color: 'var(--c-puffer)', code: 'Orga', prio: 'Puffer & Orga' }
       };
 
+      const EXAMS = [
+        { id: 'ex_wa', subj: 'Wasser', code: 'H 6.2', nr: '1628', name: 'Wasserwirtschaft 2', date: '2027-02-02', dateLabel: 'Di, 02.02.2027', time: '08:30–10:30', dur: '120 Min.', block: 'Block A', regUntil: '19.01.2027', dropUntil: '28.01.2027', note: 'OPEN BOOK (Ordner erlaubt!) · 40+40+40 P.' },
+        { id: 'ex_bb', subj: 'Baubetrieb', code: 'H 4.2', nr: '1428', name: 'Baubetrieb 2', date: '2027-02-05', dateLabel: 'Fr, 05.02.2027', time: '08:30–10:30', dur: '120 Min.', block: 'Block A', regUntil: '22.01.2027', dropUntil: '31.01.2027', note: '3 Tage nach Wasser · Formblatt + Netzplan' },
+        { id: 'ex_vk', subj: 'Verkehr', code: 'H 5.2', nr: '1528', name: 'Verkehrswesen 2', date: '2027-02-10', dateLabel: 'Mi, 10.02.2027', time: '08:30–10:30', dur: '120 Min.', block: 'Block A', regUntil: '27.01.2027', dropUntil: '05.02.2027', note: '5 Tage nach Baubetrieb · Fragenkatalog + RStO' },
+        { id: 'ex_hb', subj: 'Holzbau', code: 'H 7b', nr: '1718', name: 'Holzbau (Teilklausur)', date: '2027-02-18', dateLabel: 'Do, 18.02.2027', time: '08:30–10:00', dur: '90 Min.', block: 'Block B', regUntil: '04.02.2027', dropUntil: '13.02.2027', note: '8 Tage Vorlauf nach Block A · EC 5' },
+        { id: 'ex_geo', subj: 'Geotechnik', code: 'H 3.2', nr: '1328', name: 'Geotechnik 2', date: '2027-02-22', dateLabel: 'Mo, 22.02.2027', time: '11:30–13:30', dur: '120 Min.', block: 'Block B', regUntil: '08.02.2027', dropUntil: '17.02.2027', note: 'Parallel mit Baustatik vorbereiten!' },
+        { id: 'ex_bs', subj: 'Baustatik', code: 'H 1', nr: '1108', name: 'Baustatik', date: '2027-02-23', dateLabel: 'Di, 23.02.2027', time: '08:30–10:30', dur: '120 Min.', block: 'Block B', regUntil: '09.02.2027', dropUntil: '18.02.2027', note: '⚠️ 0 Tage Pause nach Geo 2! Stoff schon bis Mitte Feb festziehen!' },
+        { id: 'ex_st', subj: 'Stahlbau', code: 'H 7a', nr: '1717', name: 'Stahlbau (Teilklausur)', date: '2027-02-25', dateLabel: 'Do, 25.02.2027', time: '11:30–13:00', dur: '90 Min.', block: 'Block B', regUntil: '11.02.2027', dropUntil: '20.02.2027', note: 'Finale Klausur · 2 Tage Sprint nach Baustatik' }
+      ];
+
       const STUDY_WEEKS = [
         {
-          id: 'pre_china', short: 'Vor China', dates: '25.–26. Nov', tag: '2 Tage vor Abflug',
-          focus: 'Statik-PVL sicher abgeben, Offline-Material aufs iPad ziehen & entspannt in den Flieger steigen',
+          id: 'kw51', short: 'KW 51', dates: '15.–20. Dez', tag: 'PVL 2 & Jahreswechsel-Start',
+          focus: 'Realistisches Tempo (max. 1 Block an Uni-Tagen, max. 2 an freien Tagen): PVL 2 abgeben + Geo 2 & Baubetrieb abräumen',
           days: [
-            { iso: '2026-11-25', day: 'Mittwoch (25.11.)', mode: 'Uni + PVL-Abgabe', uni: '08:30–13:30 · Stahlbau & Holzbau',
+            { iso: '2026-12-15', day: 'Heute · Di (15.12.)', mode: 'Uni + 1 Fokus-Block (PVL 2)', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
               blocks: [
-                { id: 'pc_mi1', subj: 'Baustatik', dur: '30 Min.', durMin: 30, title: 'Statik-PVL final abgeben & Bestätigung sichern', detail: 'Wichtigster Haken: Prüfungszulassung für Februar ist damit zu 100 % eingetütet!', steps: ['PDF prüfen', 'Upload absenden', 'Bestätigung sichern'] },
-                { id: 'pc_mi2', subj: 'Puffer', dur: '45 Min.', durMin: 45, title: 'Offline-Paket für Flug & Reise aufs iPad laden', detail: 'Baubetrieb_2_Selbstlernbuch, Merkblatt Holz, Lernbuch 3 & 4 + aktuelle Folien', steps: ['Lernbücher laden', 'Folien sichern', 'Kurz checken'] }
+                { id: 'w51_di1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'PVL 2 Einstieg: Kochrezept 3 (Polplan/PdvV) + Seite 1 (Fragen 1–4)', detail: 'Erst 30 Min. Pause mit Timer nach der Uni, dann 90 Min. Fokus. Offene Fragen sichern wir für Abgabe + 1:1 Nachholung am 22.12.', fileHint: 'Kochrezept_3_PdvV_Polplan.pdf', steps: ['Kochrezept 3 lesen (25\')', 'Seite 1 rechnen (45\')', 'Abgabe-Stand prüfen (20\')'] }
               ]
             },
-            { iso: '2026-11-26', day: 'Donnerstag (26.11.)', mode: 'Uni-frei · Vor Abflug', uni: null,
+            { iso: '2026-12-16', day: 'Mittwoch (16.12.) · Frist PVL 2', mode: 'Uni + 1 Fokus-Block (Abgabe)', uni: '08:30–13:30 · Stahlbau & Holzbau',
               blocks: [
-                { id: 'pc_do1', subj: 'Baustatik', dur: '75 Min.', durMin: 75, title: 'Lernbuch 3 (Rahmen) Kap. 1–4 einmal selbst verstehen', detail: 'Ohne Abgabedruck die Grundlogik von Gelenken & Pendelstäben anschauen', steps: ['Kap. 1–2 lesen (20\')', '1 Rahmen skizzieren (35\')', 'Merksatz notieren (20\')'] },
-                { id: 'pc_do2', subj: 'Holzbau', dur: '60 Min.', durMin: 60, title: 'Merkblatt Holz (S. 1–2): NKL, KLED, k_mod & f_d', detail: 'Kompakter Einstieg – leicht verdaulich vor dem Flug', steps: ['NKL & KLED (15\')', 'k_mod Tabelle (25\')', '1 f_d Beispiel (20\')'] },
-                { id: 'pc_do3', subj: 'Puffer', dur: '45 Min.', durMin: 45, title: 'Wasser-Folien sichern & sauber packen', detail: 'campUAS-Folien ablegen, dann Kopf frei für China!', steps: ['Folien laden', 'Ordner prüfen', 'Kopf frei'] }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'china', short: 'China', dates: '27. Nov–06. Dez', tag: '10 Tage Reise · KEINE Pflicht!',
-          focus: 'Null Pflichtdruck! Der Plan ab 07.12. funktioniert komplett auch mit 0 Stunden in China – alles hier ist reines Bonusmenü',
-          days: [
-            { iso: '2026-11-27', day: 'Flug & Transit (Optional)', mode: 'Ohne Taschenrechner lesbar', uni: null,
-              blocks: [
-                { id: 'ch_1', subj: 'Baubetrieb', dur: 'Bonus · 60 Min.', durMin: 60, title: 'Selbstlernbuch Kap. 1–3 einfach wie ein Buch lesen', detail: 'Endsummenkalkulation, BGL-Zeitbasen & Netzplan-Regeln verstehen' },
-                { id: 'ch_2', subj: 'Baustatik', dur: 'Bonus · 60 Min.', durMin: 60, title: 'Lernbuch 3 (Rahmen) & Lernbuch 4 (KGV) durchblättern', detail: 'Nur Konzepte & Skizzen ansehen – noch nichts hart rechnen' }
+                { id: 'w51_mi1', subj: 'Baustatik', dur: '75 Min.', durMin: 75, title: 'Baustatik PVL 2 fristgerecht abgeben (16.12.)', detail: 'Formale Zulassung sichern – restliche Systeme rechnen wir am Di 22.12. 1:1 in Ruhe nach!', fileHint: 'Kochrezept_3_PdvV_Polplan.pdf', steps: ['Rest-Felder prüfen (25\')', 'In Moodle testen (30\')', 'Abgabe absenden (20\')'] }
               ]
             },
-            { iso: '2026-12-01', day: 'Ruhige Momente (Optional)', mode: 'Nur wenn wirklich Lust da ist', uni: null,
+            { iso: '2026-12-17', day: 'Donnerstag (17.12.)', mode: 'Uni-frei · 2 Blöcke (90\' + 90\')', uni: null,
               blocks: [
-                { id: 'ch_3', subj: 'Holzbau', dur: 'Bonus · 45 Min.', durMin: 45, title: 'Merkblatt Holz & Beispielklausur überfliegen', detail: 'Begriffe (Stirnversatz, Querdruck, k_c) vertraut machen' },
-                { id: 'ch_4', subj: 'Verkehr', dur: 'Bonus · 30 Min.', durMin: 30, title: 'Fragen.pdf & Vorlesungsfolien locker anschauen', detail: 'Ansonsten: Reise genießen und Akku für Dezember tanken!' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'kw50', short: 'KW 50', dates: '07.–13. Dez', tag: 'Wiedereinstieg nach China',
-          focus: 'Ruhig aus dem Jetlag kommen, Baustatik (Rahmen + KGV) selbst knacken & Baubetrieb-Formblatt aufholen',
-          days: [
-            { iso: '2026-12-07', day: 'Montag (07.12.)', mode: 'Uni · Jetlag-freundlich', uni: '08:30–11:45 · Vorlesung Verkehr 2',
-              blocks: [
-                { id: 'w50_mo1', subj: 'Verkehr', dur: '45 Min.', durMin: 45, title: 'Verpassten Termin (30.11.) kurz nachziehen', detail: 'Folien abheften und 5 Kernpunkte notieren' },
-                { id: 'w50_mo2', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Baugrube Teil 1: Aktiver & passiver Erddruck', detail: 'Letztes offenes Geo-Thema starten: e_ah, e_ph & Wasserdruck' }
+                { id: 'w51_do1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'HÜ 3 (Sigma_v MIT Hinweisen) fertig + HÜ 4 (M_pl) Einstieg', detail: 'Knüpft direkt an deine fertigen HÜ 1 & 2 an', fileHint: '03_HU3_Vergleichsspannung_MIT_Hinweisen.pdf', steps: ['HÜ 3 Aufg. 1 (30\')', 'HÜ 3 Rest (30\')', 'HÜ 4 M_pl ansehen (30\')'] },
+                { id: 'w51_do2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Übungsklausur 1 Rest: Aufg. 2 (Wissen) & Aufg. 3 (Netzplan)', detail: 'Aufg. 1 ist schon komplett – jetzt Aufg. 2 & 3 für Block A sichern!', fileHint: '01_Baubetrieb_2_Durchgang1_MIT_Hinweisen.pdf', steps: ['Wissen Aufg. 2 (25\')', '4-Knoten-Netzplan (45\')', 'Musterlösung checken (20\')'] }
               ]
             },
-            { iso: '2026-12-08', day: 'Dienstag (08.12.)', mode: 'Uni + Zuhause', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
+            { iso: '2026-12-18', day: 'Freitag (18.12.)', mode: 'Uni-frei · 2 Blöcke (90\' + 90\')', uni: null,
               blocks: [
-                { id: 'w50_di1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: '1. komplettes Kalkulations-Formblatt händisch rechnen', detail: 'EKT (h/ME!) → Angebotssumme → Kalkulationslohn & EP/GP' },
-                { id: 'w50_di2', subj: 'Wasser', dur: '60 Min.', durMin: 60, title: 'campUAS-Sync aller 3 Units nach China', detail: 'Neue Folien von Welker, Sonnenburg & Nichler ordnen' }
+                { id: 'w51_fr1', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Baugrube Teil 1: Aktiver & passiver Erddruck + Wasserdruck', detail: 'Letztes offenes Thema in Geo 2 ruhig erarbeiten', fileHint: 'Kochanleitung_Geo2_Klausurniveau.pdf', steps: ['e_ah / e_ph Formel (25\')', 'Wasserdruck-Beispiel (40\')', 'Spickzettel ergänzen (25\')'] },
+                { id: 'w51_fr2', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Merkblatt Holz S. 1–2 + Sparren (WiSe 19/20 Aufg. 1–2)', detail: 'NKL, KLED, k_mod, f_d + geneigter Sparren', fileHint: 'Merkblatt Holz.pdf', steps: ['Merkblatt S. 1–2 (25\')', 'f_d berechnen (25\')', 'Sparren Aufg. 1–2 (40\')'] }
               ]
             },
-            { iso: '2026-12-09', day: 'Mittwoch (09.12.)', mode: 'Uni + Zuhause', uni: '08:30–13:30 · Stahlbau & Holzbau',
+            { iso: '2026-12-19', day: 'Samstag (19.12.)', mode: '1 ruhiger Block (So 20.12. frei!)', uni: null,
               blocks: [
-                { id: 'w50_mi1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Hörsaalübungen 1–3 selbstständig nachrechnen', detail: 'Elastische Spannungen & Vergleichsspannung sigma_v' },
-                { id: 'w50_mi2', subj: 'Holzbau', dur: '60 Min.', durMin: 60, title: 'Schnee-/Windlast & Schnittgrößen am schrägen Sparren', detail: 'Klausur WiSe 19/20 Aufg. 1–2 rechnen' }
-              ]
-            },
-            { iso: '2026-12-10', day: 'Donnerstag (10.12.)', mode: 'Uni-frei · Baustatik-Basis', uni: null,
-              blocks: [
-                { id: 'w50_do1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'PVL Aufgabe 3 (Rahmen & Pendelstab) SELBST rechnen', detail: 'Mit Lernbuch 3 komplett durchziehen, bis es wirklich klickt' },
-                { id: 'w50_do2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Lernbuch 4 (KGV): Grundsystem, M_0, M_1 & Koppeltafel', detail: 'Wichtigster Rechenweg der Klausur (~48 % der Punkte!)' },
-                { id: 'w50_do3', subj: 'Holzbau', dur: '75 Min.', durMin: 75, title: 'Bauteilnachweise: Biegung, Druck, Schub & Querdruck', detail: 'An Klausur SS 21 Schritt für Schritt nachvollziehen' }
-              ]
-            },
-            { iso: '2026-12-11', day: 'Freitag (11.12.)', mode: 'Uni-frei · Zuhause', uni: null,
-              blocks: [
-                { id: 'w50_fr1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'PVL Aufgabe 4 (KGV am unterspannten Träger) SELBST lösen', detail: 'Koppeln (delta_10, delta_11), X_1 & M = M_0 + X_1 · M_1' },
-                { id: 'w50_fr2', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Hörsaalübung 4: Plastisches Moment M_pl & QKL 1–4', detail: 'Plastische Querschnittstragfähigkeit sicher beherrschen' },
-                { id: 'w50_fr3', subj: 'Baubetrieb', dur: '75 Min.', durMin: 75, title: 'Terminplanung 1: 4-Knoten-Netzplan & Dauerntabelle', detail: 'FA, FE, SA, SE, GP, FP üben (~25 % der Klausur!)' }
-              ]
-            },
-            { iso: '2026-12-12', day: 'Samstag (12.12.)', mode: 'Optionaler Puffer', uni: null,
-              blocks: [
-                { id: 'w50_sa1', subj: 'Puffer', dur: 'Optional · 90 Min.', durMin: 90, title: 'Wochen-Puffer bei Bedarf', detail: 'Wenn Mo–Fr durch ist: komplett frei! Sonntag 13.12. Ruhetag.' }
-              ]
-            }
-          ]
-        },
-        {
-          id: 'kw51', short: 'KW 51', dates: '14.–20. Dez', tag: 'Letzte Vorlesungswoche',
-          focus: 'Meilenstein: Geotechnik 2 & Holzbau-Stoff 100 % abschließen + erste echte KGV-Altklausuren',
-          days: [
-            { iso: '2026-12-14', day: 'Montag (14.12.)', mode: 'Uni + Geo-Abschluss', uni: '08:30–11:45 · Vorlesung Verkehr 2',
-              blocks: [
-                { id: 'w51_mo1', subj: 'Verkehr', dur: '45 Min.', durMin: 45, title: 'Aufgaben 1–3 (Erdbau/Proctor/Plattendruck) & RStO', detail: 'Alle bisherigen Übungen sauber abschließen' },
-                { id: 'w51_mo2', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Baugrube Teil 2: Erdauflager-Nachweis & Einbindetiefe', detail: 'MEILENSTEIN: Kompletter Klausurstoff Geotechnik 2 100 % durch!' }
-              ]
-            },
-            { iso: '2026-12-15', day: 'Dienstag (15.12.)', mode: 'Uni + Zuhause', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
-              blocks: [
-                { id: 'w51_di1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Grobterminplanung (Ganglinie) + 2. Kalkulationsblatt', detail: 'Aufg. 3 aus ML SoSe 23 + ein Kalkulationsblatt ohne Spicken' },
-                { id: 'w51_di2', subj: 'Wasser', dur: '60 Min.', durMin: 60, title: 'Unit 1 (Welker): Kanal, Manning-Strickler & RRB', detail: 'Altklausur WS 25/26 Aufgabe 1.1 & 1.2 nachrechnen' }
-              ]
-            },
-            { iso: '2026-12-16', day: 'Mittwoch (16.12.)', mode: 'Uni + Zuhause', uni: '08:30–13:30 · Stahlbau & Holzbau',
-              blocks: [
-                { id: 'w51_mi1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Schraubverbindungen (Abscheren, Lochleibung, Abstände)', detail: 'Standard-Nachweise nach EC 3 einmal sauber durchrechnen' },
-                { id: 'w51_mi2', subj: 'Holzbau', dur: '60 Min.', durMin: 60, title: 'Knicknachweis im Holzbau (k_c-Verfahren)', detail: 'Stütze aus SS 21 & Kopfband aus Entwurf.pdf' }
-              ]
-            },
-            { iso: '2026-12-17', day: 'Donnerstag (17.12.)', mode: 'Uni-frei · Zuhause', uni: null,
-              blocks: [
-                { id: 'w51_do1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: '1. echte Altklausur-Aufgabe 1 (KGV am Rahmen, WS 24/25)', detail: 'Komplett selbst rechnen inkl. Pendelstab (~48 % der Klausur!)' },
-                { id: 'w51_do2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: '2. KGV-Aufgabe (SS 25) + Reduktionssatz / PdvK', detail: 'Verformung mitnehmen → ~60 % der Baustatik-Klausur stehen!' },
-                { id: 'w51_do3', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Verbindungen: Stirnversatz, Vorholz & Nagellaschen', detail: 'Holzbau-Stoff vor Weihnachten komplett!' }
-              ]
-            },
-            { iso: '2026-12-18', day: 'Freitag (18.12.)', mode: 'Uni-frei · Zuhause', uni: null,
-              blocks: [
-                { id: 'w51_fr1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Einstieg Aufgabe 3: Polplan & virtuelle Verrückungen', detail: 'Hauptpole, Nebenpole & Verrückungsfigur im Klausurtrainer' },
-                { id: 'w51_fr2', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Schweißverbindungen (Kehlnähte, a-Maß)', detail: 'Alle Verbindungsmittel im Stahlbau zusammenfassen' },
-                { id: 'w51_fr3', subj: 'Wasser', dur: '75 Min.', durMin: 75, title: 'Unit 2 (Sonnenburg): Fracht, EWP, Rechen & Belebung', detail: 'Altklausur WS 25/26 Aufgabe 2.2 & 2.3' }
-              ]
-            },
-            { iso: '2026-12-19', day: 'Samstag (19.12.)', mode: 'Puffer vor Ferien-Booster', uni: null,
-              blocks: [
-                { id: 'w51_sa1', subj: 'Puffer', dur: 'Optional · 90 Min.', durMin: 90, title: 'Offene Reste abrunden (Sonntag 20.12. frei!)', detail: 'Danach starten deine 2 vorlesungsfreien Wochen!' }
+                { id: 'w51_sa1', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Baugrube Teil 2: Erdauflager-Nachweis & Einbindetiefe', detail: 'MEILENSTEIN: Geotechnik 2 stofflich komplett vor Weihnachten!', fileHint: 'komplettskrpt_Geotechnik_2-WS2026-2027.pdf', steps: ['Erdauflager-Logik (30\')', '1 Beispiel rechnen (40\')', 'Kurz-Fazit notieren (20\')'] }
               ]
             }
           ]
         },
         {
           id: 'ferien1', short: 'Ferien 1', dates: '21.–27. Dez', tag: 'WEIHNACHTS-BOOSTER 1',
-          focus: 'Alle offenen Restthemen in Baustatik, Stahlbau & Wasser abräumen + 2 echte Feiertage (24.–25.12.)',
+          focus: 'Realistisches Tempo (max. 2 Blöcke/Tag): Baustatik Fundament (inkl. PVL 2 1:1) + Wasser/Holz/Stahl starten · 24.–25.12. frei',
           days: [
-            { iso: '2026-12-21', day: 'Montag (21.12.)', mode: 'Booster-Tag 1 · Baustatik', uni: null,
+            { iso: '2026-12-21', day: 'Montag (21.12.)', mode: 'Ferien · Baustatik Basis', uni: null,
               blocks: [
-                { id: 'f1_mo1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Polplan & PdvV (Aufg. 3) an 3 Altklausuren festigen', detail: 'Bringt 20–25 Punkte in 20 Minuten!' },
-                { id: 'f1_mo2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Aufgabe 4: Stabilität – Euler-Knickfälle I–IV', detail: 'Elastischer Stiel mit Randfedern sicher zuordnen' },
-                { id: 'f1_mo3', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Aufgabe 4: Starre Stäbe mit Dreh- & Wegfedern', detail: 'An 2 Altklausuren rechnen' }
+                { id: 'f1_mo1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: 'Lernbuch 3 (Rahmen & Pendelstab) in Ruhe SELBST rechnen', detail: 'Grundlogik ohne Zeitdruck festigen (wichtig wegen Back-to-Back im Feb!)', fileHint: 'Lernbuch_3_Rahmen_Pendelstab.pdf', steps: ['Kap. 1–3 Gelenke (40\')', 'Pendelstab-Aufgabe (50\')', 'N/V/M prüfen (30\')'] },
+                { id: 'f1_mo2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Lernbuch 4 (KGV) Start: Grundsystem, M_0 & M_1', detail: 'Systematik der statisch Unbestimmten X_1 verinnerlichen', fileHint: 'Lernbuch_4_KGV.pdf', steps: ['Grundsystem wählen (25\')', 'M_0 & M_1 zeichnen (40\')', 'Koppeltafel-Schema (25\')'] }
               ]
             },
-            { iso: '2026-12-22', day: 'Dienstag (22.12.)', mode: 'Booster-Tag 2 · Stahl & Holz', uni: null,
+            { iso: '2026-12-22', day: 'Dienstag (22.12.)', mode: 'Ferien · KGV + PVL 2 1:1', uni: null,
               blocks: [
-                { id: 'f1_di1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Letztes Thema: Biegeknicken (Ersatzstabverfahren / chi)', detail: 'Stahlbau-Stoff 100 % durch!' },
-                { id: 'f1_di2', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Gesamt-Mix & Post-its im Tabellenbuch kleben', detail: 'Tabellen für 90-Min.-Tempo markieren' },
-                { id: 'f1_di3', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: '1. komplette Holzbau-Altklausur (SS 21)', detail: 'Inkl. Durchbiegung & Griffregister in EC 5' }
+                { id: 'f1_di1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: 'Lernbuch 4 fertig + 1. KGV-Altklausur (WS 24/25 Aufg. 1)', detail: 'Herzstück der Klausur (~48 %!) komplett selbst knacken', fileHint: 'Klausur_Mulö_Baustatik_WS24-25.pdf', steps: ['Lernbuch 4 Ende (40\')', 'WS 24/25 Aufg. 1 (55\')', 'Fehler markieren (25\')'] },
+                { id: 'f1_di2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'PVL 2 (Polplan & PdvV) 1:1 nachholen – Systeme 2 & 3', detail: 'Offene PVL-2-Systeme in Ruhe nachrechnen (~20–25 % der Klausur!)', fileHint: 'Kochrezept_3_PdvV_Polplan.pdf', steps: ['System 2 Rahmen (40\')', 'System 3 Zweifeld (35\')', 'Merksätze Polplan (15\')'] }
               ]
             },
-            { iso: '2026-12-23', day: 'Mittwoch (23.12.)', mode: 'Booster-Tag 3 · Wasser & BB', uni: null,
+            { iso: '2026-12-23', day: 'Mittwoch (23.12.)', mode: 'Ferien · Block A Start + Holzbau', uni: null,
               blocks: [
-                { id: 'f1_mi1', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Unit 3 (Nichler): Unit-Hydrograph, Muskingum & HQ', detail: 'Wasser-Stoff 100 % durch!' },
-                { id: 'f1_mi2', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Open-Book-Prüfungsordner drucken & ordnen', detail: 'Farbige Trennblätter + Formel-Deckblätter' },
-                { id: 'f1_mi3', subj: 'Baubetrieb', dur: '75 Min.', durMin: 75, title: 'Theorie (DIN 276, BGL, VOB/B) + 1 Musterklausur', detail: 'Baubetrieb-Stoff 100 % durch!' }
+                { id: 'f1_mi1', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Durchgang 1 Teil 1 (Welker) + Open-Book-Ordner starten', detail: '1. Klausur (02.02.) früh aufsetzen: Siedlungsentwässerung + Trennblätter', fileHint: '01_Wasser_Durchgang1_MIT_Hinweisen.pdf', steps: ['KOSTRA & Kanal (35\')', 'RRB nachrechnen (35\')', 'Ordner-Register (20\')'] },
+                { id: 'f1_mi2', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Querdruck, Knicknachweis (k_c) & Stirnversatz (SS 21)', detail: 'MEILENSTEIN: Holzbau-Stoff vor Weihnachten komplett durch!', fileHint: 'Holzbau Klausur SS21.pdf', steps: ['k_c Knicken (30\')', 'Stirnversatz Entwurf (35\')', 'Nagel-Abstände EC5 (25\')'] }
               ]
             },
-            { iso: '2026-12-24', day: 'Do 24.12. & Fr 25.12.', mode: 'Weihnachten · Frei', uni: null,
-              blocks: [{ id: 'f1_xmas', subj: 'Puffer', dur: 'Frei', durMin: 0, title: 'Weihnachten genießen & Kopf ausschalten', detail: '6 von 7 Fächern sind vor Heiligabend komplett durch!' }]
-            },
-            { iso: '2026-12-26', day: 'Samstag (26.12.)', mode: '2. Weihnachtstag · Locker', uni: null,
-              blocks: [{ id: 'f1_sa1', subj: 'Geotechnik', dur: 'Optional · 90 Min.', durMin: 90, title: '1 komplette Geo-2-Altklausur (WS 25/26)', detail: 'Entspannte Auffrischung aller 5 Aufgaben' }]
-            },
-            { iso: '2026-12-27', day: 'Sonntag (27.12.)', mode: 'Booster-Tag 4 · Baustatik 100 %!', uni: null,
+            { iso: '2026-12-24', day: 'Heiligabend (24.12.)', mode: 'Komplett frei', uni: null, blocks: [] },
+            { iso: '2026-12-25', day: '1. Weihnachtstag (25.12.)', mode: 'Komplett frei', uni: null, blocks: [] },
+            { iso: '2026-12-26', day: 'Samstag (26.12.)', mode: '2. Weihnachtstag · Optional 1 Block', uni: null,
               blocks: [
-                { id: 'f1_so1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Aufgabe 5: Trägerrost & Bredt-Torsion', detail: 'Querkraftanalogie & geschlossene Hohlquerschnitte' },
-                { id: 'f1_so2', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: '2 Trägerrost-/Torsions-Aufgaben aus Altklausuren', detail: 'MEILENSTEIN: Alle 5 Baustatik-Typen 100 % durch!' },
-                { id: 'f1_so3', subj: 'Baustatik', dur: '60 Min.', durMin: 60, title: 'Deine 2 erlaubten handgeschriebenen Blätter anlegen', detail: 'Sauber gegliedert nach Aufgabe 1 bis 5' }
+                { id: 'f1_sa1', subj: 'Geotechnik', dur: 'Optional · 90 Min.', durMin: 90, title: '1 Geo-2-Altklausur (WS 25/26 inkl. Baugrube) locker rechnen', detail: 'Hält Geo 2 warm ohne Druck', fileHint: 'H3_2-Musterloesung_WS2025-2026.pdf', steps: ['Setzung & Grundbruch (35\')', 'Pfähle & Baugrube (35\')', 'Für Klausur-Zettel (20\')'] }
+              ]
+            },
+            { iso: '2026-12-27', day: 'Sonntag (27.12.)', mode: 'Ferien · Stahlbau komplett!', uni: null,
+              blocks: [
+                { id: 'f1_so1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'HÜ 4/5 (M_pl & QKL) + HÜ 6 (Schrauben/Schweißen)', detail: 'Querschnittsklassen & Verbindungsmittel nach EC 3', fileHint: 'Lernbuch_Stahlbau_Geldmacher.pdf', steps: ['HÜ 4 M_pl (30\')', 'HÜ 5 QKL (25\')', 'HÜ 6 Anschlüsse (35\')'] },
+                { id: 'f1_so2', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'HÜ 7 & Manuskript zentrischer Druck (Biegeknicken / chi)', detail: 'MEILENSTEIN: Stahlbau-Stoff komplett durch!', fileHint: 'Manuskript zentrischer Druck_4fc1cb7770bf838956f009acfadb7d2e.pdf', steps: ['Schlankheit lambda (30\')', 'Knicken chi (35\')', 'Tabellen markieren (25\')'] }
               ]
             }
           ]
         },
         {
           id: 'ferien2', short: 'Ferien 2', dates: '28. Dez–03. Jan', tag: 'WEIHNACHTS-BOOSTER 2',
-          focus: '1,7er-Schnitt einzementieren: Erste komplette Probeklausur-Runde in allen 7 Prüfungen!',
+          focus: 'Baustatik alle 5 Typen abschließen + Block A (Wasser, Baubetrieb, Verkehr) komplett auf Klausurniveau bringen',
           days: [
-            { iso: '2026-12-28', day: 'Montag (28.12.)', mode: 'Probeklausur-Tag 1', uni: null,
+            { iso: '2026-12-28', day: 'Montag (28.12.)', mode: 'Ferien · Baustatik 100 %!', uni: null,
               blocks: [
-                { id: 'f2_mo1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '1. komplette Altklausur (WS 24/25) mit 2 Blättern', detail: 'Alle 5 Aufgaben rechnen + Schwachstellen ergänzen' },
-                { id: 'f2_mo2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Komplette Altklausur (WS 22/23) auf Blanko-Formblatt', detail: 'Tempo & Null-Flüchtigkeitsfehler für 1,0–1,3' },
-                { id: 'f2_mo3', subj: 'Verkehr', dur: '45 Min.', durMin: 45, title: 'Aktiver Theorie-Start: Erdbau, Frost & Verdichtung', detail: 'Fragenkatalog Teil 1 aktiv laut abfragen' }
+                { id: 'f2_mo1', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Aufg. 2 (Reduktionssatz) + Aufg. 4 (Stabilität: Euler & Federn)', detail: 'Beide Standard-Aufgaben an WS 24/25 nachrechnen', fileHint: 'Kochrezept_4_Stabilitaet_Knicklast.pdf', steps: ['PdvK Aufg. 2 (30\')', 'Euler-Fälle I–IV (30\')', 'Feder-Systeme (30\')'] },
+                { id: 'f2_mo2', subj: 'Baustatik', dur: '105 Min.', durMin: 105, title: 'Aufg. 5 (Trägerrost & Bredt-Torsion) + 2 Formelblätter starten', detail: 'MEILENSTEIN: Alle 5 Aufgabentypen in Baustatik erarbeitet!', fileHint: 'Kochrezept_5_Torsion_Traegerrost.pdf', steps: ['Bredt-Torsion (35\')', 'Trägerrost-Analogie (40\')', '2 Formelblätter (30\')'] }
               ]
             },
-            { iso: '2026-12-29', day: 'Dienstag (29.12.)', mode: 'Probeklausur-Tag 2', uni: null,
+            { iso: '2026-12-29', day: 'Dienstag (29.12.)', mode: 'Ferien · Block A: Wasser + Baubetrieb', uni: null,
               blocks: [
-                { id: 'f2_di1', subj: 'Wasser', dur: '120 Min.', durMin: 120, title: '1. komplette Wasser-Klausur (SoSe 24 mit Lösung)', detail: 'Echter Test deines gedruckten Open-Book-Ordners' },
-                { id: 'f2_di2', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Komplette Altklausur (SS 25) auf Tempo', detail: 'Fehlerstellen in für Klausur.pdf ergänzen' },
-                { id: 'f2_di3', subj: 'Wasser', dur: '45 Min.', durMin: 45, title: 'Open-Book-Ordner nachschärfen', detail: 'Suchstellen farbig markieren & ganz vorne einheften' }
+                { id: 'f2_di1', subj: 'Wasser', dur: '120 Min.', durMin: 120, title: 'Durchgang 1 Teil 2+3 (Sonnenburg + Nichler) & Open-Book-Ordner', detail: 'Abwasserbehandlung & Hydrologie fertig + Ordner druckbereit machen', fileHint: '04_Wasser_Selbstlernbuch_Komplett.pdf', steps: ['Abwasser Kap. 0–3 (45\')', 'Hydrologie Nichler (45\')', 'Open-Book-Ordner (30\')'] },
+                { id: 'f2_di2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Durchgang 1: 2. Kalkulationsblatt + Grobterminplan (Ganglinie)', detail: 'Routine für die 2. Klausur (Fr 05.02.)', fileHint: '01_Baubetrieb_2_Durchgang1_MIT_Hinweisen.pdf', steps: ['2. Kalkulationsblatt (45\')', 'Ganglinie zeichnen (30\')', 'Notizen abgleichen (15\')'] }
               ]
             },
-            { iso: '2026-12-30', day: 'Mittwoch (30.12.)', mode: 'Probeklausur-Tag 3 · H 7', uni: null,
+            { iso: '2026-12-30', day: 'Mittwoch (30.12.)', mode: 'Ferien · Block A: Verkehr', uni: null,
               blocks: [
-                { id: 'f2_mi1', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Komplette Altklausur (WS 20/21) auf Stoppuhr', detail: 'Zeitmanagement testen' },
-                { id: 'f2_mi2', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Komplette Übungssimulation (90 Min.)', detail: 'M_pl + Verbindungen + Biegeknicken am Stück' },
-                { id: 'f2_mi3', subj: 'Verkehr', dur: '60 Min.', durMin: 60, title: 'Straßenoberbau (RStO, Asphalt, Beton)', detail: 'Fragenkatalog Teil 2 aktiv durchgehen' }
+                { id: 'f2_mi1', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Durchgang 1 Teil 1+2 (Boden, Frost, RStO & Straßenoberbau)', detail: '3. Klausur (Mi 10.02.): Straßenbau-Grundlagen im Selbstlernbuch', fileHint: '01_Strassen_Gleisbau_Durchgang1_MIT_Hinweisen.pdf', steps: ['Boden & Frost (30\')', 'Proctor & E_v2 (30\')', 'RStO-Aufbau (30\')'] },
+                { id: 'f2_mi2', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Durchgang 1 Teil 3 (Gleisbau) + Fragenkatalog-Einstieg', detail: 'Alle 7 Fächer haben jetzt komplette Substanz!', fileHint: 'Fragen.pdf', steps: ['Gleisbau-Schichten (35\')', 'Kräfte im Gleis (25\')', '15 Fragen aus Fragen.pdf (30\')'] }
               ]
             },
-            { iso: '2026-12-31', day: 'Do 31.12. & Fr 01.01.', mode: 'Silvester & Neujahr', uni: null,
-              blocks: [{ id: 'f2_silv', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Gezieltes Nachbessern deiner Baustatik-Schwachstelle', detail: 'Ab 31.12. mittags + ganzer 01.01. komplett frei!' }]
-            },
-            { iso: '2027-01-02', day: 'Samstag (02.01.)', mode: 'Final-Tag 1', uni: null,
+            { iso: '2026-12-31', day: 'Silvester (31.12.)', mode: 'Vormittags optional · Ab mittags frei', uni: null,
               blocks: [
-                { id: 'f2_sa1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '2. komplette Altklausur (SS 25 / WS 25/26) auf Zeit', detail: 'Ziel sicher über 75–85 % der Punkte!' },
-                { id: 'f2_sa2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Altklausur (WS 21/22) inkl. Netzplan auf Zeit', detail: 'Baubetrieb 2 komplett klausurbereit!' }
+                { id: 'f2_silv', subj: 'Baustatik', dur: 'Optional · 75 Min.', durMin: 75, title: '2 Formelblätter verfeinern – ab mittags & 01.01. komplett frei!', detail: 'Ohne Druck das alte Jahr abschließen', fileHint: 'Formelsammlung Baustatik.pdf', steps: ['Aufg. 1–2 Checkliste (25\')', 'Aufg. 3–5 Formeln (25\')', 'Schreibtisch zu (25\')'] }
               ]
             },
-            { iso: '2027-01-03', day: 'Sonntag (03.01.)', mode: 'Final-Tag 2', uni: null,
+            { iso: '2027-01-01', day: 'Neujahr (01.01.)', mode: 'Komplett frei', uni: null, blocks: [] },
+            { iso: '2027-01-02', day: 'Samstag (02.01.)', mode: 'Ferien · 1. Probeklausur-Wochenende', uni: null,
               blocks: [
-                { id: 'f2_so1', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: '2. Altklausur (WS 25/26) mit Prüfungsordner', detail: 'Sicherheits-Check für 40 + 40 + 40 Punkte' },
-                { id: 'f2_so2', subj: 'Verkehr', dur: '60 Min.', durMin: 60, title: 'Gleisbau-Grundlagen vorab sichten & Bilanz ziehen', detail: 'Am 04.01. mit allen 7 Fächern auf Kurs ≤ 1,7!' }
+                { id: 'f2_sa1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Durchgang 2 OHNE Hinweise – Baubetrieb Klausur 1', detail: 'Ohne Spicken rechnen inkl. DIN 276 / VOB/B Theorie', fileHint: '02_Baubetrieb_2_Durchgang2_OHNE_Hinweise.pdf', steps: ['Kalkulation 45\'', 'Netzplan & Theorie 30\'', 'Korrektur 15\''] },
+                { id: 'f2_sa2', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '1. komplette Baustatik-Altklausur (WS 24/25) mit 2 Blättern', detail: 'Erste echte Standortbestimmung über alle 5 Aufgaben', fileHint: 'Klausur_Mulö_Baustatik_WS24-25.pdf', steps: ['Aufg. 1 KGV (50\')', 'Aufg. 2–5 auf Zeit (50\')', '2 Blätter ergänzen (20\')'] }
+              ]
+            },
+            { iso: '2027-01-03', day: 'Sonntag (03.01.)', mode: 'Ferien · Open-Book Test & Holzbau', uni: null,
+              blocks: [
+                { id: 'f2_so1', subj: 'Wasser', dur: '120 Min.', durMin: 120, title: 'Durchgang 2 OHNE Hinweise – Wasser Klausur 1 (Open Book)', detail: 'Testlauf deines gedruckten Ordners: Suchstellen sofort markieren!', fileHint: '02_Wasser_Durchgang2_OHNE_Hinweise.pdf', steps: ['Teil 1+2 mit Ordner (65\')', 'Teil 3 Hydrologie (35\')', 'Suchregister tunen (20\')'] },
+                { id: 'f2_so2', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: '1. komplette Holzbau-Altklausur (SS 21) auf Stoppuhr', detail: 'EC 5 Tabellen-Tempo testen', fileHint: 'Holzbau Klausur SS21.pdf', steps: ['Aufg. 1–2 rechnen (45\')', 'Verbindungen (30\')', 'EC5 markieren (15\')'] }
               ]
             }
           ]
         },
         {
-          id: 'kw01', short: 'Ab 04. Jan', dates: '04.–29. Jan', tag: 'Januar-Endspurt',
-          focus: 'Feinschliff für 1,3–1,7 auf Stoppuhr + alle Klausureingrenzungen in Woche 14 mitnehmen!',
+          id: 'jan_a', short: 'Jan 1 (KW 1–2)', dates: '04.–17. Jan', tag: 'Block-A Fokus + Block-B Warmhalten',
+          focus: 'An Uni-Tagen 1 Block, Do/Fr 2 Blöcke: Block A (Wasser, Baubetrieb, Verkehr) klausurfest + Baustatik/Geo2 früh absichern',
           days: [
-            { iso: '2027-01-04', day: 'Wochen 1–3 (04.–22.01.)', mode: 'Altklausuren auf Stoppuhr', uni: 'Mo Verkehr · Di Baubetrieb · Mi Stahl/Holz',
+            { iso: '2027-01-04', day: 'Montag (04.01.)', mode: 'Uni + 1 Block (Verkehr)', uni: '08:30–11:45 · Vorlesung Verkehr 2',
+              blocks: [{ id: 'ja_mo1', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Durchgang 2 OHNE Hinweise – Verkehr Teil 1 (Erdbau/RStO)', detail: 'Aktives Abfragen für Klausur am 10.02.', fileHint: '02_Strassen_Gleisbau_Durchgang2_OHNE_Hinweise.pdf', steps: ['Boden & Frost (25\')', 'RStO Nachweis (30\')', 'Lücken markieren (20\')'] }]
+            },
+            { iso: '2027-01-05', day: 'Dienstag (05.01.)', mode: 'Uni + 1 Block (Baubetrieb)', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
+              blocks: [{ id: 'ja_di1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Altklausur (WS 22/23) komplett auf Tempo rechnen', detail: 'Null-Flüchtigkeitsfehler-Routine für Fr 05.02.', fileHint: 'ML Modulprüfung H42 - WS22_23.pdf', steps: ['EKT & Angebot (45\')', 'Terminplan (30\')', 'Abgleich MuLö (15\')'] }]
+            },
+            { iso: '2027-01-06', day: 'Mittwoch (06.01.)', mode: 'Uni + 1 Block (Stahlbau)', uni: '08:30–13:30 · Stahlbau & Holzbau',
+              blocks: [{ id: 'ja_mi1', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: '1. Stahlbau-Altklausur (24 Sommer mit LV) durchrechnen', detail: 'Nachschlage-Routine im Tabellenbuch halten', fileHint: '24 Sommer mit LV_199c2dece6231d2ffc419d2734907f78.pdf', steps: ['Querschnitt (30\')', 'Anschlüsse (30\')', 'Knicken + Check (30\')'] }]
+            },
+            { iso: '2027-01-07', day: 'Donnerstag (07.01.)', mode: 'Uni-frei · 2 Blöcke (Baustatik & Wasser)', uni: null,
               blocks: [
-                { id: 'j_1', subj: 'Baustatik', dur: '2× / Woche', durMin: 120, title: 'Restliche Altklausuren auf Zeit (120 Min.)', detail: '2 Formelblätter finalisieren' },
-                { id: 'j_2', subj: 'Verkehr', dur: '2× / Woche', durMin: 60, title: 'Gleisbau & Fragenkatalog aktiv auswendig lernen', detail: 'Optimales Kurzzeitgedächtnis für Februar' },
-                { id: 'j_3', subj: 'Geotechnik', dur: '1× / Woche', durMin: 90, title: 'Restliche Musterlösungen (SS 22–24) rechnen', detail: 'Routine gegen Flüchtigkeitsfehler' },
-                { id: 'j_4', subj: 'Stahlbau', dur: '2× / Woche', durMin: 90, title: 'Stahlbau & Holzbau auf 90-Min.-Stoppuhr', detail: 'Letzte Vorlesungsthemen + Altklausuren' }
+                { id: 'ja_do1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '2. Baustatik-Altklausur (SS 25) auf Stoppuhr + 2 Blätter', detail: 'Wegen 0 Tagen Pause nach Geo 2 (22./23.02.) schon im Jan sicher auf >75 %!', fileHint: 'Klausur_Mulö_Baustatik_SS25.pdf', steps: ['KGV & Verformung (55\')', 'Polplan/Stab./Torsion (45\')', 'Blätter schärfen (20\')'] },
+                { id: 'ja_do2', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Altklausur SS 24 mit Lösung + Open-Book-Ordner', detail: 'Wasser (02.02.) wird deine erste Prüfung – sichere Punkte!', fileHint: 'Studis_H6_2_Klausur_mit_Lo\u0308sungen_SS_24_61d253f0cd2601ab83d6c4c1344613b8.pdf', steps: ['Unit 1+2 rechnen (45\')', 'Unit 3 rechnen (30\')', 'Ordner ergänzen (15\')'] }
               ]
             },
-            { iso: '2027-01-26', day: 'Letzte Vorlesungswoche (25.–29.01.)', mode: 'PFLICHT-TIPP', uni: 'Klausursprechstunden (Wasser Di 26.01.!)',
+            { iso: '2027-01-08', day: 'Freitag (08.01.)', mode: 'Uni-frei · 2 Blöcke (Geo 2 & Holzbau)', uni: null,
               blocks: [
-                { id: 'j_5', subj: 'Wasser', dur: 'Di 26.01.', durMin: 90, title: 'Abschluss-Vorlesung / Klausurvorbereitung besuchen!', detail: 'Hier grenzen die Profs die Klausurthemen ein' },
-                { id: 'j_6', subj: 'Puffer', dur: '25.–29.01.', durMin: 60, title: 'Alle Sprechstunden & Rückwärts-Plan für Februar', detail: 'Ab 01.02. nur noch rückwärts nach exakten Klausurterminen' }
+                { id: 'ja_fr1', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Altklausur (SS 25) komplett auf 90–120 Min. Tempo', detail: 'Geo 2 (22.02.) schon früh auf 1,3–1,7 festziehen', fileHint: 'H3_2-Musterloesung_SS2025.pdf', steps: ['Aufg. 1–3 (40\')', 'Flachgr./Baugrube (35\')', 'für Klausur-PDF (15\')'] },
+                { id: 'ja_fr2', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Altklausur (WS 20/21) unter 90-Min.-Stoppuhr', detail: 'Erste Block-B-Klausur (18.02.) stabil halten', fileHint: 'Holzbau Klausur WS20_21-1.pdf', steps: ['Nachweise (45\')', 'Verbindungen (30\')', 'EC5 Check (15\')'] }
               ]
+            },
+            { iso: '2027-01-09', day: 'Samstag (09.01.)', mode: '1 Block · Baubetrieb (So 10.01. frei)', uni: null,
+              blocks: [{ id: 'ja_sa1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Durchgang 2 OHNE Hinweise – Baubetrieb Klausur 2', detail: 'Sonntag 10.01. komplett frei!', fileHint: '02_Baubetrieb_2_Durchgang2_OHNE_Hinweise.pdf', steps: ['Kalkulation (45\')', 'Netzplan (30\')', 'Theorie (15\')'] }]
+            },
+            { iso: '2027-01-11', day: 'Montag (11.01.)', mode: 'Uni + 1 Block (Verkehr)', uni: '08:30–11:45 · Vorlesung Verkehr 2',
+              blocks: [{ id: 'ja_mo2', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Durchgang 2 OHNE Hinweise – Gleisbau & Fragenkatalog', detail: 'Active Recall für 10.02.', fileHint: '02_Strassen_Gleisbau_Durchgang2_OHNE_Hinweise.pdf', steps: ['Asphalt/Beton (25\')', 'Gleisbau (30\')', 'Fragen laut lösen (20\')'] }]
+            },
+            { iso: '2027-01-12', day: 'Dienstag (12.01.)', mode: 'Uni + 1 Block (Wasser)', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
+              blocks: [{ id: 'ja_di2', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Durchgang 2 OHNE Hinweise – Wasser Klausur 2', detail: '40+40+40 P. souverän mit Ordner lösen', fileHint: '02_Wasser_Durchgang2_OHNE_Hinweise.pdf', steps: ['Siedlungsentw. (30\')', 'Abwasser (30\')', 'Hochwasser (30\')'] }]
+            },
+            { iso: '2027-01-13', day: 'Mittwoch (13.01.)', mode: 'Uni + 1 Block (Holzbau)', uni: '08:30–13:30 · Stahlbau & Holzbau',
+              blocks: [{ id: 'ja_mi2', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Altklausur WiSe 19/20 mit MuLö komplett rechnen', detail: 'Sparren + Knoten + EC 5 Routine', fileHint: 'WiSe_19-20_mit_MuLo\u0308.pdf', steps: ['Aufg. 1–4 (40\')', 'Aufg. 5–11 (35\')', 'Abgleich MuLö (15\')'] }]
+            },
+            { iso: '2027-01-14', day: 'Donnerstag (14.01.)', mode: 'Uni-frei · 2 Blöcke (Baustatik & Baubetrieb)', uni: null,
+              blocks: [
+                { id: 'ja_do3', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '3. Baustatik-Altklausur (WS 25/26) komplett auf Zeit', detail: 'Ziel >80 % der Punkte schon Mitte Januar', fileHint: 'Klausur_Mulö_Baustatik_WS25-26.pdf', steps: ['Aufg. 1+2 (60\')', 'Aufg. 3–5 (45\')', '2 Blätter-Finish (15\')'] },
+                { id: 'ja_do4', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Altklausur SoSe 23 (ML Modulprüfung H42) auf Zeit', detail: 'Tempo bei Kalkulation & Netzplan testen', fileHint: 'ML Modulprüfung H42 - SoSe_23.pdf', steps: ['Kalkulation (45\')', 'Terminplanung (30\')', 'Fehlercheck (15\')'] }
+              ]
+            },
+            { iso: '2027-01-15', day: 'Freitag (15.01.)', mode: 'Uni-frei · 2 Blöcke (Geo 2 & Stahlbau)', uni: null,
+              blocks: [
+                { id: 'ja_fr3', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Altklausur (SS 24) auf Tempo rechnen', detail: 'Sicherheits-Check für 22.02.', fileHint: 'H3_2-Musterloesung_SS2024.pdf', steps: ['Baugrund & Setzung (40\')', 'Gründung & Baugrube (35\')', 'Check (15\')'] },
+                { id: 'ja_fr4', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Altklausur (23 Sommer mit LV) komplett rechnen', detail: 'Alle Nachweise inkl. Biegeknicken', fileHint: '23 Sommer mit LV_2dbda36166355280756667887738f111.pdf', steps: ['Querschnitt (30\')', 'Verbindungen (30\')', 'Knicken (30\')'] }
+              ]
+            },
+            { iso: '2027-01-16', day: 'Samstag (16.01.)', mode: '1 Block · Verkehr (So 17.01. frei)', uni: null,
+              blocks: [{ id: 'ja_sa2', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Aufgaben 1–3 & Fragen.pdf komplett aktiv durchtesten', detail: 'Sonntag 17.01. komplett frei!', fileHint: 'Fragen.pdf', steps: ['Aufgaben 1–3 (30\')', '25 Fragen aktiv (30\')', 'Lücken notieren (15\')'] }]
+            }
+          ]
+        },
+        {
+          id: 'jan_b', short: 'Jan 2 (KW 3–4)', dates: '18.–31. Jan', tag: 'Block-A Endspurt & Eingrenzungen',
+          focus: 'Anmeldefristen Block A (19.01., 22.01., 27.01.) + letzte Vorlesungen & Open-Book-Finale für Wasser (02.02.)',
+          days: [
+            { iso: '2027-01-18', day: 'Montag (18.01.)', mode: 'Uni + 1 Block (Wasser · Frist morgen!)', uni: '08:30–11:45 · Vorlesung Verkehr 2',
+              blocks: [{ id: 'jb_mo1', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Altklausur (WS 24/25) + FranCa-Anmeldung Wasser (Frist 19.01.!)', detail: 'Erste Klausur in genau 15 Tagen!', fileHint: 'H6_2_WS_24_25_59d1f5cac8dcd8fb98be6e44a20154f1.pdf', steps: ['FranCa Wasser prüfen (5\')', 'WS 24/25 rechnen (65\')', 'Ordner updaten (20\')'] }]
+            },
+            { iso: '2027-01-19', day: 'Dienstag (19.01.) · Frist Wasser', mode: 'Uni + 1 Block (Baubetrieb)', uni: '10:15–13:30 · Vorlesung Baubetrieb 2',
+              blocks: [{ id: 'jb_di1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Altklausur (WS 21/22) komplett auf 90–120 Min. Stoppuhr', detail: '⚠️ FranCa-Anmeldefrist Baubetrieb endet am 22.01.!', fileHint: 'ML Modulprüfung H42 - WS2122.pdf', steps: ['Kalkulation (45\')', 'Netzplan/Theorie (30\')', 'MuLö-Check (15\')'] }]
+            },
+            { iso: '2027-01-20', day: 'Mittwoch (20.01.)', mode: 'Uni + 1 Block (Verkehr)', uni: '08:30–13:30 · Stahlbau & Holzbau',
+              blocks: [{ id: 'jb_mi1', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Verkehr Fragenkatalog & Skript-Lücken auf Tempo abfragen', detail: '3. Block-A-Klausur am 10.02. vorbereiten', fileHint: 'Fragen.pdf', steps: ['Straßenbau-Fragen (30\')', 'Gleisbau-Fragen (25\')', 'RStO-Zahlen (20\')'] }]
+            },
+            { iso: '2027-01-21', day: 'Donnerstag (21.01.)', mode: 'Uni-frei · 2 Blöcke (Baustatik & Wasser)', uni: null,
+              blocks: [
+                { id: 'jb_do1', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: '4. Baustatik-Altklausur (WS 22/23) komplett mit 2 Blättern', detail: 'Warmhalten für Februar – alle 5 Aufgabentypen bleiben frisch!', fileHint: 'Klausur_Mulö_Baustatik_WS22-23.pdf', steps: ['Aufg. 1–2 (55\')', 'Aufg. 3–5 (45\')', 'Blätter-Check (20\')'] },
+                { id: 'jb_do2', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Altklausur SS 25 komplett + Musterlösungen durchgehen', detail: 'Open-Book Suchgeschwindigkeit optimieren', fileHint: 'H6_2_SS_25_fd5dc134ff0aa32ed0c93d3b5f719c0d.pdf', steps: ['SS 25 rechnen (60\')', 'Schwache Stellen (20\')', 'Register kleben (10\')'] }
+              ]
+            },
+            { iso: '2027-01-22', day: 'Freitag (22.01.) · Frist BB', mode: 'Uni-frei · 2 Blöcke (Baubetrieb & Geo 2)', uni: null,
+              blocks: [
+                { id: 'jb_fr1', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Altklausur SoSe 22 + FranCa-Anmeldung Baubetrieb final checken!', detail: 'Letzter Tag der Anmeldefrist für Baubetrieb 2!', fileHint: 'ML Modulprüfung_Print_Moodle H42 - SoSe22.pdf', steps: ['FranCa prüfen (5\')', 'SoSe 22 komplett (65\')', 'Formeln sichern (20\')'] },
+                { id: 'jb_fr2', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Altklausur WS 23/24 oder SS 23 – letzter Check vor Feb', detail: 'Geo 2 sitzt damit sauber vor Block A!', fileHint: 'H3_2-Musterloesung_WS2023-2024.pdf', steps: ['Rechnungen (60\')', 'Baugrube (20\')', 'Notizen (10\')'] }
+              ]
+            },
+            { iso: '2027-01-23', day: 'Samstag (23.01.)', mode: '1 Block · Verkehr (So 24.01. frei)', uni: null,
+              blocks: [{ id: 'jb_sa1', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Kompletter Selbsttest Verkehr 2 (ohne Unterlagen)', detail: 'Sonntag 24.01. komplett frei!', fileHint: '02_Strassen_Gleisbau_Durchgang2_OHNE_Hinweise.pdf', steps: ['Teil 1+2 (40\')', 'Teil 3 Gleisbau (35\')', 'Abgleich (15\')'] }]
+            },
+            { iso: '2027-01-25', day: 'Montag (25.01.) · Letzte Uniwoche', mode: 'Uni (Eingrenzung!) + 1 Block', uni: '08:30–11:45 · Letzte VL Verkehr 2 (Eingrenzung!)',
+              blocks: [{ id: 'jb_mo2', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Eingrenzungen aus VL sichern + FranCa Verkehr checken (Frist 27.01.!)', detail: 'Alle Prof-Hinweise direkt ins Lernbuch markieren', fileHint: 'S und GBT Skript SoSe26_f1b9f52cd7191f3bf417c549b652e18d.pdf', steps: ['FranCa prüfen (5\')', 'VL-Hinweise ordnen (35\')', 'Kernthemen lernen (35\')'] }]
+            },
+            { iso: '2027-01-26', day: 'Dienstag (26.01.) · PFLICHT-VL Wasser', mode: 'Uni (Wasser-Eingrenzung!) + 1 Block', uni: '10:15–13:30 · Baubetrieb 2 & Wasser Abschluss-Vorlesung!',
+              blocks: [{ id: 'jb_di2', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Wasser Abschluss-Vorlesung Eingrenzungen & Open-Book-Ordner finalisieren', detail: 'Heute in 7 Tagen ist Wasser-Klausur (Di 02.02.)! Alle Prof-Hinweise ganz nach vorne heften.', fileHint: '04_Wasser_Selbstlernbuch_Komplett.pdf', steps: ['VL-Hinweise sortieren (30\')', 'Wichtige Rechnungen (40\')', 'Deckblatt final (20\')'] }]
+            },
+            { iso: '2027-01-27', day: 'Mittwoch (27.01.) · Frist Verkehr', mode: 'Uni (Stahl/Holz Eingrenzung) + 1 Block', uni: '08:30–13:30 · Letzte VL Stahlbau & Holzbau',
+              blocks: [{ id: 'jb_mi2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Eingrenzungen aus Baubetrieb + Block-A Generalprobe (Teil Kalkulation)', detail: 'Stahl/Holz-Hinweise nur ablegen – ab jetzt 100 % Block A!', fileHint: '03_Baubetrieb_2_Musterloesungen.pdf', steps: ['VL-Hinweise (20\')', 'Kalkulation 1× fix (50\')', 'Theorie-Check (20\')'] }]
+            },
+            { iso: '2027-01-28', day: 'Donnerstag (28.01.)', mode: 'Uni-frei · 2 Blöcke (Block A: Wasser & Baubetrieb)', uni: null,
+              blocks: [
+                { id: 'jb_do3', subj: 'Wasser', dur: '120 Min.', durMin: 120, title: 'Wasser Generalprobe (Altklausur WS 25/26 auf Stoppuhr mit Ordner)', detail: 'Testlauf unter echten 120-Min.-Klausurbedingungen', fileHint: 'H6_2_WS_25_26_cdeaea2b116a28aace9c9aad13c406a3.pdf', steps: ['Aufg. Welker (40\')', 'Aufg. Sonnenburg (40\')', 'Aufg. Nichler (40\')'] },
+                { id: 'jb_do4', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Baubetrieb Theorie + Netzplan-Sicherheitscheck', detail: 'DIN 276, BGL, VOB/B & Pufferzeiten sicher parat', fileHint: '02_Baubetrieb_2_Durchgang2_OHNE_Hinweise.pdf', steps: ['Netzplan auf Tempo (35\')', 'DIN 276 / VOB/B (35\')', 'Formeln prüfen (20\')'] }
+              ]
+            },
+            { iso: '2027-01-29', day: 'Freitag (29.01.)', mode: 'Uni-frei · 2 Blöcke (Wasser & Verkehr)', uni: null,
+              blocks: [
+                { id: 'jb_fr3', subj: 'Wasser', dur: '90 Min.', durMin: 90, title: 'Schwachstellen aus Generalprobe + Ordner-Feinschliff', detail: 'Alles sauber abgeheftet → Wasser steht für 1,0–1,3!', fileHint: '03_Wasser_Musterloesungen.pdf', steps: ['Fehler nachrechnen (45\')', 'Beispiele einheften (25\')', 'Inhaltsverz. drucken (20\')'] },
+                { id: 'jb_fr4', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Verkehr 2 Komplett-Wiederholung vor Klausurphase', detail: 'Danach haben wir vor Block A volle Übersicht', fileHint: '03_Strassen_Gleisbau_Musterloesungen.pdf', steps: ['Erdbau/RStO (35\')', 'Beläge/QS (30\')', 'Gleisbau (25\')'] }
+              ]
+            },
+            { iso: '2027-01-30', day: 'Samstag (30.01.)', mode: '1 Block · Wasser & Baubetrieb Mix (So 31.01. leicht)', uni: null,
+              blocks: [{ id: 'jb_sa2', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Komplette Baubetrieb-Simulation (90–120 Min.)', detail: 'Vor dem reinen Wasser-Endspurt am So/Mo', fileHint: 'ML Modulprüfung H42 - SoSe_23.pdf', steps: ['Kalkulation komplett (50\')', 'Netzplan/Wissen (30\')', 'Check (10\')'] }]
+            },
+            { iso: '2027-01-31', day: 'Sonntag (31.01.)', mode: 'Ruhige Vorbereitung auf Di 02.02.', uni: null,
+              blocks: [{ id: 'jb_so1', subj: 'Wasser', dur: '75 Min.', durMin: 75, title: 'Wasser Open-Book-Ordner einmal durchblättern & Kernformeln checken', detail: 'Früh schlafen – Dienstag steht die 1. Klausur an!', fileHint: '04_Wasser_Selbstlernbuch_Komplett.pdf', steps: ['Welker-Register (25\')', 'Sonnenburg-Register (25\')', 'Nichler-Register (25\')'] }]
+            }
+          ]
+        },
+        {
+          id: 'feb_a', short: 'Block A (01.–10.02.)', dates: '01.–10. Feb', tag: 'KLAUSUR-WELLE 1',
+          focus: '100 % Fokus auf die ersten 3 Klausuren: Wasser (02.02.) → Baubetrieb (05.02.) → Verkehr (10.02.)',
+          days: [
+            { iso: '2027-02-01', day: 'Montag (01.02.)', mode: '1 Tag vor Wasser-Klausur', uni: null,
+              blocks: [{ id: 'fa_01', subj: 'Wasser', dur: '75 Min.', durMin: 75, title: 'Lockeres Ordner-Navigieren & 3 Mini-Aufgaben – abends frei!', detail: 'Tasche, Taschenrechner, Post-its & Stifte bereitlegen', fileHint: '04_Wasser_Selbstlernbuch_Komplett.pdf', steps: ['3 Aufgaben anrechnen (40\')', 'Ordner prüfen (20\')', 'Früh abschalten (15\')'] }]
+            },
+            { iso: '2027-02-02', day: 'Di (02.02.) · KLAUSUR 1', mode: '08:30–10:30 · Wasserwirtschaft 2 (Open Book)', uni: '08:30–10:30 · Klausur H 6.2 Wasserwirtschaft 2',
+              blocks: [{ id: 'fa_02', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Nachmittags (nach Erholung!): Baubetrieb Kalkulation 1× komplett rechnen', detail: 'Noch 3 Tage bis Baubetrieb-Klausur (Fr 05.02.)!', fileHint: '02_Baubetrieb_2_Durchgang2_OHNE_Hinweise.pdf', steps: ['Pause nach Klausur (30\')', 'Kalkulation durch (45\')', 'Formeln prüfen (15\')'] }]
+            },
+            { iso: '2027-02-03', day: 'Mittwoch (03.02.)', mode: 'Baubetrieb-Sprint (2 Blöcke)', uni: null,
+              blocks: [
+                { id: 'fa_03a', subj: 'Baubetrieb', dur: '90 Min.', durMin: 90, title: 'Baubetrieb Altklausur auf Zeit (Kalkulation + Netzplan)', detail: 'Flüchtigkeitsfehler bei Einheitspreisen eliminieren', fileHint: 'ML Modulprüfung H42 - WS22_23.pdf', steps: ['EKT & Zuschläge (45\')', 'Netzplan/Ganglinie (35\')', 'Korrektur (10\')'] },
+                { id: 'fa_03b', subj: 'Baubetrieb', dur: '75 Min.', durMin: 75, title: 'Baubetrieb Theoriefragen (DIN 276, BGL, VOB/B) festigen', detail: 'Leichte Punkte im Theorie-Block holen', fileHint: '03_Baubetrieb_2_Musterloesungen.pdf', steps: ['DIN 276 Stufen (25\')', 'BGL & Gerät (25\')', 'VOB/B § 2 (25\')'] }
+              ]
+            },
+            { iso: '2027-02-04', day: 'Donnerstag (04.02.)', mode: '1 Tag vor Baubetrieb-Klausur', uni: null,
+              blocks: [{ id: 'fa_04', subj: 'Baubetrieb', dur: '60 Min.', durMin: 60, title: 'Kurzer Schema-Check (h/ME, % d.A. → % d.HK) & Tasche packen', detail: 'Keine Übermüdung vor morgen 08:30 Uhr!', fileHint: 'Formblatt EKT-Ermittlung 2018.pdf', steps: ['Schema durchgehen (30\')', '1 Netzplan skizzieren (20\')', 'Tasche packen (10\')'] }]
+            },
+            { iso: '2027-02-05', day: 'Fr (05.02.) · KLAUSUR 2', mode: '08:30–10:30 · Baubetrieb 2', uni: '08:30–10:30 · Klausur H 4.2 Baubetrieb 2',
+              blocks: [{ id: 'fa_05', subj: 'Puffer', dur: 'Freier Nachmittag', durMin: 0, title: '2 von 7 Klausuren im Kasten! Rest des Tages frei genießen', detail: 'Morgen starten die 4 vollen Tage für Verkehr 2 (Mi 10.02.)' }]
+            },
+            { iso: '2027-02-06', day: 'Samstag (06.02.)', mode: 'Verkehr-Sprint Tag 1 (2 Blöcke)', uni: null,
+              blocks: [
+                { id: 'fa_06a', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Durchgang 1 & 2: Bodenklassifikation, Frost, Verdichtung & RStO', detail: 'Straßenbau-Teil komplett festigen', fileHint: '02_Strassen_Gleisbau_Durchgang2_OHNE_Hinweise.pdf', steps: ['DIN 18196 & F1–F3 (30\')', 'Proctor & E_v2 (30\')', 'RStO-Tafeln (30\')'] },
+                { id: 'fa_06b', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Fragen.pdf aktiv laut abfragen (Straßenbau-Teil)', detail: 'Aktives Reproduzieren statt nur Lesen', fileHint: 'Fragen.pdf', steps: ['Block 1 abfragen (30\')', 'Block 2 abfragen (30\')', 'Schwache notieren (30\')'] }
+              ]
+            },
+            { iso: '2027-02-07', day: 'Sonntag (07.02.)', mode: 'Verkehr-Sprint Tag 2', uni: null,
+              blocks: [
+                { id: 'fa_07a', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Asphalt-, Beton-, Pflasterdecken & Qualitätssicherung', detail: 'Aufgaben 1–3 komplett beherrschen', fileHint: 'Aufgabe 1_e6d0d6477f45f2060a8916e73d7a9cd0.pdf', steps: ['Asphalt/Beton (35\')', 'Pflaster/QS (30\')', 'Aufg. 1–3 Check (25\')'] },
+                { id: 'fa_07b', subj: 'Baustatik', dur: '60 Min.', durMin: 60, title: 'Mini-Erhalt: 1× KGV + 1× Polplan kurz durchrechnen', detail: 'Hält Statik während Block A warm für die 0-Tage-Kombi am 22./23.02.!', fileHint: 'Kochrezept_1_KGV_Kraftgroessenverfahren.pdf', steps: ['1 KGV skizzieren (30\')', '1 Polplan lösen (30\')'] }
+              ]
+            },
+            { iso: '2027-02-08', day: 'Montag (08.02.) · Frist Geo 2', mode: 'Verkehr-Sprint Tag 3 · Gleisbau', uni: null,
+              blocks: [
+                { id: 'fa_08a', subj: 'Verkehr', dur: '90 Min.', durMin: 90, title: 'Gleisbau (Schotteroberbau, Kräfte, Schutzschichten) + Aufgaben', detail: 'Alle Gleisbau-Details im Kurzzeitgedächtnis', fileHint: '03_Strassen_Gleisbau_Musterloesungen.pdf', steps: ['Schotteroberbau (30\')', 'Kräfte im Gleis (30\')', 'Musterlösungen (30\')'] },
+                { id: 'fa_08b', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: '⚠️ FranCa-Anmeldung Geo 2/Statik checken + Verkehr Fragen-Check', detail: 'Fristen: Geo 2 (08.02.), Statik (09.02.), Stahl (11.02.)!', fileHint: 'Fragen.pdf', steps: ['FranCa prüfen (10\')', 'Schwerpunkte abfragen (40\')', 'Spick-Notes prüfen (25\')'] }
+              ]
+            },
+            { iso: '2027-02-09', day: 'Dienstag (09.02.) · Frist Statik', mode: '1 Tag vor Verkehr-Klausur', uni: null,
+              blocks: [{ id: 'fa_09', subj: 'Verkehr', dur: '75 Min.', durMin: 75, title: 'Entspannte General-Abfrage Fragen.pdf – danach Feierabend', detail: 'Morgen 08:30 Uhr ist Block A komplett geschafft!', fileHint: 'Fragen.pdf', steps: ['Lücken-Karten (35\')', 'RStO-Kurzcheck (25\')', 'Früh schlafen (15\')'] }]
+            },
+            { iso: '2027-02-10', day: 'Mi (10.02.) · KLAUSUR 3 (Block A Ende!)', mode: '08:30–10:30 · Verkehrswesen 2', uni: '08:30–10:30 · Klausur H 5.2 Verkehrswesen 2',
+              blocks: [{ id: 'fa_10', subj: 'Puffer', dur: 'Frei · Feiern', durMin: 0, title: 'Halbzeit! Block A komplett abgeschlossen – den restlichen Tag frei nehmen', detail: 'Jetzt hast du 7 volle Tage bis Holzbau (18.02.) & gleichzeitig Zeit für Geo 2 + Baustatik!' }]
+            }
+          ]
+        },
+        {
+          id: 'feb_b', short: 'Block B (11.–25.02.)', dates: '11.–25. Feb', tag: 'KLAUSUR-WELLE 2 · ENDSPINT',
+          focus: 'Clevere Doppel-Strategie: Holzbau (18.02.) + gleichzeitig Geo 2 (22.02.) & Baustatik (23.02.) vorbereiten, da zwischen Geo 2 & Baustatik 0 Tage liegen!',
+          days: [
+            { iso: '2027-02-11', day: 'Donnerstag (11.02.) · Frist Stahlbau', mode: 'Block B Tag 1 · Holzbau + Baustatik', uni: null,
+              blocks: [
+                { id: 'fb_11a', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Holzbau-Basis: NKL/KLED/f_d + Altklausur SS 21 auf Zeit', detail: '7 Tage Countdown bis Holzbau (18.02.) + FranCa Stahlbau prüfen!', fileHint: 'Holzbau Klausur SS21.pdf', steps: ['EC5 Formeln (25\')', 'SS 21 komplett (50\')', 'Check (15\')'] },
+                { id: 'fb_11b', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Baustatik Altklausur (WS 23/24) mit 2 Blättern rechnen', detail: 'Früh festziehen wegen 0 Tagen Pause am 22./23.02.!', fileHint: 'Klausur A_Baustatik-ws2324-mit-mulö.pdf', steps: ['KGV + Verformung (45\')', 'Polplan/Stab./Tors. (35\')', 'Check (10\')'] }
+              ]
+            },
+            { iso: '2027-02-12', day: 'Freitag (12.02.)', mode: 'Block B Tag 2 · Holzbau + Geo 2', uni: null,
+              blocks: [
+                { id: 'fb_12a', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Holzbau Verbindungen (Stirnversatz, Vorholz, Nägel) + WS 20/21', detail: 'Jede Minute beim EC 5 Nachschlagen zählt', fileHint: 'Holzbau Klausur WS20_21-1.pdf', steps: ['Entwurf-Knoten (30\')', 'WS 20/21 komplett (45\')', 'Korrektur (15\')'] },
+                { id: 'fb_12b', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Geo 2 Altklausur (WS 24/25) komplett auf Zeit', detail: 'Schema-F Routine auffrischen (10 Tage vor Klausur)', fileHint: 'H3_2-Musterloesung_WS2024-2025.pdf', steps: ['Aufg. 1–3 (45\')', 'Flachgr./Baugrube (35\')', 'Check (10\')'] }
+              ]
+            },
+            { iso: '2027-02-13', day: 'Samstag (13.02.)', mode: 'Block B Tag 3 · Baustatik + Stahlbau-Check', uni: null,
+              blocks: [
+                { id: 'fb_13a', subj: 'Baustatik', dur: '120 Min.', durMin: 120, title: 'Baustatik Generalprobe (SoSe 24) unter echten 120 Min.', detail: 'Ziel >80 %, damit vor 23.02. nur noch kurzes Auffrischen nötig ist', fileHint: 'Klausur-Baustatik-sose24-Mulö-250310.pdf', steps: ['Aufg. 1–2 (55\')', 'Aufg. 3–5 (45\')', '2 Blätter final (20\')'] },
+                { id: 'fb_13b', subj: 'Stahlbau', dur: '75 Min.', durMin: 75, title: 'Stahlbau-Erhalt: 1× M_pl + 1× Biegeknicken (HÜ 4 & 7)', detail: 'Spart später Zeit im 2-Tages-Sprint 23.–25.02.', fileHint: '7 Ho\u0308rsaalu\u0308bung zentrischer Druck_7064e74cb3cf3a7ad1f95c09be12a5dd.pdf', steps: ['HÜ 4 M_pl (35\')', 'HÜ 7 Knicken (40\')'] }
+              ]
+            },
+            { iso: '2027-02-14', day: 'Sonntag (14.02.)', mode: 'Block B Tag 4 · Holzbau + Geo 2', uni: null,
+              blocks: [
+                { id: 'fb_14a', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Holzbau SoSe 2018 mit MuLö komplett unter 90-Min.-Stoppuhr', detail: 'Noch 4 Tage bis Holzbau-Klausur', fileHint: 'SoSe_2018_mit_MuLo\u0308.pdf', steps: ['Teil 1 (40\')', 'Teil 2 (35\')', 'EC5 Check (15\')'] },
+                { id: 'fb_14b', subj: 'Geotechnik', dur: '75 Min.', durMin: 75, title: 'Geo 2 Baugrube & EA-Pfähle kompakt wiederholen', detail: 'Kochanleitung & für Klausur.pdf prüfen', fileHint: 'Kochanleitung_Geo2_Klausurniveau.pdf', steps: ['Baugrube (40\')', 'EA-Pfähle (35\')'] }
+              ]
+            },
+            { iso: '2027-02-15', day: 'Montag (15.02.)', mode: 'Holzbau-Endspurt + Baustatik-Check', uni: null,
+              blocks: [
+                { id: 'fb_15a', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Holzbau Beispielklausur + WiSe 19/20 komplett durchrechnen', detail: 'Alle Nachweise (Biegung, Schub, Querdruck, k_c, Durchbiegung)', fileHint: 'Beispielklausur.pdf', steps: ['Beispielklausur (45\')', 'Schwache Aufgaben (30\')', 'EC5 Register (15\')'] },
+                { id: 'fb_15b', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Baustatik Aufg. 3 (Polplan) & Aufg. 4/5 (Stabilität/Torsion) Mix', detail: 'Sichere 45+ Punkte abseits von KGV festigen', fileHint: 'Kochrezept_3_PdvV_Polplan.pdf', steps: ['2× Polplan (30\')', '2× Stabilität (30\')', '2× Torsion (30\')'] }
+              ]
+            },
+            { iso: '2027-02-16', day: 'Dienstag (16.02.)', mode: 'Holzbau Fokus (2 Tage vor Klausur)', uni: null,
+              blocks: [
+                { id: 'fb_16a', subj: 'Holzbau', dur: '90 Min.', durMin: 90, title: 'Holzbau Generalprobe auf 90-Min.-Stoppuhr + Griffregister', detail: 'In 90 Min. muss jede Tabelle sofort liegen!', fileHint: 'Formelsammlung EC5.pdf', steps: ['Klausur-Mix (60\')', 'Ablesen tunen (30\')'] },
+                { id: 'fb_16b', subj: 'Geotechnik', dur: '60 Min.', durMin: 60, title: 'Geo 2: 1× Konsolidierung + 1× DIN 1054 ausmittig (WS 25/26)', detail: 'Letzter Geo-Check vor Do-Holzbau', fileHint: 'H3_2-Musterloesung_WS2025-2026.pdf', steps: ['Konsolidierung (25\')', 'DIN 1054 (35\')'] }
+              ]
+            },
+            { iso: '2027-02-17', day: 'Mittwoch (17.02.)', mode: '1 Tag vor Holzbau-Klausur', uni: null,
+              blocks: [{ id: 'fb_17', subj: 'Holzbau', dur: '60 Min.', durMin: 60, title: 'Formelsammlung EC 5 + Merkblatt Holz ruhig durchgehen', detail: 'Früh schlafen – morgen 08:30 Uhr Holzbau!', fileHint: 'Merkblatt Holz.pdf', steps: ['Begriffe & k_mod (25\')', 'Versatz & Nägel (25\')', 'Tasche packen (10\')'] }]
+            },
+            { iso: '2027-02-18', day: 'Do (18.02.) · KLAUSUR 4 (Holzbau)', mode: '08:30–10:00 · Holzbau · Danach Start Doppel-Sprint Geo2 + Statik', uni: '08:30–10:00 · Klausur H 7b Holzbau',
+              blocks: [{ id: 'fb_18', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Nach Pause: Geo 2 Komplett-Wiederholung (SS 25 + für Klausur)', detail: '4 von 7 geschafft! Jetzt 3 Tage für Mo (Geo 2) + Di (Baustatik).', fileHint: 'für Klausur.pdf', steps: ['Pause nach Klausur (30\')', 'Alle 5 Geo-Typen (60\')'] }]
+            },
+            { iso: '2027-02-19', day: 'Freitag (19.02.)', mode: 'Doppel-Sprint: Geo 2 & Baustatik', uni: null,
+              blocks: [
+                { id: 'fb_19a', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Geo 2 Generalprobe (WS 25/26) komplett auf Zeit', detail: 'Alle Rechenschritte + Vorzeichen sicher', fileHint: 'H3_2-Musterloesung_WS2025-2026.pdf', steps: ['Aufg. 1–3 (45\')', 'Aufg. 4–5 (45\')'] },
+                { id: 'fb_19b', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Baustatik Generalprobe: 1× KGV komplett + Aufg. 2–5 Check', detail: 'Am Di (23.02.) ist nach Geo 2 keine Zeit zum Neulernen!', fileHint: 'Klausur_Mulö_Baustatik_WS24-25.pdf', steps: ['KGV komplett (50\')', '2 Blätter checken (40\')'] }
+              ]
+            },
+            { iso: '2027-02-20', day: 'Samstag (20.02.)', mode: 'Doppel-Sprint: Baustatik & Geo 2', uni: null,
+              blocks: [
+                { id: 'fb_20a', subj: 'Baustatik', dur: '90 Min.', durMin: 90, title: 'Baustatik letzte Schwachstellen mit 2 Blättern durchrechnen', detail: 'Vorzeichen, Koppeltafel, Pendelstab & Torsion final prüfen', fileHint: 'Kochrezept_1_KGV_Kraftgroessenverfahren.pdf', steps: ['Koppeltafel-Fallen (30\')', 'Polplan & Federn (35\')', '2 Blätter testen (25\')'] },
+                { id: 'fb_20b', subj: 'Geotechnik', dur: '90 Min.', durMin: 90, title: 'Geo 2 Alle Tutorien & Kochanleitung durchgehen', detail: 'Sicherheit für Montag 11:30 Uhr', fileHint: 'Alle Tutorien Geo2.pdf', steps: ['Tutorien-Highlights (45\')', 'Horizontaltabellen (30\')', 'Formeln (15\')'] }
+              ]
+            },
+            { iso: '2027-02-21', day: 'Sonntag (21.02.)', mode: '1 Tag vor Geo 2 (und 2 vor Statik)', uni: null,
+              blocks: [
+                { id: 'fb_21a', subj: 'Geotechnik', dur: '60 Min.', durMin: 60, title: 'Geo 2 „für Klausur.pdf“ + Spickzettel ruhig durchgehen', detail: 'Morgen 11:30 Uhr Geo 2 – danach nur noch 1 Blick auf Baustatik-Blätter!', fileHint: 'für Klausur.pdf', steps: ['5 Aufgaben-Schemas (40\')', 'Tasche packen (20\')'] },
+                { id: 'fb_21b', subj: 'Baustatik', dur: '45 Min.', durMin: 45, title: 'Nur deine 2 Baustatik-Blätter 1× ruhig überfliegen', detail: 'Kein Hardcore-Rechnen mehr am Vorabend!', fileHint: 'Formelsammlung Baustatik.pdf', steps: ['Blatt 1 prüfen (20\')', 'Blatt 2 prüfen (25\')'] }
+              ]
+            },
+            { iso: '2027-02-22', day: 'Mo (22.02.) · KLAUSUR 5 (Geo 2)', mode: '11:30–13:30 · Geotechnik 2 · Morgen 08:30 Baustatik!', uni: '11:30–13:30 · Klausur H 3.2 Geotechnik 2',
+              blocks: [{ id: 'fb_22', subj: 'Baustatik', dur: '60 Min.', durMin: 60, title: 'Nach Pause: Nur deine 2 Statik-Blätter + 2 Kurz-Checks – früh schlafen!', detail: '5 von 7 geschafft! Du hast Baustatik schon im Jan/Feb vorbereitet – vertraue drauf & schlaf aus!', fileHint: 'Kochrezept_1_KGV_Kraftgroessenverfahren.pdf', steps: ['Pause nach Geo 2 (60\')', '2 Blätter checken (40\')', '1× Koppeltafel (20\')'] }]
+            },
+            { iso: '2027-02-23', day: 'Di (23.02.) · KLAUSUR 6 (Baustatik!)', mode: '08:30–10:30 · Baustatik · Danach 48 h Stahlbau-Finale', uni: '08:30–10:30 · Klausur H 1 Baustatik',
+              blocks: [{ id: 'fb_23', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Nach Pause: Stahlbau Einstieg Finale (23_24 Winter mit LV)', detail: '6 von 7 erledigt! Nur noch Stahlbau (90 Min.) am Do 25.02.!', fileHint: '23_24Winter mit LV_ec3b5d9ac54dd71faed9373ad5a6dc9e.pdf', steps: ['Erholen nach Statik (60\')', '23/24 Winter rechnen (75\')', 'Check (15\')'] }]
+            },
+            { iso: '2027-02-24', day: 'Mittwoch (24.02.)', mode: 'Letzter Tag vor Stahlbau (Finale!)', uni: null,
+              blocks: [
+                { id: 'fb_24a', subj: 'Stahlbau', dur: '90 Min.', durMin: 90, title: 'Stahlbau Generalprobe (22/23 Winter mit LV) auf 90-Min.-Stoppuhr', detail: 'M_pl + Schrauben/Schweißen + Biegeknicken am Stück', fileHint: '22_23 Winter mit LV_11e2728eb084ab30f298c49d1873185e.pdf', steps: ['Teil 1+2 (45\')', 'Teil 3 Knicken (30\')', 'Tabellen-Check (15\')'] },
+                { id: 'fb_24b', subj: 'Stahlbau', dur: '60 Min.', durMin: 60, title: 'HÜ 1–7 Kernformeln & Post-its kurz prüfen – dann Feierabend!', detail: 'Morgen 11:30 Uhr ist alles geschafft!', fileHint: 'Lernbuch_Stahlbau_Geldmacher.pdf', steps: ['EC3-Formeln (30\')', 'Post-its (20\')', 'Tasche packen (10\')'] }
+              ]
+            },
+            { iso: '2027-02-25', day: 'Do (25.02.) · KLAUSUR 7 (FINALE!)', mode: '11:30–13:00 · Stahlbau · SEMESTER GESCHAFFT!', uni: '11:30–13:00 · Klausur H 7a Stahlbau',
+              blocks: [{ id: 'fb_25', subj: 'Puffer', dur: '7 / 7 FERTIG!', durMin: 0, title: 'ALLE 7 KLAUSUREN GESCHAFFT – jetzt 100 % Kopf frei für Laufen & Urlaub!', detail: 'Massiver Respekt – alle 30 ECTS durchgezogen!' }]
             }
           ]
         }
       ];
 
-      // Build fast ISO -> study day lookup (including holiday rest days 25.12. & 01.01.)
+      // Build fast ISO -> study day lookup (including holiday rest days)
       const STUDY_DAY_MAP = {};
       STUDY_WEEKS.forEach(wk => wk.days.forEach(d => { if (d.iso) STUDY_DAY_MAP[d.iso] = { ...d, weekTitle: wk.short }; }));
-      STUDY_DAY_MAP['2026-12-25'] = { iso: '2026-12-25', day: 'Freitag (25.12.)', mode: '1. Weihnachtstag · Frei', uni: null, weekTitle: 'Ferien 1', blocks: [] };
-      STUDY_DAY_MAP['2027-01-01'] = { iso: '2027-01-01', day: 'Freitag (01.01.)', mode: 'Neujahr · Frei', uni: null, weekTitle: 'Ferien 2', blocks: [] };
+      STUDY_DAY_MAP['2026-12-20'] = { iso: '2026-12-20', day: 'Sonntag (20.12.)', mode: 'Sonntag · Frei vor Ferien', uni: null, weekTitle: 'KW 51', blocks: [] };
+      STUDY_DAY_MAP['2026-12-24'] = { iso: '2026-12-24', day: 'Heiligabend (24.12.)', mode: 'Weihnachten · Frei', uni: null, weekTitle: 'Ferien 1', blocks: [] };
+      STUDY_DAY_MAP['2026-12-25'] = { iso: '2026-12-25', day: '1. Weihnachtstag (25.12.)', mode: 'Weihnachten · Frei', uni: null, weekTitle: 'Ferien 1', blocks: [] };
+      STUDY_DAY_MAP['2027-01-01'] = { iso: '2027-01-01', day: 'Neujahr (01.01.)', mode: 'Neujahr · Frei', uni: null, weekTitle: 'Ferien 2', blocks: [] };
+      STUDY_DAY_MAP['2027-01-10'] = { iso: '2027-01-10', day: 'Sonntag (10.01.)', mode: 'Sonntag · Frei', uni: null, weekTitle: 'Jan 1', blocks: [] };
+      STUDY_DAY_MAP['2027-01-17'] = { iso: '2027-01-17', day: 'Sonntag (17.01.)', mode: 'Sonntag · Frei', uni: null, weekTitle: 'Jan 1', blocks: [] };
+      STUDY_DAY_MAP['2027-01-24'] = { iso: '2027-01-24', day: 'Sonntag (24.01.)', mode: 'Sonntag · Frei', uni: null, weekTitle: 'Jan 2', blocks: [] };
 
       const SUBJECTS = [
         {
-          id: 'geo2', code: 'H 3.2', name: 'Geotechnik 2', prio: 'Stufe 2', meta: '120 Min. · Keine PVL · Ziel 1,3–1,7', color: 'var(--c-geo)',
-          note: 'Schon stark vorgearbeitet (~63–75 %). Nur noch Baugrube/Erddruck + 3 Klausuren.',
+          id: 'wasser', code: 'H 6.2', name: 'Wasserwirtschaft 2', prio: '1. · 02.02.', meta: 'Di 02.02.27 · 08:30 · OPEN BOOK (120 Min.) · Frist 19.01.', color: 'var(--c-wasser)',
+          examDate: '2027-02-02', regUntil: '19.01.2027',
+          note: '40 + 40 + 40 Punkte. Open-Book-Ordner mit Farbregistern ist dein größter Hebel.',
+          items: [
+            { id: 's_wa1', t: 'Grundlagen-Vorlesungen 1–3 aller 3 Units', d: true, bite: '15 Min: Ordnerstruktur prüfen' },
+            { id: 's_wa2', t: 'Open-Book-Ordner mit Farbregistern drucken', d: false, bite: '30 Min: 3 Trennblätter + Formel-Deckblatt erstellen' },
+            { id: 's_wa3', t: 'Siedlungsentwässerung (40 P.): Kanal, RRB, DWA-A 138', d: false, bite: '25 Min: 1 Manning-Strickler-Rechnung' },
+            { id: 's_wa4', t: 'Abwasserbehandlung (40 P.): EWP, Rechen, Belebung', d: false, bite: '25 Min: EWP & CSB-Fracht an 1 Aufgabe' },
+            { id: 's_wa5', t: 'Hochwasserschutz (40 P.): Unit-Hydrograph, Muskingum', d: false, bite: '25 Min: 1 kleine Muskingum-Tabelle ausfüllen' }
+          ]
+        },
+        {
+          id: 'baubetrieb', code: 'H 4.2', name: 'Baubetrieb 2', prio: '2. · 05.02.', meta: 'Fr 05.02.27 · 08:30 (120 Min.) · Frist 22.01.', color: 'var(--c-baubetrieb)',
+          examDate: '2027-02-05', regUntil: '22.01.2027',
+          note: 'Aufgabe 1 (komplette Kalkulation) erledigt + notiert! Am Do 17.12. folgen Aufg. 2 & 3 (Netzplan).',
+          items: [
+            { id: 's_bb1', t: 'Mittellohn-Berechnung & Grundbegriffe', d: true, bite: '10 Min: Schema kurz wiederholen' },
+            { id: 's_bb2', t: 'Mengenvorberechnung & EKT (Lohn in h/ME!) – Aufg. 1 ✓', d: true, bite: 'Erledigt in Übungsklausur 1' },
+            { id: 's_bb3', t: 'Formblatt Angebotssumme (% d.A. → % d. HK) – Aufg. 1 ✓', d: true, bite: 'Erledigt in Übungsklausur 1' },
+            { id: 's_bb4', t: 'Einzelkostenzuschläge, Kalkulationslohn & EP/GP ✓', d: true, bite: 'Erledigt in Übungsklausur 1' },
+            { id: 's_bb5', t: '4-Knoten-Netzplan (FA/FE/SA/SE/GP/FP)', d: false, bite: '20 Min: Vorwärts- & Rückwärtsrechnung an 6 Vorgängen' },
+            { id: 's_bb6', t: 'Grobterminplanung & Arbeitskräfte-Ganglinie', d: false, bite: '25 Min: 1 Ganglinie sauber aufzeichnen' },
+            { id: 's_bb7', t: 'Theoriefragen (DIN 276, BGL, VOB/B § 2)', d: false, bite: '15 Min: 5 Karteikarten zu DIN 276 & VOB/B' }
+          ]
+        },
+        {
+          id: 'verkehr', code: 'H 5.2', name: 'Verkehrswesen 2', prio: '3. · 10.02.', meta: 'Mi 10.02.27 · 08:30 (120 Min.) · Frist 27.01.', color: 'var(--c-verkehr)',
+          examDate: '2027-02-10', regUntil: '27.01.2027',
+          note: 'Selbstlernbuch & Fragen.pdf fertig – aktives Einprägen ab 30.12. & Januar!',
+          items: [
+            { id: 's_vk1', t: 'Bodenklassifikation DIN 18196 & Frost', d: true, bite: '10 Min: F1–F3 Frostklassen kurz abfragen' },
+            { id: 's_vk2', t: 'Verdichtung (Proctor) & Plattendruck (E_v2/E_v1)', d: false, bite: '20 Min: Aufgabe 1 & 2 durchsehen' },
+            { id: 's_vk3', t: 'RStO-Dimensionierung & frostsicherer Oberbau', d: false, bite: '20 Min: 1 Belastungsklasse in RStO nachschlagen' },
+            { id: 's_vk4', t: 'Asphalt-, Beton-, Pflasterdecken & QS', d: false, bite: '20 Min: 10 Fragen aus Fragen.pdf laut beantworten' },
+            { id: 's_vk5', t: 'Gleisbau: Schotteroberbau, Kräfte & Schichten', d: false, bite: '20 Min: Schichtenaufbau skizzieren' }
+          ]
+        },
+        {
+          id: 'holzbau', code: 'H 7b', name: 'Holzbau', prio: '4. · 18.02.', meta: 'Do 18.02.27 · 08:30 (90 Min.) · Frist 04.02.', color: 'var(--c-holz)',
+          examDate: '2027-02-18', regUntil: '04.02.2027',
+          note: 'Erste Block-B-Klausur (8 Tage Pause nach Verkehr) – EC 5 Tabellen-Tempo zählt.',
+          items: [
+            { id: 's_hb1', t: 'NKL, KLED, k_mod & Bemessungsfestigkeiten f_d', d: false, bite: '15 Min: Merkblatt S. 1 lesen + 1× f_m,d berechnen' },
+            { id: 's_hb2', t: 'Schnee-/Windlasten & Schnittgrößen am Sparren', d: false, bite: '25 Min: Nur die Lastkombinationen aufschreiben' },
+            { id: 's_hb3', t: 'Spannungsnachweise, Querdruck & Durchbiegung', d: false, bite: '25 Min: Biegung + Schub an 1 Balken' },
+            { id: 's_hb4', t: 'Knicknachweis Stütze / Kopfband mit k_c', d: false, bite: '20 Min: k_c-Schema aus Merkblatt anwenden' },
+            { id: 's_hb5', t: 'Stirnversatz & Vorholzlänge (Entwurf.pdf)', d: false, bite: '25 Min: Vorholzlänge l_v für 1 Knoten rechnen' },
+            { id: 's_hb6', t: 'Nagel-/Schraubenverbindungen mit Laschen', d: false, bite: '20 Min: Mindestabstände a_1..a_4 markieren' }
+          ]
+        },
+        {
+          id: 'geo2', code: 'H 3.2', name: 'Geotechnik 2', prio: '5. · 22.02.', meta: 'Mo 22.02.27 · 11:30 (120 Min.) · Frist 08.02.', color: 'var(--c-geo)',
+          examDate: '2027-02-22', regUntil: '08.02.2027',
+          note: 'Schon stark vorgearbeitet (~63 %). Baugrube am 18./19.12. abschließen; parallel mit Baustatik vorbereiten!',
           items: [
             { id: 's_geo1', t: 'Konsolidierung & Setzungsdauer einer Tonschicht', d: true, bite: '15 Min: Formel t = T_v · h² / c_v kurz wiederholen' },
             { id: 's_geo2', t: 'Spannungen, iterative Grenztiefe & Einzelfundament', d: true, bite: '20 Min: 1 Grenztiefe-Tabelle nachrechnen' },
@@ -1542,10 +1736,12 @@ let LIVE_FITBIT = {
           ]
         },
         {
-          id: 'statik', code: 'H 1', name: 'Baustatik', prio: 'Stufe 1', meta: '120 Min. · PVL gesichert + 2 eigene Blätter', color: 'var(--c-statik)',
-          note: 'Baustatik-Deckel: Max. 3×90 Min/Woche! Aufgabe 1 (KGV) + 2 sichern schon ~60 % der Klausur.',
+          id: 'statik', code: 'H 1', name: 'Baustatik', prio: '6. · 23.02.', meta: 'Di 23.02.27 · 08:30 (120 Min.) · ⚠️ 0 Tage nach Geo 2! · Frist 09.02.', color: 'var(--c-statik)',
+          examDate: '2027-02-23', regUntil: '09.02.2027',
+          note: '⚠️ Liegt direkt 1 Tag nach Geo 2! Deshalb PVL 2 bis 16.12. sichern, am 22.12. 1:1 nachholen & alle 5 Typen früh bis Mitte Feb festziehen.',
           items: [
-            { id: 's_bs0', t: 'Statik-PVL formal abgegeben (Zulassung gesichert!)', d: true, bite: 'Erledigt – Prüfungszulassung steht!' },
+            { id: 's_bs0', t: 'Statik-PVL 1 formal abgegeben', d: true, bite: 'Erledigt!' },
+            { id: 's_bs_pvl2', t: 'Statik-PVL 2: Polplan & PdvV (Frist Mi 16.12. / 1:1 am 22.12.)', d: false, bite: '20 Min: Kochrezept 3 Hauptpole wiederholen' },
             { id: 's_bs1', t: 'Superpositionsprinzip / Schlusslinie & Gelenkträger', d: true, bite: '15 Min: 1 Gelenkträger-Momentenlinie skizzieren' },
             { id: 's_bs2', t: 'Schräge Stäbe – erst M, dann V (Lernbuch 2)', d: true, bite: '15 Min: Projektionslasten an 1 schrägen Stab' },
             { id: 's_bs3', t: 'Rahmen mit Gelenken & Pendelstab SELBST rechnen', d: false, bite: '20 Min: Nur die 3 Auflagerkräfte + Gelenkkraft an 1 Rahmen' },
@@ -1557,62 +1753,16 @@ let LIVE_FITBIT = {
           ]
         },
         {
-          id: 'baubetrieb', code: 'H 4.2', name: 'Baubetrieb 2', prio: 'Stufe 2', meta: '120 Min. · Di 10:15 Uni · Keine PVL', color: 'var(--c-baubetrieb)',
-          note: 'Dankbares Formblatt-Handwerk – perfekter 1,0–1,3 Kandidat auch an müden Tagen.',
+          id: 'stahlbau', code: 'H 7a', name: 'Stahlbau', prio: '7. · 25.02.', meta: 'Do 25.02.27 · 11:30 (90 Min.) · Frist 11.02.', color: 'var(--c-stahl)',
+          examDate: '2027-02-25', regUntil: '11.02.2027',
+          note: 'Finale Klausur! HÜ 1 & 2 schon komplett durch – HÜ 3 am Do 17.12. + Rest in den Ferien.',
           items: [
-            { id: 's_bb1', t: 'Mittellohn-Berechnung & Grundbegriffe', d: true, bite: '10 Min: Schema kurz wiederholen' },
-            { id: 's_bb2', t: 'Mengenvorberechnung & EKT (Lohn in h/ME!)', d: false, bite: '20 Min: 3 Zeilen im EKT-Formblatt ausfüllen' },
-            { id: 's_bb3', t: 'Formblatt Angebotssumme (% d.A. → % d. HK)', d: false, bite: '20 Min: Umrechnungsformel an 1 Zahlenbeispiel' },
-            { id: 's_bb4', t: 'Einzelkostenzuschläge, Kalkulationslohn & EP/GP', d: false, bite: '25 Min: 1 Position bis zum Einheitspreis rechnen' },
-            { id: 's_bb5', t: '4-Knoten-Netzplan (FA/FE/SA/SE/GP/FP)', d: false, bite: '20 Min: Vorwärts- & Rückwärtsrechnung an 6 Vorgängen' },
-            { id: 's_bb6', t: 'Grobterminplanung & Arbeitskräfte-Ganglinie', d: false, bite: '25 Min: 1 Ganglinie sauber aufzeichnen' },
-            { id: 's_bb7', t: 'Theoriefragen (DIN 276, BGL, VOB/B § 2)', d: false, bite: '15 Min: 5 Karteikarten zu DIN 276 & VOB/B' }
-          ]
-        },
-        {
-          id: 'stahlbau', code: 'H 7a', name: 'Stahlbau', prio: 'Stufe 1', meta: '90 Min. Teilklausur · Mi 08:30 Uni', color: 'var(--c-stahl)',
-          note: 'Klares EC-3-Kochrezept – Schnelligkeit beim Nachschlagen bringt die Top-Note.',
-          items: [
-            { id: 's_st1', t: 'Einwirkungen & Elastische Spannungen (HÜ 1–2)', d: true, bite: '15 Min: Sigma = N/A ± M/W prüfen' },
+            { id: 's_st1', t: 'Einwirkungen & Elastische Spannungen (HÜ 1–2)', d: true, bite: 'Erledigt (So 13.12.) ✓' },
             { id: 's_st2', t: 'Vergleichsspannung sigma_v & QKL (HÜ 3)', d: false, bite: '20 Min: QKL-Nachweis für 1 IPE-Träger' },
             { id: 's_st3', t: 'Plastische Tragfähigkeit M_pl,Rd & Interaktion (HÜ 4)', d: false, bite: '25 Min: M_pl für 1 Profil nachrechnen' },
             { id: 's_st4', t: 'Schraubverbindungen (Abscheren, Lochleibung)', d: false, bite: '25 Min: F_v,Rd & F_b,Rd für 1 Schraube M16' },
             { id: 's_st5', t: 'Schweißverbindungen (Kehlnähte, a-Maß)', d: false, bite: '20 Min: 1 Kehlnaht-Nachweis nach EC 3' },
             { id: 's_st6', t: 'Biegeknicken nach Ersatzstabverfahren (chi)', d: false, bite: '25 Min: Schlankheit lambda & chi an 1 Stütze' }
-          ]
-        },
-        {
-          id: 'holzbau', code: 'H 7b', name: 'Holzbau', prio: 'Stufe 1', meta: '90 Min. Teilklausur · Mi 12:00 Uni', color: 'var(--c-holz)',
-          note: 'Baut direkt auf Baustatik auf – festes EC-5-Ablaufprotokoll.',
-          items: [
-            { id: 's_hb1', t: 'NKL, KLED, k_mod & Bemessungsfestigkeiten f_d', d: false, bite: '15 Min: Merkblatt S. 1 lesen + 1× f_m,d berechnen' },
-            { id: 's_hb2', t: 'Schnee-/Windlasten & Schnittgrößen am Sparren', d: false, bite: '25 Min: Nur die Lastkombinationen aufschreiben' },
-            { id: 's_hb3', t: 'Spannungsnachweise, Querdruck & Durchbiegung', d: false, bite: '25 Min: Biegung + Schub an 1 Balken' },
-            { id: 's_hb4', t: 'Knicknachweis Stütze / Kopfband mit k_c', d: false, bite: '20 Min: k_c-Schema aus Merkblatt anwenden' },
-            { id: 's_hb5', t: 'Stirnversatz & Vorholzlänge (Entwurf.pdf)', d: false, bite: '25 Min: Vorholzlänge l_v für 1 Knoten rechnen' },
-            { id: 's_hb6', t: 'Nagel-/Schraubenverbindungen mit Laschen', d: false, bite: '20 Min: Mindestabstände a_1..a_4 markieren' }
-          ]
-        },
-        {
-          id: 'wasser', code: 'H 6.2', name: 'Wasserwirtschaft 2', prio: 'Stufe 3', meta: '120 Min. · OPEN BOOK (Papier erlaubt!)', color: 'var(--c-wasser)',
-          note: '40 + 40 + 40 Punkte. Dein gedruckter Open-Book-Ordner mit Registern ist dein größter Hebel.',
-          items: [
-            { id: 's_wa1', t: 'Grundlagen-Vorlesungen 1–3 aller 3 Units', d: true, bite: '15 Min: Ordnerstruktur prüfen' },
-            { id: 's_wa2', t: 'Open-Book-Ordner mit Farbregistern drucken', d: false, bite: '30 Min: 3 Trennblätter + Formel-Deckblatt erstellen' },
-            { id: 's_wa3', t: 'Siedlungsentwässerung (40 P.): Kanal, RRB, DWA-A 138', d: false, bite: '25 Min: 1 Manning-Strickler-Rechnung' },
-            { id: 's_wa4', t: 'Abwasserbehandlung (40 P.): EWP, Rechen, Belebung', d: false, bite: '25 Min: EWP & CSB-Fracht an 1 Aufgabe' },
-            { id: 's_wa5', t: 'Hochwasserschutz (40 P.): Unit-Hydrograph, Muskingum', d: false, bite: '25 Min: 1 kleine Muskingum-Tabelle ausfüllen' }
-          ]
-        },
-        {
-          id: 'verkehr', code: 'H 5.2', name: 'Verkehr 2 (Straße & Gleis)', prio: 'Stufe 3', meta: '120 Min. · Mo 08:30 Uni · Keine PVL', color: 'var(--c-verkehr)',
-          note: 'Im Dezember nur mitschreiben – aktives Auswendiglernen startet erst ab 28.12. & Januar!',
-          items: [
-            { id: 's_vk1', t: 'Bodenklassifikation DIN 18196 & Frost', d: true, bite: '10 Min: F1–F3 Frostklassen kurz abfragen' },
-            { id: 's_vk2', t: 'Verdichtung (Proctor) & Plattendruck (E_v2/E_v1)', d: false, bite: '20 Min: Aufgabe 1 & 2 durchsehen' },
-            { id: 's_vk3', t: 'RStO-Dimensionierung & frostsicherer Oberbau', d: false, bite: '20 Min: 1 Belastungsklasse in RStO nachschlagen' },
-            { id: 's_vk4', t: 'Asphalt-, Beton-, Pflasterdecken & QS', d: false, bite: '20 Min: 10 Fragen aus Fragen.pdf laut beantworten' },
-            { id: 's_vk5', t: 'Gleisbau: Schotteroberbau, Kräfte & Schichten', d: false, bite: '20 Min: Schichtenaufbau skizzieren' }
           ]
         }
       ];
@@ -1906,6 +2056,20 @@ let LIVE_FITBIT = {
                 isDirtySync = false;
                 anyRemoteOk = true;
               }
+            }
+            if (!silent) {
+              try {
+                const rLive = await fetch('./api/fitbit/sync', { cache: 'no-store' });
+                if (rLive.ok) {
+                  const lp = await rLive.json();
+                  if (!lp.connected) {
+                    const st = String((lp.status && lp.status.status) || '');
+                    if (st.includes('invalid_grant') || st.includes('expired') || st.includes('revoked')) {
+                      showToast('Fitbit-Token abgelaufen – einmal neu verbinden (Google Testmodus)', 5000);
+                    }
+                  }
+                }
+              } catch (e) {}
             }
             const [rFb, rCal] = await Promise.allSettled([
               fetch('./data/fitbit.json', { cache: 'no-store' }),
@@ -2549,16 +2713,44 @@ let LIVE_FITBIT = {
           });
         }
         lines.push('END:VCALENDAR', '');
-        const blob = new Blob([lines.join('\r\n')], { type: 'text/calendar;charset=utf-8' });
+        const icsText = lines.join('\r\n');
+        const fname = filename || 'Phil_Daily_OS_Apple_Kalender.ics';
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+
+        // On iOS Safari / Home-Screen PWA, <a download href="blob:..."> is silently ignored!
+        // Prefer native iOS Share Sheet with File (1 tap -> "Kalender"), fallback to direct data/server URL.
+        if (isIOS) {
+          try {
+            if (navigator.share && typeof File !== 'undefined') {
+              const file = new File([icsText], fname, { type: 'text/calendar' });
+              if (!navigator.canShare || navigator.canShare({ files: [file] })) {
+                navigator.share({ files: [file], title: 'Phil Daily OS Kalender' })
+                  .then(() => showToast('In Teilen-Menü „Kalender“ antippen ✓'))
+                  .catch(() => {});
+                return;
+              }
+            }
+          } catch (e) {}
+          if (isLocalServerHost()) {
+            window.location.href = './api/calendar/ics';
+            showToast('Öffne Apple Kalender Import...');
+            return;
+          }
+          window.location.href = 'data:text/calendar;charset=utf-8,' + encodeURIComponent(icsText);
+          showToast('Kalender-Import gestartet ✓');
+          return;
+        }
+
+        const blob = new Blob([icsText], { type: 'text/calendar;charset=utf-8' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = filename || 'Phil_Daily_OS_Apple_Kalender.ics';
+        a.download = fname;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         setTimeout(() => URL.revokeObjectURL(url), 1500);
-        showToast('Apple Kalender (.ics) geladen ✓');
+        showToast('.ics geladen – doppelt anklicken für Kalender (für Auto-Sync: iCloud unter Status verbinden)');
       };
 
       // =====================================================================
@@ -2576,9 +2768,10 @@ let LIVE_FITBIT = {
       let calEventFormOpen = false;
       let openWeekDays = new Set([dayIdxOfIso(selectedIso)]);
 
-      let studySubTab = 'faecher'; // 'faecher' | 'wochen' | 'phasen'
-      let curStudyWeekIdx = 0;
+      let studySubTab = 'faecher'; // 'faecher' | 'wochen' | 'klausuren' | 'phasen'
+      let curStudyWeekIdx = Math.max(0, STUDY_WEEKS.findIndex(w => w.days.some(d => d.iso >= todayLocalIso())));
       let expandedSubjects = new Set(['statik']);
+      let focusTimer = { remSec: 0, totalSec: 0, running: false, label: '', iv: null };
 
       let kopfFilter = 'open'; // 'open' | 'parked' | 'done'
       let kopfCategory = 'Gedanke';
@@ -2741,6 +2934,79 @@ let LIVE_FITBIT = {
 
       window.setStudySubTab = function (t) { studySubTab = t; render(); };
       window.selectStudyWeek = function (idx) { curStudyWeekIdx = idx; render(); };
+
+      function daysUntilIso(targetIso) {
+        const a = new Date(todayLocalIso() + 'T00:00:00');
+        const b = new Date(targetIso + 'T00:00:00');
+        return Math.round((b - a) / 86400000);
+      }
+
+      function fmtTimer(sec) {
+        const s = Math.max(0, Math.floor(sec));
+        return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+      }
+
+      function updateFocusTimerDom() {
+        const disp = document.getElementById('focus-timer-display');
+        const lbl = document.getElementById('focus-timer-label');
+        const btn = document.getElementById('focus-timer-toggle');
+        if (disp) disp.textContent = fmtTimer(focusTimer.remSec);
+        if (lbl) lbl.textContent = focusTimer.label || 'Anti-Chillen Timer';
+        if (btn) btn.textContent = focusTimer.running ? 'Pause' : (focusTimer.remSec > 0 ? 'Weiter' : 'Start');
+      }
+
+      window.startFocusTimer = function (mins, label) {
+        if (focusTimer.iv) clearInterval(focusTimer.iv);
+        focusTimer = { remSec: mins * 60, totalSec: mins * 60, running: true, label, iv: null };
+        focusTimer.iv = setInterval(() => {
+          if (!focusTimer.running) return;
+          if (focusTimer.remSec > 0) {
+            focusTimer.remSec--;
+            updateFocusTimerDom();
+          } else {
+            focusTimer.running = false;
+            clearInterval(focusTimer.iv);
+            focusTimer.iv = null;
+            focusTimer.label = label + ' · Fertig! ✓';
+            updateFocusTimerDom();
+            try {
+              const ac = new (window.AudioContext || window.webkitAudioContext)();
+              const osc = ac.createOscillator();
+              osc.frequency.value = 880;
+              osc.connect(ac.destination);
+              osc.start();
+              setTimeout(() => { osc.stop(); ac.close(); }, 350);
+            } catch (e) {}
+          }
+        }, 1000);
+        render();
+      };
+
+      window.toggleFocusTimer = function () {
+        if (focusTimer.remSec <= 0) { startFocusTimer(45, '45\' Fokus-Block'); return; }
+        focusTimer.running = !focusTimer.running;
+        if (focusTimer.running && !focusTimer.iv) {
+          focusTimer.iv = setInterval(() => {
+            if (!focusTimer.running) return;
+            if (focusTimer.remSec > 0) {
+              focusTimer.remSec--;
+              updateFocusTimerDom();
+            } else {
+              focusTimer.running = false;
+              clearInterval(focusTimer.iv);
+              focusTimer.iv = null;
+              updateFocusTimerDom();
+            }
+          }, 1000);
+        }
+        updateFocusTimerDom();
+      };
+
+      window.resetFocusTimer = function () {
+        if (focusTimer.iv) clearInterval(focusTimer.iv);
+        focusTimer = { remSec: 0, totalSec: 0, running: false, label: '', iv: null };
+        render();
+      };
 
       // "Kopf frei" (Brain-Dump)
       window.setKopfCategory = function (cat) { kopfCategory = cat; render(); };
@@ -2909,8 +3175,16 @@ let LIVE_FITBIT = {
           });
           const data = await res.json();
           if (data.ok) {
-            if (out) out.innerHTML = `Veröffentlicht ✓ · Deine weltweite HTTPS-URL: <a href="${esc(data.pages_url)}" target="_blank" rel="noopener" style="color:var(--sage);font-weight:700;">${esc(data.pages_url)}</a> (in 1–2 Min live!)`;
-            showToast('GitHub Pages veröffentlicht ✓');
+            const sec = data.secrets_synced || {};
+            const secTxt = sec.ok
+              ? ` · ${(sec.set || []).length} Secrets automatisch eingetragen ✓`
+              : (sec.errors && sec.errors.length ? ` · Secrets-Hinweis: ${esc(sec.errors[0])}` : '');
+            const wfTxt = data.workflow_triggered ? ' · 24/7 Cloud-Sync gestartet ✓' : '';
+            const warnHtml = data.fitbit_warning
+              ? `<div style="margin-top:6px;color:var(--amber);font-weight:650;">⚠️ ${esc(data.fitbit_warning)}</div>`
+              : '';
+            if (out) out.innerHTML = `Veröffentlicht ✓${secTxt}${wfTxt} · Deine weltweite HTTPS-URL: <a href="${esc(data.pages_url)}" target="_blank" rel="noopener" style="color:var(--sage);font-weight:700;">${esc(data.pages_url)}</a> (in 1–2 Min live!)${warnHtml}`;
+            showToast(data.fitbit_connected ? 'GitHub + 24/7 Fitbit-Sync aktiviert ✓' : 'GitHub Pages veröffentlicht (Fitbit noch neu verbinden)');
           } else {
             if (out) out.textContent = 'Fehler: ' + (data.error || 'Unbekannt');
           }
@@ -2952,19 +3226,36 @@ let LIVE_FITBIT = {
         if (isLocalServerHost()) {
           showToast('Aktualisiere Fitbit live...');
           try {
-            const res = await fetch('./api/fitbit/sync');
+            const res = await fetch('./api/fitbit/sync', { cache: 'no-store' });
             const p = await res.json();
             if (p.connected && p.data) {
-              const rFb = await fetch('./data/fitbit.json');
+              const rFb = await fetch('./data/fitbit.json', { cache: 'no-store' });
               if (rFb.ok) {
                 LIVE_FITBIT = await rFb.json();
                 try { localStorage.setItem('sub315_live_fitbit_cache', JSON.stringify(LIVE_FITBIT)); } catch (e) {}
               }
               render();
-              showToast('Fitbit-Daten aktualisiert ✓');
+              showToast('Fitbit-Daten frisch geladen ✓');
               return;
             }
-          } catch (e) {}
+            const errTxt = (p.status && p.status.status) ? String(p.status.status) : 'Fitbit nicht verbunden';
+            if (errTxt.includes('invalid_grant') || errTxt.includes('expired') || errTxt.includes('revoked')) {
+              showToast('Fitbit-Token abgelaufen (Google 7-Tage-Testmodus) – bitte einmal neu verbinden!', 5000);
+            } else {
+              showToast('Fitbit-Sync fehlgeschlagen: ' + errTxt.slice(0, 70), 4500);
+            }
+            return;
+          } catch (e) {
+            showToast('Lokaler Server nicht erreichbar');
+            return;
+          }
+        }
+        // On GitHub Pages (5G / iPhone): trigger the 24/7 Cloud Action first if PAT is configured!
+        const gh = loadGhConfig();
+        if (gh.owner && gh.repo && gh.token) {
+          await window.triggerGithubAction();
+          setTimeout(() => syncAll(true), 28000);
+          return;
         }
         await syncAll(false);
       };
@@ -3039,8 +3330,9 @@ let LIVE_FITBIT = {
                 <div style="min-width:0;">
                   <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:3px;">
                     <span class="cal-dot" style="width:7px;height:7px;background:${meta.color};"></span>
-                    <span class="xs" style="font-weight:700;color:var(--ink-soft);">${esc(b.subj)} · ${esc(meta.code)}</span>
-                    <span class="xs muted">· ${esc(b.dur)}</span>
+                    <div class="xs muted" style="font-weight:700;color:var(--ink-soft);">${esc(b.subj)} · ${esc(meta.code)}</div>
+                    <div class="xs muted">· ${esc(b.dur)}</div>
+                    ${b.fileHint ? `<div class="xs muted">· 📄 ${esc(b.fileHint)}</div>` : ''}
                   </div>
                   <div style="font-weight:600;font-size:14px;${checked ? 'text-decoration:line-through;' : ''}">${esc(b.title)}</div>
                   <div class="xs muted mt-2" style="margin-top:3px;">${esc(b.detail)}</div>
@@ -3322,16 +3614,36 @@ let LIVE_FITBIT = {
                 </div>` : ''}
             </section>
 
-            <!-- TODAY STUDY MINI-STEPS -->
+            <!-- TODAY STUDY MINI-STEPS + ANTI-CHILLEN TIMER -->
             <section class="card">
               <div class="flex-between">
                 <div>
-                  <div class="section-kicker">Studium heute · Kleine machbare Schritte</div>
+                  <div class="section-kicker">Studium heute · Weniger, aber sicher</div>
                   <h2 class="card-title" style="margin-top:3px;">${todaySched.studyDay ? esc(todaySched.studyDay.mode) : 'Kein Pflichtblock heute'}</h2>
                 </div>
                 <button type="button" class="cta-pill soft sm" onclick="setTab('lernen')">Alle 7 Fächer (${overallStudy.pct} %)</button>
               </div>
+              ${(() => {
+                const nextEx = EXAMS.find(ex => daysUntilIso(ex.date) >= 0);
+                if (!nextEx) return '';
+                const dLeft = daysUntilIso(nextEx.date);
+                return `<div class="xs muted mt-2">Nächste Klausur: <strong style="color:var(--ink);">${esc(nextEx.name)}</strong> (${esc(nextEx.dateLabel)} · in ${dLeft} ${dLeft === 1 ? 'Tag' : 'Tagen'}) · <a href="#" style="color:var(--accent);text-decoration:none;font-weight:600;" onclick="setTab('lernen');setStudySubTab('klausuren');return false;">Alle 7 Termine →</a></div>`;
+              })()}
               ${todaySched.studyDay && todaySched.studyDay.uni ? `<div class="tag slate mt-2">Uni: ${esc(todaySched.studyDay.uni)}</div>` : ''}
+              <div class="card-soft mt-3" style="padding:10px 12px;">
+                <div class="flex-between" style="gap:8px;flex-wrap:wrap;">
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <span id="focus-timer-display" style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:18px;font-weight:700;">${focusTimer.remSec > 0 ? fmtTimer(focusTimer.remSec) : '00:00'}</span>
+                    <span id="focus-timer-label" class="xs muted">${esc(focusTimer.label || 'Heimkomm-Ritual: Timer statt versacken')}</span>
+                  </div>
+                  <div class="form-row" style="gap:6px;">
+                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(30, '30\\x27 Heimkomm-Pause')">30' Pause</button>
+                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(45, '45\\x27 Fokus-Sprint')">45' Fokus</button>
+                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(90, '90\\x27 Pflichtblock')">90' Block</button>
+                    ${focusTimer.remSec > 0 || focusTimer.label ? `<button type="button" id="focus-timer-toggle" class="cta-pill sm" onclick="toggleFocusTimer()">${focusTimer.running ? 'Pause' : 'Weiter'}</button><button type="button" class="cta-pill soft sm" onclick="resetFocusTimer()">Reset</button>` : ''}
+                  </div>
+                </div>
+              </div>
               <div class="stack-sm mt-3">
                 ${todaySched.studyDay && todaySched.studyDay.blocks.length
                   ? todaySched.studyDay.blocks.map(renderStudyBlockCard).join('')
@@ -3773,12 +4085,47 @@ let LIVE_FITBIT = {
                   <div class="stack-sm mt-3">${d.blocks.map(renderStudyBlockCard).join('')}</div>
                 </article>`).join('')}
             </div>`;
+        } else if (studySubTab === 'klausuren') {
+          const blocks = ['Block A', 'Block B'];
+          body = `
+            <div class="why-box" style="margin-bottom:14px;">
+              <strong>WiSe 26/27 Strategie (Frankfurt UAS, Stand 28.10.26):</strong> Zwischen <strong>Block A (02.–10.02.)</strong> und <strong>Block B (18.–25.02.)</strong> liegen volle 7 Tage. Einziger Engpass ist <strong>Geo 2 (22.02.) → Baustatik (23.02.)</strong> mit 0 Tagen Pause – deshalb sichern wir beide schon bis Mitte Feb ab!
+            </div>
+            ${blocks.map(bl => {
+              const list = EXAMS.filter(e => e.block === bl);
+              return `
+                <section class="card" style="margin-bottom:14px;">
+                  <div class="section-kicker">${bl === 'Block A' ? 'Block A · 02.–10. Februar 2027' : 'Block B · 18.–25. Februar 2027'}</div>
+                  <div class="stack-sm mt-3">
+                    ${list.map(ex => {
+                      const m = SUBJ_META[ex.subj] || SUBJ_META.Puffer;
+                      const dl = daysUntilIso(ex.date);
+                      return `
+                        <div class="card-soft">
+                          <div class="flex-between" style="align-items:flex-start;gap:10px;">
+                            <div>
+                              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                                <span class="cal-dot" style="width:8px;height:8px;background:${m.color};"></span>
+                                <span class="xs" style="font-weight:700;color:var(--ink-soft);">${esc(ex.code)} · Nr. ${esc(ex.nr)} · ${esc(ex.dur)}</span>
+                              </div>
+                              <div style="font-weight:600;font-size:15px;margin-top:3px;">${esc(ex.name)}</div>
+                              <div class="xs muted mt-2" style="margin-top:3px;"><strong>${esc(ex.dateLabel)} · ${esc(ex.time)}</strong> · FranCa-Anmeldung bis <strong>${esc(ex.regUntil)}</strong></div>
+                              <div class="xs muted" style="margin-top:2px;">${esc(ex.note)}</div>
+                            </div>
+                            <span class="tag ${dl <= 14 ? 'amber' : 'sage'}">${dl >= 0 ? `in ${dl} T` : 'Geschafft'}</span>
+                          </div>
+                        </div>`;
+                    }).join('')}
+                  </div>
+                </section>`;
+            }).join('')}`;
         } else {
           const phases = [
-            ['Phase 1 · 12.11.–20.12.2026', 'Fundament & PVLs abräumen', 'Statik-PVL gesichert! Jetzt Rahmen + KGV (≈ 55 % der Klausur), Geo 2 Baugrube abschließen und Stahl/Holz mitrechnen. Baustatik-Deckel: max. 3×90 Min/Woche!'],
-            ['Phase 2 · 21.12.–03.01.2027', 'Weihnachts-Booster & Konsolidierung', '24.–25.12. & 01.01. komplett frei! In 10 fokussierten Tagen alle Restthemen abschließen, 2 Baustatik-Blätter schreiben & erste Probeklausur-Runde in allen 7 Fächern.'],
-            ['Phase 3 · 04.01.–29.01.2027', 'Altklausuren auf Stoppuhr & Eingrenzungen', 'Keine Folien mehr von vorne lesen! Wasser 2 Open-Book-Ordner & Verkehr Fragenkatalog hochfahren. Pflicht in Woche 14 (25.–29.01.): letzte Vorlesungen & Sprechstunden!'],
-            ['Phase 4 · 01.02.–28.02.2027', 'Prüfungs-Sprint (Ziel ≤ 1,7)', 'Rückwärts nach exakten Klausurterminen gestaffelt – nur noch Altklausuren unter Stoppuhr und gezielte Fehlerkorrektur.']
+            ['Phase 1 · 15.–20. Dez 2026', 'PVL 2 abgeben & Basis abrunden (90–120 Min./Block)', 'Di & Mi 100 % Fokus auf Baustatik-PVL 2 (Abgabe Mi 16.12.). Do–Sa noch Stahlbau HÜ 3, Baubetrieb Aufg. 2+3 & Geo 2 Baugrube komplett abhaken.'],
+            ['Phase 2 · 21. Dez–03. Jan 2027', 'Weihnachts-Booster (max. 2 Blöcke/Tag)', '24./25.12. & 01.01. komplett frei! Di 22.12.: PVL 2 1:1 in Ruhe nachholen. Alle 7 Fächer inkl. Baustatik (5 Typen + 2 Blätter) & Wasser Open-Book-Ordner auf 100 % bringen.'],
+            ['Phase 3 · 04.–31. Jan 2027', 'Block A hochfahren + Block B warmhalten', 'Anmeldefristen FranCa: Wasser (19.01.), Baubetrieb (22.01.), Verkehr (27.01.). Pflicht-Termin: Di 26.01. Wasser Abschluss-Vorlesung!'],
+            ['Phase 4 · 02.–10. Feb 2027', 'Klausur-Block A (Wasser 02.02. · Baubetrieb 05.02. · Verkehr 10.02.)', 'Gezielte 2–4-Tage-Sprints vor jeder Block-A-Prüfung – am Mi 10.02. ab mittags Pause feiern!'],
+            ['Phase 5 · 11.–25. Feb 2027', 'Klausur-Block B (Holz 18.02. · Geo2 22.02. · Statik 23.02. · Stahl 25.02.)', 'Wegen 0 Tagen zwischen Geo 2 & Baustatik laufen beide ab 11.02. parallel mit Holzbau. Finale am Do 25.02. mit Stahlbau!']
           ];
           body = `
             <div class="stack">
@@ -3810,11 +4157,12 @@ let LIVE_FITBIT = {
             </div>
             <div class="prog-track mt-3"><div class="prog-fill" style="width:${stats.pct}%;"></div></div>
             <div class="why-box mt-3">
-              <strong>Anti-Überforderungs-Regel:</strong> Du musst heute nicht „ein ganzes Fach“ schaffen. Schon <strong>1 kleiner Schritt (15–30 Min)</strong> bringt deinen Balken sichtbar weiter – und nach max. 3×90 Min/Woche Baustatik klappst du es guten Gewissens zu.
+              <strong>Anti-Überforderungs-Regel:</strong> An Uni-Tagen maximal <strong>1 Block (90 Min.)</strong> mit fester 30'-Heimkomm-Pause + Timer, an freien Tagen maximal <strong>2 Blöcke</strong>. Danach guten Gewissens zuklappen!
             </div>
             <div class="seg-pills mt-3">
               <button type="button" class="${studySubTab === 'faecher' ? 'active' : ''}" onclick="setStudySubTab('faecher')">7 Fächer &amp; Schritte</button>
               <button type="button" class="${studySubTab === 'wochen' ? 'active' : ''}" onclick="setStudySubTab('wochen')">Wochenplan</button>
+              <button type="button" class="${studySubTab === 'klausuren' ? 'active' : ''}" onclick="setStudySubTab('klausuren')">Klausuren</button>
               <button type="button" class="${studySubTab === 'phasen' ? 'active' : ''}" onclick="setStudySubTab('phasen')">Phasen</button>
             </div>
           </section>
@@ -3943,7 +4291,7 @@ let LIVE_FITBIT = {
                 <div class="form-row">
                   <button type="submit" class="cta-pill sm">Speichern &amp; 2-Wege-Sync testen</button>
                   <button type="button" class="cta-pill soft sm" onclick="triggerGithubAction()">⚡ 24/7 Fitbit/Kalender Action auslösen</button>
-                  ${isLoc ? `<button type="button" class="cta-pill soft sm" onclick="deployToGithubLocal()">🚀 Auf GitHub Pages veröffentlichen (ohne git)</button>` : ''}
+                  ${isLoc ? `<button type="button" class="cta-pill soft sm" onclick="deployToGithubLocal()">🚀 Auf GitHub veröffentlichen &amp; 24/7-Sync aktivieren</button>` : ''}
                 </div>
                 <div id="gh-deploy-msg" class="xs muted"></div>
               </form>
@@ -4052,7 +4400,10 @@ let LIVE_FITBIT = {
                   <div class="section-kicker">Google Health API v4 · 24/7</div>
                   <h2 class="card-title" style="margin-top:3px;">Fitbit Telemetrie</h2>
                 </div>
-                <button type="button" class="cta-pill soft sm" onclick="syncFitbitLive()">↻ Aktualisieren</button>
+                <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                  ${isLoc ? `<a href="./api/fitbit/start" class="cta-pill soft sm" style="text-decoration:none;">🔑 Neu verbinden</a>` : ''}
+                  <button type="button" class="cta-pill soft sm" onclick="syncFitbitLive()">↻ Aktualisieren</button>
+                </div>
               </div>
               <div class="metric-strip">
                 <div class="metric-chip"><small>Ruhepuls / HRV</small><strong>${fbRec && fbRec.resting_hr_bpm != null ? fbRec.resting_hr_bpm + ' bpm' : '–'} · ${fbRec ? fmtNum(fbRec.hrv_avg_ms) + ' ms' : '–'}</strong></div>
@@ -4142,6 +4493,27 @@ let LIVE_FITBIT = {
 
       // Initial background sync + auto-reconnect on network return
       if (location.protocol === 'http:' || location.protocol === 'https:') {
+        if (isLocalServerHost() && !loadGhConfig().owner) {
+          fetch('./api/github/status', { cache: 'no-store' })
+            .then(r => r.ok ? r.json() : null)
+            .then(res => {
+              const cfg = res && res.config;
+              if (cfg && cfg.owner) {
+                const cur = loadGhConfig();
+                if (!cur.owner) {
+                  saveGhConfig({
+                    owner: cfg.owner,
+                    repo: cfg.repo || 'daily-os',
+                    branch: cfg.branch || 'main',
+                    private_data_repo: cfg.private_data_repo || '',
+                    token: cur.token || ''
+                  });
+                  if (curTab === 'status') render();
+                }
+              }
+            })
+            .catch(() => {});
+        }
         setTimeout(() => syncAll(true), 300);
         window.addEventListener('online', () => syncAll(true));
         document.addEventListener('visibilitychange', () => {

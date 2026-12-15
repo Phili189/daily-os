@@ -62,7 +62,12 @@ def run_sync(cloud_mode: bool = False) -> dict:
         return {"ok": False, "error": data}
 
     suffix = "24/7 Cloud-Sync (GitHub Actions)" if cloud_mode else "Automatisch synchronisiert"
-    now_str = datetime.datetime.now().strftime(f"%d.%m.%Y %H:%M Uhr · {suffix}")
+    try:
+        from zoneinfo import ZoneInfo
+        now_local = datetime.datetime.now(ZoneInfo("Europe/Berlin"))
+    except Exception:
+        now_local = datetime.datetime.now()
+    now_str = now_local.strftime(f"%d.%m.%Y %H:%M Uhr · {suffix}")
     rec_days = data.get("daily_recovery", [])
     rec_rev = list(reversed(rec_days))
     energy_rev = [

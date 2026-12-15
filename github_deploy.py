@@ -305,6 +305,125 @@ def enable_github_pages(owner: str, repo: str, branch: str, token: str) -> Tuple
     return False, f"GitHub Pages Hinweis (HTTP {st2}): {data2.get('message', '')}"
 
 
+def _encrypt_github_secret(public_key_b64: str, secret_value: str) -> str:
+    """Encrypts a secret value for GitHub Actions REST API using Libsodium SealedBox (PyNaCl)."""
+    from nacl import encoding, public
+    pk = public.PublicKey(public_key_b64.encode("utf-8"), encoding.Base64Encoder())
+    sealed = public.SealedBox(pk).encrypt(secret_value.encode("utf-8"))
+    return base64.b64encode(sealed).decode("utf-8")
+
+
+def sync_github_actions_secrets(
+    owner: str,
+    repo: str,
+    token: str,
+    private_data_repo: str = "",
+) -> Dict[str, Any]:
+    """
+    Uploads local Fitbit OAuth credentials & refresh_token (plus optional DATA_REPO/DATA_REPO_TOKEN)
+    into encrypted GitHub Actions Repository Secrets (NEVER committed to git!).
+    """
+    secrets_to_set: Dict[str, str] = {}
+    cred_file = BASE_DIR / "mcp" / "fitbit_credentials.json"
+    tok_file = BASE_DIR / "mcp" / "fitbit_tokens.json"
+    if cred_file.exists():
+        try:
+            c = json.loads(cred_file.read_text(encoding="utf-8"))
+            if c.get("client_id"):
+                secrets_to_set["FITBIT_CLIENT_ID"] = str(c["client_id"]).strip()
+            if c.get("client_secret"):
+                secrets_to_set["FITBIT_CLIENT_SECRET"] = str(c["client_secret"]).strip()
+        except Exception:
+            pass
+    if tok_file.exists():
+        try:
+            t = json.loads(tok_file.read_text(encoding="utf-8"))
+            if t.get("refresh_token"):
+                secrets_to_set["FITBIT_REFRESH_TOKEN"] = str(t["refresh_token"]).strip()
+        except Exception:
+            pass
+    if private_data_repo:
+        secrets_to_set["DATA_REPO"] = f"{owner}/{private_data_repo}"
+        secrets_to_set["DATA_REPO_TOKEN"] = token
+
+    if not secrets_to_set:
+        return {"ok": False, "set": [], "errors": ["Keine lokalen Fitbit-Zugangsdaten gefunden."]}
+
+    st_k, key_data = _gh_request("GET", f"/repos/{owner}/{repo}/actions/secrets/public-key", token)
+    if st_k != 200 or not key_data.get("key") or not key_data.get("key_id"):
+        return {
+            "ok": False,
+            "set": [],
+            "errors": [f"Actions Public-Key nicht abrufbar (HTTP {st_k}): {key_data.get('message', '')}"],
+        }
+
+    pub_key = key_data["key"]
+    key_id = key_data["key_id"]
+    set_names: List[str] = []
+    errors: List[str] = []
+    for name, val in secrets_to_set.items():
+        try:
+            enc = _encrypt_github_secret(pub_key, val)
+        except Exception as e:
+            errors.append(f"{name}: Verschlüsselung fehlgeschlagen ({e})")
+            return {"ok": False, "set": set_names, "errors": errors}
+        st_s, res_s = _gh_request(
+            "PUT",
+            f"/repos/{owner}/{repo}/actions/secrets/{name}",
+            token,
+            {"encrypted_value": enc, "key_id": key_id},
+        )
+        if st_s in (201, 204):
+            set_names.append(name)
+        else:
+            errors.append(f"{name}: HTTP {st_s} {res_s.get('message', '')}")
+
+    return {"ok": len(errors) == 0, "set": set_names, "errors": errors}
+
+
+def trigger_sync_workflow(owner: str, repo: str, branch: str, token: str) -> Tuple[bool, str]:
+    """Triggers `.github/workflows/sync.yml` via workflow_dispatch (retries briefly after first push)."""
+    last_msg = ""
+    for attempt in range(3):
+        st, data = _gh_request(
+            "POST",
+            f"/repos/{owner}/{repo}/actions/workflows/sync.yml/dispatches",
+            token,
+            {"ref": branch},
+        )
+        if st in (200, 201, 204):
+            return True, "triggered"
+        last_msg = f"HTTP {st}: {data.get('message', '')}"
+        if attempt < 2:
+            time.sleep(2.0)
+    return False, last_msg
+
+
+def _refresh_local_fitbit_for_deploy() -> Tuple[bool, str]:
+    """Checks local Fitbit OAuth status and refreshes data/fitbit.json if connected."""
+    try:
+        mcp_dir = str(BASE_DIR / "mcp")
+        if mcp_dir not in sys.path:
+            sys.path.insert(0, mcp_dir)
+        if str(BASE_DIR) not in sys.path:
+            sys.path.insert(0, str(BASE_DIR))
+        import fitbit_mcp_server as fitbit_mcp
+        st = json.loads(fitbit_mcp.fitbit_status())
+        if st.get("connected"):
+            import sync_fitbit_to_plan
+            res = sync_fitbit_to_plan.run_sync(cloud_mode=False)
+            if res.get("ok"):
+                return True, ""
+            return False, f"Fitbit-Abruf fehlgeschlagen: {res.get('error', '')}"
+        return False, (
+            "Lokales Fitbit-Token ist abgelaufen oder noch nicht verbunden — "
+            "bitte zuerst Google-App veröffentlichen & Fitbit einmal neu verbinden, "
+            "dann diesen Button nochmal klicken."
+        )
+    except Exception as e:
+        return False, f"Fitbit-Status nicht prüfbar: {e}"
+
+
 def deploy(
     owner: str,
     repo: str,
@@ -318,7 +437,7 @@ def deploy(
     token = token.strip()
     drepo = _normalize_repo_name(private_data_repo)
     if not owner or not repo or not token:
-        return {"ok": False, "error": "Bitte GitHub Benutzername, Repo-Name und Personal Access Token (PAT) angeben."}
+        return {"ok": False, "error": "Bitte GitHub Benutzername, Repo-Name und Classic Personal Access Token (PAT) angeben."}
 
     # Validate PAT upfront for clear German error reporting
     st_u, user_obj = _gh_request("GET", "/user", token)
@@ -333,6 +452,8 @@ def deploy(
         if "403" in msg_r:
             msg_r += " — Tipp: Classic PAT braucht die Haken 'repo' UND 'workflow'."
         return {"ok": False, "error": msg_r}
+
+    fitbit_connected, fitbit_warning = _refresh_local_fitbit_for_deploy()
 
     separate_data = bool(drepo)
     files = collect_safe_files(BASE_DIR, include_data=not separate_data)
@@ -360,6 +481,11 @@ def deploy(
         else:
             data_repo_info = {"repo": f"{owner}/{drepo}", "ok": False, "error": msg_dr}
 
+    secrets_res = sync_github_actions_secrets(owner, repo, token, private_data_repo=drepo)
+    wf_ok, wf_msg = (False, "skipped_fitbit_not_connected")
+    if fitbit_connected:
+        wf_ok, wf_msg = trigger_sync_workflow(owner, repo, branch, token)
+
     # Save non-secret config locally (no token stored on disk unless user explicitly opts in)
     GITHUB_CFG_FILE.write_text(
         json.dumps(
@@ -384,6 +510,12 @@ def deploy(
         "pages_enabled": ok_pg,
         "pages_url": pages_url if ok_pg else f"https://{owner}.github.io/{repo}/",
         "secrets_url": f"https://github.com/{owner}/{repo}/settings/secrets/actions",
+        "secrets_synced": secrets_res,
+        "workflow_triggered": wf_ok,
+        "workflow_msg": wf_msg,
+        "actions_url": f"https://github.com/{owner}/{repo}/actions",
+        "fitbit_connected": fitbit_connected,
+        "fitbit_warning": fitbit_warning,
         "data_repo": data_repo_info,
     }
 

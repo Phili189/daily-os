@@ -28,20 +28,23 @@ jobs:
           python-version: "3.11"
 
       - name: Sync optional private data repo (pull before run)
-        if: ${{ secrets.DATA_REPO != '' && secrets.DATA_REPO_TOKEN != '' }}
         env:
           DATA_REPO: ${{ secrets.DATA_REPO }}
           DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
           REPO_OWNER: ${{ github.repository_owner }}
         run: |
-          FULL_DATA_REPO="$DATA_REPO"
-          case "$FULL_DATA_REPO" in
-            */*) ;;
-            *) FULL_DATA_REPO="${REPO_OWNER}/${FULL_DATA_REPO}" ;;
-          esac
-          git clone "https://x-access-token:${DATA_REPO_TOKEN}@github.com/${FULL_DATA_REPO}.git" _private_data
-          mkdir -p data
-          cp -f _private_data/data/*.json data/ 2>/dev/null || true
+          if [ -n "$DATA_REPO" ] && [ -n "$DATA_REPO_TOKEN" ]; then
+            FULL_DATA_REPO="$DATA_REPO"
+            case "$FULL_DATA_REPO" in
+              */*) ;;
+              *) FULL_DATA_REPO="${REPO_OWNER}/${FULL_DATA_REPO}" ;;
+            esac
+            git clone "https://x-access-token:${DATA_REPO_TOKEN}@github.com/${FULL_DATA_REPO}.git" _private_data
+            mkdir -p data
+            cp -f _private_data/data/*.json data/ 2>/dev/null || true
+          else
+            echo "Kein separates Privates Daten-Repo konfiguriert — nutze Haupt-Repo data/."
+          fi
 
       - name: Sync Google Fitbit / Health v4 telemetry
         env:
@@ -53,40 +56,45 @@ jobs:
           if [ -n "$FITBIT_CLIENT_ID" ] && [ -n "$FITBIT_CLIENT_SECRET" ] && [ -n "$FITBIT_REFRESH_TOKEN" ]; then
             python sync_fitbit_to_plan.py --cloud
           else
-            echo "Fitbit Secrets noch nicht gesetzt — überspringe Fitbit-Sync."
+            echo "FEHLER: FITBIT_CLIENT_ID, FITBIT_CLIENT_SECRET oder FITBIT_REFRESH_TOKEN fehlt in GitHub Secrets!"
+            exit 1
           fi
 
-      - name: Sync Apple Calendar (iCloud CalDAV) & Conflict Adaptation
+      - name: Refresh static calendar export (.ics only)
+        run: |
+          python apple_calendar_sync.py --ics-only || echo "Kalender-Refresh optional übersprungen"
+
+      - name: Push updated data to private data repo or public repo
         env:
-          ICLOUD_EMAIL: ${{ secrets.ICLOUD_EMAIL }}
-          ICLOUD_APP_PASSWORD: ${{ secrets.ICLOUD_APP_PASSWORD }}
-          ICLOUD_CALENDAR_NAME: ${{ secrets.ICLOUD_CALENDAR_NAME }}
+          DATA_REPO: ${{ secrets.DATA_REPO }}
+          DATA_REPO_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
         run: |
-          python apple_calendar_sync.py --sync
-
-      - name: Push updated data to optional private data repo (never overwrites user_state.json)
-        if: ${{ secrets.DATA_REPO != '' && secrets.DATA_REPO_TOKEN != '' }}
-        run: |
-          mkdir -p _private_data/data
-          cp -f data/fitbit.json data/calendar.json data/plan.ics _private_data/data/ 2>/dev/null || true
-          cd _private_data
-          git config user.name "Phil Daily OS Bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/fitbit.json data/calendar.json data/plan.ics
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: 24/7 sync fitbit & calendar"
-            git pull --rebase --autostash || true
-            git push || (git pull --rebase --autostash && git push)
-          fi
-
-      - name: Commit updated public data & plan.ics
-        if: ${{ secrets.DATA_REPO == '' }}
-        run: |
-          git config user.name "Phil Daily OS Bot"
-          git config user.email "actions@users.noreply.github.com"
-          git add data/fitbit.json data/calendar.json data/plan.ics
-          if ! git diff --cached --quiet; then
-            git commit -m "chore: 24/7 sync fitbit & apple calendar"
-            git pull --rebase --autostash || true
-            git push || (git pull --rebase --autostash && git push)
+          if [ -n "$DATA_REPO" ] && [ -n "$DATA_REPO_TOKEN" ] && [ -d "_private_data/.git" ]; then
+            mkdir -p _private_data/data
+            cp -f data/fitbit.json data/calendar.json data/plan.ics _private_data/data/ 2>/dev/null || true
+            cd _private_data
+            git config user.name "Phil Daily OS Bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/fitbit.json data/calendar.json data/plan.ics
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: 24/7 sync fitbit & calendar"
+              git pull --rebase --autostash || true
+              git push || (git pull --rebase --autostash && git push)
+            else
+              echo "Keine neuen Änderungen im privaten Daten-Repo."
+            fi
+          elif [ -z "$DATA_REPO" ]; then
+            git config user.name "Phil Daily OS Bot"
+            git config user.email "actions@users.noreply.github.com"
+            git add data/fitbit.json data/calendar.json data/plan.ics
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: 24/7 sync fitbit & apple calendar"
+              git pull --rebase --autostash || true
+              git push || (git pull --rebase --autostash && git push)
+            else
+              echo "Keine neuen Änderungen im Haupt-Repo."
+            fi
+          else
+            echo "WARNUNG: DATA_REPO ist gesetzt, aber DATA_REPO_TOKEN fehlt oder Clone fehlgeschlagen."
+            exit 1
           fi

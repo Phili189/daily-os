@@ -103,114 +103,195 @@ STUDY_BY_DATE: Dict[str, Dict[str, Any]] = {
         "uni": ("08:30", "11:45", "Uni: Verkehr 2"),
         "blocks": [
             {"id": "w51_mo1", "subj": "Verkehr", "dur": 45, "title": "Aufgaben 1–3 (Erdbau/Proctor/Plattendruck) & RStO"},
-            {"id": "w51_mo2", "subj": "Geotechnik", "dur": 90, "title": "Baugrube Teil 2: Erdauflager-Nachweis & Einbindetiefe"},
         ],
     },
     "2026-12-15": {
         "uni": ("10:15", "13:30", "Uni: Baubetrieb 2"),
         "blocks": [
-            {"id": "w51_di1", "subj": "Baubetrieb", "dur": 90, "title": "Grobterminplanung (Ganglinie) + 2. Kalkulationsblatt"},
-            {"id": "w51_di2", "subj": "Wasser", "dur": 60, "title": "Unit 1 (Welker): Kanal, Manning-Strickler & RRB"},
+            {"id": "w51_di1", "subj": "Baustatik", "dur": 90, "title": "PVL 2 Einstieg: Kochrezept 3 (Polplan/PdvV) + Seite 1 (Fragen 1–4)"},
         ],
     },
     "2026-12-16": {
         "uni": ("08:30", "13:30", "Uni: Stahlbau & Holzbau"),
         "blocks": [
-            {"id": "w51_mi1", "subj": "Stahlbau", "dur": 90, "title": "Schraubverbindungen (Abscheren, Lochleibung, Abstände)"},
-            {"id": "w51_mi2", "subj": "Holzbau", "dur": 60, "title": "Knicknachweis im Holzbau (k_c-Verfahren)"},
+            {"id": "w51_mi1", "subj": "Baustatik", "dur": 75, "title": "Baustatik PVL 2 fristgerecht abgeben (16.12.)"},
         ],
     },
     "2026-12-17": {
         "uni": None,
         "blocks": [
-            {"id": "w51_do1", "subj": "Baustatik", "dur": 90, "title": "1. echte Altklausur-Aufgabe 1 (KGV am Rahmen, WS 24/25)"},
-            {"id": "w51_do2", "subj": "Baustatik", "dur": 90, "title": "2. KGV-Aufgabe (SS 25) + Reduktionssatz / PdvK"},
-            {"id": "w51_do3", "subj": "Holzbau", "dur": 90, "title": "Verbindungen: Stirnversatz, Vorholz & Nagellaschen"},
+            {"id": "w51_do1", "subj": "Stahlbau", "dur": 90, "title": "HÜ 3 (Sigma_v MIT Hinweisen) fertig + HÜ 4 (M_pl) Einstieg"},
+            {"id": "w51_do2", "subj": "Baubetrieb", "dur": 90, "title": "Übungsklausur 1 Rest: Aufg. 2 (Wissen) & Aufg. 3 (Netzplan)"},
         ],
     },
     "2026-12-18": {
         "uni": None,
         "blocks": [
-            {"id": "w51_fr1", "subj": "Baustatik", "dur": 90, "title": "Einstieg Aufgabe 3: Polplan & virtuelle Verrückungen"},
-            {"id": "w51_fr2", "subj": "Stahlbau", "dur": 90, "title": "Schweißverbindungen (Kehlnähte, a-Maß)"},
-            {"id": "w51_fr3", "subj": "Wasser", "dur": 75, "title": "Unit 2 (Sonnenburg): Fracht, EWP, Rechen & Belebung"},
+            {"id": "w51_fr1", "subj": "Geotechnik", "dur": 90, "title": "Baugrube Teil 1: Aktiver & passiver Erddruck + Wasserdruck"},
+            {"id": "w51_fr2", "subj": "Holzbau", "dur": 90, "title": "Merkblatt Holz S. 1–2 + Sparren (WiSe 19/20 Aufg. 1–2)"},
+        ],
+    },
+    "2026-12-19": {
+        "uni": None,
+        "blocks": [
+            {"id": "w51_sa1", "subj": "Geotechnik", "dur": 90, "title": "Baugrube Teil 2: Erdauflager-Nachweis & Einbindetiefe"},
         ],
     },
     "2026-12-21": {
         "uni": None,
         "blocks": [
-            {"id": "f1_mo1", "subj": "Baustatik", "dur": 90, "title": "Polplan & PdvV (Aufg. 3) an 3 Altklausuren festigen"},
-            {"id": "f1_mo2", "subj": "Baustatik", "dur": 90, "title": "Aufgabe 4: Stabilität – Euler-Knickfälle I–IV"},
-            {"id": "f1_mo3", "subj": "Baustatik", "dur": 90, "title": "Aufgabe 4: Starre Stäbe mit Dreh- & Wegfedern"},
+            {"id": "f1_mo1", "subj": "Baustatik", "dur": 120, "title": "Lernbuch 3 (Rahmen & Pendelstab) in Ruhe SELBST rechnen"},
+            {"id": "f1_mo2", "subj": "Baustatik", "dur": 90, "title": "Lernbuch 4 (KGV) Start: Grundsystem, M_0 & M_1"},
         ],
     },
     "2026-12-22": {
         "uni": None,
         "blocks": [
-            {"id": "f1_di1", "subj": "Stahlbau", "dur": 90, "title": "Letztes Thema: Biegeknicken (Ersatzstabverfahren / chi)"},
-            {"id": "f1_di2", "subj": "Stahlbau", "dur": 90, "title": "Gesamt-Mix & Post-its im Tabellenbuch kleben"},
-            {"id": "f1_di3", "subj": "Holzbau", "dur": 90, "title": "1. komplette Holzbau-Altklausur am Stück (SS 21)"},
+            {"id": "f1_di1", "subj": "Baustatik", "dur": 120, "title": "Lernbuch 4 fertig + 1. KGV-Altklausur (WS 24/25 Aufg. 1)"},
+            {"id": "f1_di2", "subj": "Baustatik", "dur": 90, "title": "PVL 2 (Polplan & PdvV) 1:1 nachholen – Systeme 2 & 3"},
         ],
     },
     "2026-12-23": {
         "uni": None,
         "blocks": [
-            {"id": "f1_mi1", "subj": "Wasser", "dur": 90, "title": "Unit 3 (Nichler): Unit-Hydrograph, Muskingum & HQ-Statistik"},
-            {"id": "f1_mi2", "subj": "Wasser", "dur": 90, "title": "Open-Book-Prüfungsordner drucken & mit Registern ordnen"},
-            {"id": "f1_mi3", "subj": "Baubetrieb", "dur": 75, "title": "Theorie-Teil (DIN 276, BGL, VOB/B § 2) + 1 Musterklausur"},
+            {"id": "f1_mi1", "subj": "Wasser", "dur": 90, "title": "Durchgang 1 Teil 1 (Welker) + Open-Book-Ordner starten"},
+            {"id": "f1_mi2", "subj": "Holzbau", "dur": 90, "title": "Querdruck, Knicknachweis (k_c) & Stirnversatz (SS 21)"},
+        ],
+    },
+    "2026-12-26": {
+        "uni": None,
+        "blocks": [
+            {"id": "f1_sa1", "subj": "Geotechnik", "dur": 90, "title": "1 Geo-2-Altklausur (WS 25/26 inkl. Baugrube) locker rechnen"},
         ],
     },
     "2026-12-27": {
         "uni": None,
         "blocks": [
-            {"id": "f1_so1", "subj": "Baustatik", "dur": 90, "title": "Aufgabe 5: Trägerrost & Bredt-Torsion"},
-            {"id": "f1_so2", "subj": "Baustatik", "dur": 90, "title": "2 Trägerrost-/Torsions-Aufgaben aus Altklausuren"},
-            {"id": "f1_so3", "subj": "Baustatik", "dur": 60, "title": "Deine 2 erlaubten handgeschriebenen Blätter anlegen"},
+            {"id": "f1_so1", "subj": "Stahlbau", "dur": 90, "title": "HÜ 4/5 (M_pl & QKL) + HÜ 6 (Schrauben/Schweißen)"},
+            {"id": "f1_so2", "subj": "Stahlbau", "dur": 90, "title": "HÜ 7 & Manuskript zentrischer Druck (Biegeknicken / chi)"},
         ],
     },
     "2026-12-28": {
         "uni": None,
         "blocks": [
-            {"id": "f2_mo1", "subj": "Baustatik", "dur": 120, "title": "1. komplette Altklausur (WS 24/25) mit 2 Blättern"},
-            {"id": "f2_mo2", "subj": "Baubetrieb", "dur": 90, "title": "Komplette Altklausur (WS 22/23) auf Blanko-Formblatt"},
-            {"id": "f2_mo3", "subj": "Verkehr", "dur": 45, "title": "Aktiver Theorie-Start: Erdbau, Frost & Verdichtung"},
+            {"id": "f2_mo1", "subj": "Baustatik", "dur": 90, "title": "Aufg. 2 (Reduktionssatz) + Aufg. 4 (Stabilität: Euler & Federn)"},
+            {"id": "f2_mo2", "subj": "Baustatik", "dur": 105, "title": "Aufg. 5 (Trägerrost & Bredt-Torsion) + 2 Formelblätter starten"},
         ],
     },
     "2026-12-29": {
         "uni": None,
         "blocks": [
-            {"id": "f2_di1", "subj": "Wasser", "dur": 120, "title": "1. komplette Wasser-Klausur (SoSe 24 mit Lösung)"},
-            {"id": "f2_di2", "subj": "Geotechnik", "dur": 90, "title": "Komplette Altklausur (SS 25) auf Tempo rechnen"},
-            {"id": "f2_di3", "subj": "Wasser", "dur": 45, "title": "Open-Book-Ordner nachschärfen"},
+            {"id": "f2_di1", "subj": "Wasser", "dur": 120, "title": "Durchgang 1 Teil 2+3 (Sonnenburg + Nichler) & Open-Book-Ordner"},
+            {"id": "f2_di2", "subj": "Baubetrieb", "dur": 90, "title": "Durchgang 1: 2. Kalkulationsblatt + Grobterminplan (Ganglinie)"},
         ],
     },
     "2026-12-30": {
         "uni": None,
         "blocks": [
-            {"id": "f2_mi1", "subj": "Holzbau", "dur": 90, "title": "Komplette Altklausur (WS 20/21) auf 90-Min.-Stoppuhr"},
-            {"id": "f2_mi2", "subj": "Stahlbau", "dur": 90, "title": "Komplette Übungssimulation (90 Min. Stoppuhr)"},
-            {"id": "f2_mi3", "subj": "Verkehr", "dur": 60, "title": "Straßenoberbau (RStO, Asphalt, Beton) kompakt lernen"},
+            {"id": "f2_mi1", "subj": "Verkehr", "dur": 90, "title": "Durchgang 1 Teil 1+2 (Boden, Frost, RStO & Straßenoberbau)"},
+            {"id": "f2_mi2", "subj": "Verkehr", "dur": 90, "title": "Durchgang 1 Teil 3 (Gleisbau) + Fragenkatalog-Einstieg"},
         ],
     },
     "2026-12-31": {
         "uni": None,
         "blocks": [
-            {"id": "f2_silv", "subj": "Baustatik", "dur": 90, "title": "Gezieltes Nachbessern deiner Baustatik-Schwachstelle"},
+            {"id": "f2_silv", "subj": "Baustatik", "dur": 75, "title": "2 Formelblätter verfeinern – ab mittags & 01.01. komplett frei!"},
         ],
     },
     "2027-01-02": {
         "uni": None,
         "blocks": [
-            {"id": "f2_sa1", "subj": "Baustatik", "dur": 120, "title": "2. komplette Altklausur (SS 25 / WS 25/26) auf Zeit"},
-            {"id": "f2_sa2", "subj": "Baubetrieb", "dur": 90, "title": "Altklausur (WS 21/22) inkl. Netzplan auf Zeit"},
+            {"id": "f2_sa1", "subj": "Baubetrieb", "dur": 90, "title": "Durchgang 2 OHNE Hinweise – Baubetrieb Klausur 1"},
+            {"id": "f2_sa2", "subj": "Baustatik", "dur": 120, "title": "1. komplette Baustatik-Altklausur (WS 24/25) mit 2 Blättern"},
         ],
     },
     "2027-01-03": {
         "uni": None,
         "blocks": [
-            {"id": "f2_so1", "subj": "Wasser", "dur": 90, "title": "2. Altklausur (WS 25/26) mit Prüfungsordner"},
-            {"id": "f2_so2", "subj": "Verkehr", "dur": 60, "title": "Gleisbau-Grundlagen vorab sichten & Bilanz ziehen"},
+            {"id": "f2_so1", "subj": "Wasser", "dur": 120, "title": "Durchgang 2 OHNE Hinweise – Wasser Klausur 1 (Open Book)"},
+            {"id": "f2_so2", "subj": "Holzbau", "dur": 90, "title": "1. komplette Holzbau-Altklausur (SS 21) auf Stoppuhr"},
         ],
+    },
+    "2027-01-26": {
+        "uni": ("10:15", "13:30", "Uni: Baubetrieb 2 & Wasser Abschluss-Vorlesung!"),
+        "blocks": [
+            {"id": "jb_di2", "subj": "Wasser", "dur": 90, "title": "Wasser Abschluss-Vorlesung Eingrenzungen & Open-Book-Ordner finalisieren"},
+        ],
+    },
+    "2027-02-01": {
+        "uni": None,
+        "blocks": [{"id": "fa_01", "subj": "Wasser", "dur": 75, "title": "Lockeres Ordner-Navigieren & 3 Mini-Aufgaben – abends frei!"}],
+    },
+    "2027-02-02": {
+        "uni": ("08:30", "10:30", "Klausur H 6.2 Wasserwirtschaft 2 (Open Book)"),
+        "blocks": [{"id": "fa_02", "subj": "Baubetrieb", "dur": 90, "title": "Nachmittags: Baubetrieb Kalkulation 1× komplett rechnen"}],
+    },
+    "2027-02-03": {
+        "uni": None,
+        "blocks": [
+            {"id": "fa_03a", "subj": "Baubetrieb", "dur": 90, "title": "Baubetrieb Altklausur auf Zeit (Kalkulation + Netzplan)"},
+            {"id": "fa_03b", "subj": "Baubetrieb", "dur": 75, "title": "Baubetrieb Theoriefragen (DIN 276, BGL, VOB/B) festigen"},
+        ],
+    },
+    "2027-02-04": {
+        "uni": None,
+        "blocks": [{"id": "fa_04", "subj": "Baubetrieb", "dur": 60, "title": "Kurzer Schema-Check (h/ME, % d.A. → % d.HK) & Tasche packen"}],
+    },
+    "2027-02-05": {
+        "uni": ("08:30", "10:30", "Klausur H 4.2 Baubetrieb 2"),
+        "blocks": [],
+    },
+    "2027-02-06": {
+        "uni": None,
+        "blocks": [
+            {"id": "fa_06a", "subj": "Verkehr", "dur": 90, "title": "Durchgang 1 & 2: Bodenklassifikation, Frost, Verdichtung & RStO"},
+            {"id": "fa_06b", "subj": "Verkehr", "dur": 90, "title": "Fragen.pdf aktiv laut abfragen (Straßenbau-Teil)"},
+        ],
+    },
+    "2027-02-07": {
+        "uni": None,
+        "blocks": [
+            {"id": "fa_07a", "subj": "Verkehr", "dur": 90, "title": "Asphalt-, Beton-, Pflasterdecken & Qualitätssicherung"},
+            {"id": "fa_07b", "subj": "Baustatik", "dur": 60, "title": "Mini-Erhalt: 1× KGV + 1× Polplan kurz durchrechnen"},
+        ],
+    },
+    "2027-02-08": {
+        "uni": None,
+        "blocks": [
+            {"id": "fa_08a", "subj": "Verkehr", "dur": 90, "title": "Gleisbau (Schotteroberbau, Kräfte, Schutzschichten) + Aufgaben"},
+            {"id": "fa_08b", "subj": "Verkehr", "dur": 75, "title": "FranCa-Anmeldung Geo 2/Statik checken + Verkehr Fragen-Check"},
+        ],
+    },
+    "2027-02-09": {
+        "uni": None,
+        "blocks": [{"id": "fa_09", "subj": "Verkehr", "dur": 75, "title": "Entspannte General-Abfrage Fragen.pdf – danach Feierabend"}],
+    },
+    "2027-02-10": {
+        "uni": ("08:30", "10:30", "Klausur H 5.2 Verkehrswesen 2"),
+        "blocks": [],
+    },
+    "2027-02-18": {
+        "uni": ("08:30", "10:00", "Klausur H 7b Holzbau (Teilklausur)"),
+        "blocks": [{"id": "fb_18", "subj": "Geotechnik", "dur": 90, "title": "Nach Pause: Geo 2 Komplett-Wiederholung (SS 25 + für Klausur)"}],
+    },
+    "2027-02-22": {
+        "uni": ("11:30", "13:30", "Klausur H 3.2 Geotechnik 2"),
+        "blocks": [{"id": "fb_22", "subj": "Baustatik", "dur": 60, "title": "Nach Pause: Nur deine 2 Statik-Blätter + 2 Kurz-Checks"}],
+    },
+    "2027-02-23": {
+        "uni": ("08:30", "10:30", "Klausur H 1 Baustatik"),
+        "blocks": [{"id": "fb_23", "subj": "Stahlbau", "dur": 90, "title": "Nach Pause: Stahlbau Einstieg Finale (23_24 Winter mit LV)"}],
+    },
+    "2027-02-24": {
+        "uni": None,
+        "blocks": [
+            {"id": "fb_24a", "subj": "Stahlbau", "dur": 90, "title": "Stahlbau Generalprobe (22/23 Winter mit LV) auf 90-Min.-Stoppuhr"},
+            {"id": "fb_24b", "subj": "Stahlbau", "dur": 60, "title": "HÜ 1–7 Kernformeln & Post-its kurz prüfen"},
+        ],
+    },
+    "2027-02-25": {
+        "uni": ("11:30", "13:00", "Klausur H 7a Stahlbau (FINALE)"),
+        "blocks": [],
     },
 }
 
