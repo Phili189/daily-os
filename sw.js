@@ -1,4 +1,4 @@
-const CACHE_NAME = 'phil-daily-os-v17';
+const CACHE_NAME = 'phil-daily-os-v18';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

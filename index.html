@@ -936,7 +936,7 @@
   <div class="app-shell">
     <!-- TOP BAR -->
     <header class="topbar">
-      <div class="avatar-wrap" onclick="setTab('status')" title="Sync &amp; Status öffnen">
+      <div class="avatar-wrap" onclick="setTab('sync')" title="Sync &amp; Einstellungen öffnen">
         <div class="avatar">
           P
           <span id="sync-dot" class="sync-dot" title="Synchronisiert"></span>
@@ -951,42 +951,30 @@
         <button type="button" class="circle-btn" onclick="toggleTheme()" id="theme-btn" aria-label="Hell/Dunkel wechseln" title="Hell / Dunkel">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
-        <button type="button" class="circle-btn" onclick="toggleQuickDrawer()" id="drawer-btn" aria-label="Schnellmenü" title="Schnellsteuerung">
-          <span class="dots4"><i></i><i></i><i></i><i></i></span>
+        <button type="button" class="circle-btn" onclick="toggleSyncTab()" id="sync-btn" aria-label="Sync und Einstellungen" title="Sync &amp; Einstellungen">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </header>
-
-    <!-- QUICK CONTROLS DRAWER (:: button) -->
-    <div id="quick-drawer-slot"></div>
 
     <!-- MAIN DYNAMIC VIEW -->
     <main id="app-root"></main>
   </div>
 
-  <!-- FLOATING BOTTOM NAVIGATION DOCK -->
+  <!-- FLOATING BOTTOM NAVIGATION DOCK (Tag · Woche · Monat) -->
   <nav class="dock-wrap" aria-label="Hauptnavigation">
-    <div class="dock">
-      <button type="button" id="dock-heute" class="active" onclick="setTab('heute')">
+    <div class="dock" style="grid-template-columns:repeat(3,minmax(0,1fr));min-width:258px;">
+      <button type="button" id="dock-tag" class="active" onclick="setTab('tag')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32 1.41-1.41"/></svg>
-        <span>Heute</span>
+        <span>Tag</span>
       </button>
-      <button type="button" id="dock-kalender" onclick="setTab('kalender')">
+      <button type="button" id="dock-woche" onclick="setTab('woche')">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M9 10v9M15 10v9"/></svg>
+        <span>Woche</span>
+      </button>
+      <button type="button" id="dock-monat" onclick="setTab('monat')">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-        <span>Kalender</span>
-      </button>
-      <button type="button" id="dock-lernen" onclick="setTab('lernen')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        <span>Lernen</span>
-      </button>
-      <button type="button" id="dock-kopf" onclick="setTab('kopf')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        <span>Kopf frei</span>
-        <span id="dock-kopf-badge" class="dock-badge" style="display:none;">0</span>
-      </button>
-      <button type="button" id="dock-status" onclick="setTab('status')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        <span>Status</span>
+        <span>Monat</span>
       </button>
     </div>
   </nav>
@@ -1130,15 +1118,15 @@ let LIVE_FITBIT = {
       };
       const PH = {
         1: { n: 'Recovery & Re-Intro', s: 'W0–W4', c: 'var(--p1)' },
-        2: { n: 'Winter-Base & Kraft', s: 'W5–W16', c: 'var(--p2)' },
-        3: { n: 'Volumen & 60-km-Projekt', s: 'W17–W28', c: 'var(--p3)' },
+        2: { n: '85 → 80 kg · Schneller & Stärker', s: '28.12.–28.02.', c: 'var(--p2)' },
+        3: { n: 'Volumen & 60-km-Projekt', s: 'W18–W28', c: 'var(--p3)' },
         4: { n: 'Recovery & Speed', s: 'W29–W35', c: 'var(--p4)' },
         5: { n: 'Sub-3:15-Block', s: 'W36–W49', c: 'var(--p5)' },
         6: { n: 'Taper & Race Week', s: 'W50–W52', c: 'var(--p6)' }
       };
       const NUT = {
         heal: { n: 'Maintenance · Heilung', o: 0, p: 2.0, t: 'Kein Defizit während Gewebe-/Meniskus-Heilung. Protein hoch halten (2,0 g/kg).' },
-        cut:  { n: 'Cut auf 80,5–81 kg', o: -300, p: 2.2, t: 'Ziel −0,3 kg/Woche im 7-Tage-Schnitt. Leichtes Defizit nur an Ruhe- und lockeren Tagen.' },
+        cut:  { n: 'Cut 85 → 80 kg', o: -400, p: 2.1, t: 'Ziel −0,4 bis −0,5 kg/Woche · Protein 175–185 g/Tag · ≥ 7.500 Schritte.' },
         brk:  { n: 'Diet Break', o: 0, p: 2.0, t: 'Erhaltungskalorien über Feiertage / Entlastungswochen.' },
         mt:   { n: 'Maintenance · Ultra-Aufbau', o: 0, p: 2.0, t: 'Gewicht bei ~80,5–81 kg stabil halten, Long Runs aktiv mit 60–75 g KH/h verpflegen.' },
         perf: { n: 'Performance · Sub-3:15', o: 0, p: 1.9, t: 'Kohlenhydrate nach Tagestyp periodisieren (Q-Tage 6–7 g/kg, Long Run 7–8 g/kg).' },
@@ -1191,15 +1179,7 @@ let LIVE_FITBIT = {
           [5,  Q(10, 'T', '3 × 6 Min Schwelle', ['3 × 6 Min @ {T} (90 s Trabpause)']), 8, Es(9), 14, 0, 'cut'],
           [6,  Q(11, 'H', '8 × 45 s Berg', ['8 × 45 s flott bergauf, locker bergab traben']), 9, Q(9, 'St', '5 km Steady', ['5 km zügig @ {St}']), 16, 0, 'cut'],
           [7,  Q(12, 'T', '3 × 8 Min Schwelle', ['3 × 8 Min @ {T} (2 Min Trabpause)']), 10, Q(10, 'MP', '6 km @ MP', ['6 km ruhig im Marathon-Rhythmus @ {MP}']), 18, 0, 'cut'],
-          [8,  E(9), 8, Es(6), 10, 1, 'brk', 'T1'],
-          [9,  Q(12, 'T', '4 × 2 km Schwelle', ['4 × 2 km @ {T} (90 s Trab)']), 10, Q(11, 'St', '7 km Steady', ['7 km @ {St}']), 19, 0, 'cut'],
-          [10, Q(13, 'I', '5 × 1.000 m VO2max', ['5 × 1.000 m @ {I} (2:30 Min Trabpause)']), 10, Q(11, 'MP', '2 × 4 km @ MP', ['2 × 4 km @ {MP} (1 km locker dazwischen)']), 21, 0, 'cut'],
-          [11, Q(14, 'H', '10 × 1 Min Berg', ['10 × 1 Min bergauf kräftig, Trab bergab']), 11, Q(12, 'MP', '8 km @ MP', ['8 km durchgehend @ {MP}']), 22, 0, 'cut'],
-          [12, E(10), 8, Es(8), 16, 1, 'brk'],
-          [13, Q(14, 'T', '3 × 3 km Schwelle', ['3 × 3 km @ {T} (2 Min Trab)']), 11, Q(12, 'MP', '2 × 4,5 km @ MP', ['2 × 4,5 km @ {MP} (1 km Easy)']), 22, 0, 'cut'],
-          [14, Q(14, 'I', '6 × 1.000 m VO2max', ['6 × 1.000 m @ {I} (2 Min Trab)']), 12, Q(12, 'P', '12 km Progressiv', ['8 km @ {E} → 4 km steigern auf {St}']), 24, 0, 'cut'],
-          [15, Q(15, 'T', '2 × 4 km Schwelle', ['2 × 4 km @ {T} (2:30 Min Trab)']), 12, Q(13, 'MP', '9 km @ MP', ['9 km @ {MP}']), 25, 0, 'cut'],
-          [16, E(10), 9, Es(9), 18, 1, 'mt']
+          [8,  E(9), 8, Es(6), 10, 1, 'brk', 'T1']
         ].forEach(([w, diR, miK, frR, soK, dl, nut, spec]) => {
           const soRun = spec === 'T1'
             ? { t: 'Test', km: 10, ti: 'Test 1 · 5-km-Zeitfahren', st: ['3 km Einlaufen @ {E} + Steigerungen', '5,0 km flach voll auf Zeit (Ziel < 21:30)', '2 km Auslaufen · bestimmt neue VDOT-Stufe'] }
@@ -1209,8 +1189,73 @@ let LIVE_FITBIT = {
             d: [{ g: 'ok1', r: null, carb: '3–4 g/kg' }, { r: diR, carb: '6 g/kg' }, { g: 'b', r: E(miK), carb: '4–5 g/kg' }, { g: 'ok2', r: null, carb: '3–4 g/kg' }, { r: frR, carb: '5–6 g/kg' }, { r: null, carb: '4–5 g/kg' }, { r: soRun, carb: '7 g/kg' }]
           });
         });
+        // 9-Wochen-Block „85 → 80 kg · Schneller & Stärker“ (W9–W17 = Mo 28.12.2026 – So 28.02.2027)
         [
-          [17, Q(13, 'T', '3 × 3 km Schwelle', ['3 × 3 km @ {T} (2 Min Trab)']), 10, Es(10), Rc(6), LR(26, 'Long Run (Hausrunde)', ['26 km ruhig @ {LR}, Verpflegung an der Haustür testen']), 0, 'Start Phase 3: Umfang wächst Richtung 60-km-Projekt.'],
+          {
+            korr: '26,5 km', dl: 0,
+            note: 'Woche 1/9 · Baseline: 5-km-Test am Sa + Zone-2-Benchmark am So (mit Garmin!).',
+            di: Es(7.5), fr: null,
+            sa: { t: 'Test', km: 8, ti: '⭐ 5-km-Baseline-Test (Garmin!)', st: ['2 km locker einlaufen @ {E} + 3 Steigerungen', '5,0 km voll & gleichmäßig auf Zeit (Garmin-Datei hochladen!)', '1 km locker auslaufen'] },
+            so: LR(11, 'Zone-2 Long Run (11 km)', ['11 km strikt locker Z2 @ {LR} (Ø HF ~138–144 bpm · Garmin-Benchmark!)'])
+          },
+          {
+            korr: '27 km', dl: 0,
+            note: 'Woche 2/9 · Speed-Einstieg nach Garmin-Paces + 3× Kraft.',
+            di: { t: 'Q', k: 'I', km: 8, ti: '6 × 400 m flott', st: ['2 km locker einlaufen @ {E} + 4 Steigerungen', '6 × 400 m @ {I} (200 m Trabpause)', '2 km locker auslaufen @ {E}'] },
+            fr: E(7), sa: null, so: LR(12)
+          },
+          {
+            korr: '30 km', dl: 0,
+            note: 'Woche 3/9 · Schwelle anheben + Basis-Long-Run auf 13 km.',
+            di: { t: 'Q', k: 'T', km: 9, ti: '3 × 8 Min Schwelle', st: ['2 km locker einlaufen @ {E} + 4 Steigerungen', '3 × 8 Min @ {T} (2 Min Trabpause)', '2 km locker auslaufen @ {E}'] },
+            fr: Es(8), sa: null, so: LR(13)
+          },
+          {
+            korr: '31,5 km', dl: 0,
+            note: 'Woche 4/9 · VO2max + erster Mini-HYROX-Reiz.',
+            di: { t: 'Q', k: 'I', km: 9.5, ti: '5 × 800 m VO2max', st: ['2 km locker einlaufen @ {E} + 4 Steigerungen', '5 × 800 m @ {I} (2 Min Trabpause)', '2 km locker auslaufen @ {E}'] },
+            fr: { t: 'Q', k: 'St', km: 8, ti: 'Mini-HYROX / Fahrtspiel', st: ['1,5 km locker einlaufen @ {E}', '4 × (1,2 km zügig @ {St} + 2 Min Station: Lunges / Burpees / Rudern)', '1,5 km locker auslaufen'] },
+            sa: null, so: LR(14)
+          },
+          {
+            korr: '25 km', dl: 1,
+            note: 'Woche 5/9 · Entlastung (−1 Satz Gym) vor Klausur-Block A + Halbzeit-Check.',
+            di: Es(7),
+            fr: { t: 'Q', k: 'T', km: 7, ti: 'Halbzeit-Check: 3 km Tempo', st: ['2 km locker einlaufen @ {E}', '3 km durchgehend @ {T} (Garmin-Zwischencheck!)', '2 km locker auslaufen @ {E}'] },
+            sa: null, so: LR(11)
+          },
+          {
+            korr: '29 km', dl: 0,
+            note: 'Woche 6/9 · Klausur-Block A: Training hält den Kopf frei, Fr nach Baubetrieb Ruhe.',
+            di: E(7), fr: null,
+            sa: { t: 'Q', k: 'T', km: 9, ti: '4 × 1.000 m Schwelle', st: ['2,5 km locker einlaufen @ {E}', '4 × 1.000 m @ {T} (90 s Trabpause)', '2 km locker auslaufen @ {E}'] },
+            so: LR(13)
+          },
+          {
+            korr: '32 km', dl: 0,
+            note: 'Woche 7/9 · Speed-Peak (5 × 1.000 m) + stabiler 14er.',
+            di: { t: 'Q', k: 'I', km: 10, ti: '5 × 1.000 m Speed', st: ['2,5 km locker einlaufen @ {E}', '5 × 1.000 m @ {I} (2 Min Trabpause)', '2,5 km locker auslaufen @ {E}'] },
+            fr: Es(8), sa: null, so: LR(14)
+          },
+          {
+            korr: '28,5 km', dl: 0,
+            note: 'Woche 8/9 · Klausur-Block B: kompakt, effektiv, Form halten.',
+            di: { t: 'Q', k: 'T', km: 9.5, ti: '2 × 12 Min Schwelle', st: ['2 km locker einlaufen @ {E}', '2 × 12 Min @ {T} (2 Min Trabpause)', '2 km locker auslaufen @ {E}'] },
+            fr: E(7), sa: null, so: LR(12)
+          },
+          {
+            korr: '23 km', dl: 1,
+            note: 'Woche 9/9 · Finale! Kraft-Check + 5-km-Re-Test (Sa) + Ziel ~80,5 kg.',
+            di: Es(6), fr: null,
+            sa: { t: 'Test', km: 8, ti: '🏆 5-km-Re-Test (Vergleich 02.01.!)', st: ['2 km locker einlaufen @ {E} + 3 Steigerungen', '5,0 km voll auf Zeit (Garmin-Vergleich gegen 02.01.!)', '1 km locker auslaufen'] },
+            so: LR(9, 'Lockerer Auslauf (9 km)', ['9 km locker Z2 @ {LR} · Vergleich Pace @ ~140 bpm!'])
+          }
+        ].forEach(c => {
+          WEEKS.push({ p: 2, nut: 'cut', dl: c.dl, korr: c.korr, note: c.note,
+            d: [{ g: 'ok1', r: null, carb: '3–4 g/kg' }, { r: c.di, carb: '4–5 g/kg' }, { g: 'b', r: null, carb: '3–4 g/kg' }, { g: 'ok2', r: null, carb: '3–4 g/kg' }, { r: c.fr, carb: '4–5 g/kg' }, { r: c.sa, carb: '4–5 g/kg' }, { r: c.so, carb: '5–6 g/kg' }]
+          });
+        });
+        [
           [18, Q(14, 'H', '10 × 60 s Berg', ['10 × 60 s Berg-Kraftlauf']), 11, null, LR(14, 'Back-to-Back 1', ['14 km Z2 @ {LR} in Ultra-Schuhen'], 1), LR(28, 'Back-to-Back 2', ['28 km ruhig @ {U} auf vorermüdeten Beinen · 60 g KH/h'], 2), 0, 'Erstes Back-to-Back-Wochenende (14 + 28 km): Freitag lauffrei!'],
           [19, Q(14, 'T', '2 × 4 km Schwelle', ['2 × 4 km @ {T}']), 11, Es(10), Rc(7), LR(30, '30 km (3 × Hausrunde)', ['3 × 10-km-Runde @ {U}, nach jeder Runde 90 s Kartoffeln/Brezel testen']), 0, '3 × 10 km Hausrunde mit Fest-Nahrungs-Test.'],
           [20, E(9), 8, Es(6), null, { t: 'Test', km: 25, ti: 'Test 2 · Frankfurter Halbmarathon', st: ['2 km Einlaufen', '21,1 km Halbmarathon-Wettkampf (Ziel 1:36–1:39)', '2 km Auslaufen'] }, 1, 'Halbmarathon-Formtest! Danach VDOT im Reiter Status aktualisieren.'],
@@ -1807,7 +1852,7 @@ let LIVE_FITBIT = {
         const s = {
           schema_version: 2,
           updated_at: new Date().toISOString(),
-          settings: { knee_mode: 'bike', vdot_override: null, theme: 'light', updated_at: '' },
+          settings: { knee_mode: 'run', vdot_override: null, theme: 'light', updated_at: '' },
           blood_pressure: { entries: Array.isArray(LIVE_BP_SERVER) ? LIVE_BP_SERVER.slice() : [], deleted_ids: [] },
           brain_dump: { items: [], deleted_ids: [] },
           training_done: {},
@@ -2236,7 +2281,7 @@ let LIVE_FITBIT = {
 
       function gymFor(w, tag, kneeMode, bpLvl) {
         if (bpLvl === 'red' || bpLvl === 'stop') return null;
-        const isDl = [0, 1, 4, 8, 12, 16, 20, 24, 27, 29, 30, 33, 39, 43, 50, 51, 52].includes(w);
+        const isDl = [0, 1, 4, 8, 13, 17, 20, 24, 27, 29, 30, 33, 39, 43, 50, 51, 52].includes(w);
         const sf = isDl ? ' (Entlastung −1 Satz)' : '';
         if (tag === 'ok1') {
           const maint = w >= 36;
@@ -2767,12 +2812,12 @@ let LIVE_FITBIT = {
       // =====================================================================
       // 8. UI STATE & INTERACTION HANDLERS
       // =====================================================================
-      let curTab = 'heute'; // 'heute' | 'kalender' | 'lernen' | 'kopf' | 'status'
+      let curTab = 'tag'; // 'tag' | 'woche' | 'monat' | 'sync'
       let quickDrawerOpen = false;
       let bpFormOpen = false;
       let todayTrainExpanded = false;
-      let calSubView = 'monat'; // 'monat' | 'woche' | 'jahr'
-      let calFilter = 'alle';   // 'alle' | 'training' | 'lernen' | 'termine'
+      let calSubView = 'monat';
+      let calFilter = 'alle';   // 'alle' | 'training' | 'lernen'
       let selectedIso = todayLocalIso();
       let calMonthYear = { y: parseInt(selectedIso.slice(0, 4), 10), m: parseInt(selectedIso.slice(5, 7), 10) - 1 };
       let curWeek = Math.max(0, Math.min(WEEKS.length - 1, Math.floor(dayIdxOfIso(selectedIso) / 7)));
@@ -2813,16 +2858,67 @@ let LIVE_FITBIT = {
         renderQuickDrawer();
       };
 
+      function normalizeTab(tab) {
+        if (tab === 'heute' || tab === 'kopf') return 'tag';
+        if (tab === 'kalender') return 'monat';
+        if (tab === 'lernen') return 'woche';
+        if (tab === 'status') return 'sync';
+        return (tab === 'tag' || tab === 'woche' || tab === 'monat' || tab === 'sync') ? tab : 'tag';
+      }
+
+      window.toggleSyncTab = function () {
+        setTab(curTab === 'sync' ? 'tag' : 'sync');
+      };
+
       window.setTab = function (tab) {
-        curTab = tab;
+        curTab = normalizeTab(tab);
         quickDrawerOpen = false;
-        ['heute', 'kalender', 'lernen', 'kopf', 'status'].forEach(k => {
+        ['tag', 'woche', 'monat'].forEach(k => {
           const b = document.getElementById('dock-' + k);
-          if (b) b.classList.toggle('active', k === tab);
+          if (b) b.classList.toggle('active', k === curTab);
         });
-        renderQuickDrawer();
+        const sb = document.getElementById('sync-btn');
+        if (sb) {
+          sb.style.borderColor = curTab === 'sync' ? 'var(--ink)' : '';
+          sb.style.background = curTab === 'sync' ? 'var(--surface-2)' : '';
+        }
         render();
         window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      function examOnIso(iso) {
+        return EXAMS.find(ex => ex.date === iso) || null;
+      }
+
+      function isStudyDayDone(studyDay) {
+        if (!studyDay || !studyDay.blocks) return false;
+        const active = studyDay.blocks.filter(b => (b.durMin || 0) > 0);
+        if (!active.length) return false;
+        return active.every(b => !!USER.study_checks[b.id]);
+      }
+
+      window.stepSelectedDay = function (delta) {
+        const nextIso = addDaysIso(selectedIso, delta);
+        selectedIso = nextIso;
+        calMonthYear = { y: parseInt(nextIso.slice(0, 4), 10), m: parseInt(nextIso.slice(5, 7), 10) - 1 };
+        curWeek = Math.max(0, Math.min(WEEKS.length - 1, Math.floor(dayIdxOfIso(nextIso) / 7)));
+        openWeekDays.add(dayIdxOfIso(nextIso));
+        render();
+      };
+
+      window.openDayView = function (iso) {
+        selectedIso = iso;
+        calMonthYear = { y: parseInt(iso.slice(0, 4), 10), m: parseInt(iso.slice(5, 7), 10) - 1 };
+        curWeek = Math.max(0, Math.min(WEEKS.length - 1, Math.floor(dayIdxOfIso(iso) / 7)));
+        setTab('tag');
+      };
+
+      window.goToday = function () {
+        const tIso = todayLocalIso();
+        selectedIso = tIso;
+        calMonthYear = { y: parseInt(tIso.slice(0, 4), 10), m: parseInt(tIso.slice(5, 7), 10) - 1 };
+        curWeek = Math.max(0, Math.min(WEEKS.length - 1, Math.floor(dayIdxOfIso(tIso) / 7)));
+        render();
       };
 
       window.setKneeMode = function (mode) {
@@ -3301,32 +3397,7 @@ let LIVE_FITBIT = {
       // =====================================================================
       // 10. VIEW RENDERERS
       // =====================================================================
-      function renderQuickDrawer() {
-        const slot = document.getElementById('quick-drawer-slot');
-        if (!slot) return;
-        if (!quickDrawerOpen) { slot.innerHTML = ''; return; }
-        const km = USER.settings.knee_mode || 'bike';
-        slot.innerHTML = `
-          <div class="quick-drawer">
-            <div class="flex-between">
-              <span class="section-kicker">Schnellsteuerung</span>
-              <button type="button" class="cta-pill soft sm" onclick="toggleQuickDrawer()">Schließen</button>
-            </div>
-            <div>
-              <div class="small muted" style="margin-bottom:6px;">Rechtes Knie (Meniskus-Modus)</div>
-              <div class="seg-pills">
-                <button type="button" class="${km === 'bike' ? 'active' : ''}" onclick="setKneeMode('bike')">Rad Z2</button>
-                <button type="button" class="${km === 'reintro' ? 'active' : ''}" onclick="setKneeMode('reintro')">20' Walk/Run + 25' Rad</button>
-                <button type="button" class="${km === 'run' ? 'active' : ''}" onclick="setKneeMode('run')">Regulär Laufen</button>
-              </div>
-            </div>
-            <div class="form-row">
-              <button type="button" class="cta-pill sm" onclick="syncAll(false)">↻ Jetzt synchronisieren</button>
-              <button type="button" class="cta-pill soft sm" onclick="exportIcs(todayLocalIso(), 14)">📥 14 Tage → Apple Kalender</button>
-              <button type="button" class="cta-pill soft sm" onclick="setTab('kopf')">✎ Kopf frei</button>
-            </div>
-          </div>`;
-      }
+      function renderQuickDrawer() {}
 
       function renderStudyBlockCard(b) {
         const checked = !!USER.study_checks[b.id];
@@ -3365,349 +3436,260 @@ let LIVE_FITBIT = {
       }
 
       // ---------------------------------------------------------------------
-      // VIEW 1: HEUTE (Bliss Screen 2 Hero + Bento + Today & Tomorrow Coach)
+      // VIEW 1: TAG (Focused Day View — Training + Lernen at a glance)
       // ---------------------------------------------------------------------
-      function renderHeute() {
+      function renderTag() {
+        const iso = selectedIso;
         const tIso = todayLocalIso();
-        const mIso = addDaysIso(tIso, 1);
+        const isT = iso === tIso;
         const coach = evaluateCoachStatus();
-        const todaySched = buildDayScheduleWithConflicts(tIso);
-        const tomSched = buildDayScheduleWithConflicts(mIso);
-        const km = USER.settings.knee_mode || 'bike';
+        const sched = buildDayScheduleWithConflicts(iso);
+        const km = USER.settings.knee_mode || 'run';
+        const ps = psOf(Math.max(0, sched.eff.w));
+        const dayActs = workoutsOnIso(iso);
+        const dDone = isTrainingDone(iso);
+        const exam = examOnIso(iso);
+        const studyDay = sched.studyDay;
+        const studyProg = studyDayProgress(studyDay);
+        const studyDone = isStudyDayDone(studyDay);
+        const fbW = (LIVE_FITBIT.weights && LIVE_FITBIT.weights[0]) || null;
+        const nextEx = EXAMS.find(ex => daysUntilIso(ex.date) >= 0) || null;
+        const nextExDays = nextEx ? daysUntilIso(nextEx.date) : null;
 
-        const todayActs = workoutsOnIso(tIso);
-        const tDone = isTrainingDone(tIso);
-        const studyProg = studyDayProgress(todaySched.studyDay);
-        const overallStudy = studyOverallStats();
+        const rhrTxt = coach.latest && coach.latest.resting_hr_bpm != null ? coach.latest.resting_hr_bpm + ' bpm' : '–';
+        const hrvTxt = coach.latest && coach.latest.hrv_avg_ms != null ? fmtNum(coach.latest.hrv_avg_ms) + ' ms' : '–';
 
-        // Bento Card 1 (Training) summary
-        let trMetric = 'Ruhetag';
-        let trLabel = 'Regeneration';
-        let trSub = 'Erholung & Beine hoch';
-        if (todaySched.r && todaySched.r.bikeMin) {
-          trMetric = `${todaySched.r.totalMin || todaySched.r.bikeMin} Min`;
-          trLabel = km === 'reintro' ? 'Walk/Run + Rad' : 'Spinning Z2';
-          trSub = (todaySched.g ? `Morgens ${todaySched.g.dur}' Gym · ` : '') + (tDone ? 'Heute erledigt ✓' : 'Gelenkschonend');
-        } else if (todaySched.r && todaySched.r.km > 0) {
-          trMetric = `${fmtNum(todaySched.r.km)} km`;
-          trLabel = todaySched.r.ti;
-          trSub = (todaySched.g ? `Morgens ${todaySched.g.dur}' Gym · ` : '') + (tDone ? 'Erledigt ✓' : 'Zone 2 / Plan');
-        } else if (todaySched.g) {
-          trMetric = `${todaySched.g.dur} Min`;
-          trLabel = 'Morning Gym';
-          trSub = todaySched.g.name;
-        } else if (todaySched.r && todaySched.r.t === 'X') {
-          trMetric = 'Locker';
-          trLabel = 'Erholung';
-          trSub = todaySched.r.ti;
-        }
-
-        // Bento Card 2 (Lernen) summary
-        const stMetric = todaySched.studyDay ? (studyProg.totalMin ? `${studyProg.totalMin} Min` : 'Frei') : (isChinaDate(tIso) ? 'Bonus' : 'Flexibel');
-        const stLabel = todaySched.studyDay ? `Lernen · ${todaySched.studyDay.weekTitle}` : 'Studium WiSe 26/27';
-        const stSub = todaySched.studyDay
-          ? `${studyProg.doneSteps} von ${studyProg.totalSteps} Mini-Schritten · Gesamt ${overallStudy.pct} %`
-          : `8 Fächer · Gesamt ${overallStudy.pct} % erarbeitet`;
-
-        const bpToday = coach.bpToday;
-        const bpCls = coach.bpCls;
-        const openDumpCount = (USER.brain_dump.items || []).filter(x => x.status === 'open').length;
-        const defSlot = new Date().getHours() < 14 ? 'Morgens' : 'Abends';
-
-        // Tomorrow summary
-        const tomParts = [];
-        if (tomSched.g) tomParts.push(`Gym morgens (${tomSched.g.name}, ${tomSched.g.dur}')`);
-        if (tomSched.r && (tomSched.r.km > 0 || tomSched.r.bikeMin > 0)) tomParts.push(tomSched.r.ti);
-        else if (tomSched.r && tomSched.r.t === 'X') tomParts.push(tomSched.r.ti);
-        if (!tomParts.length) tomParts.push('Lauffreier Tag / Erholung');
-        const tomStudyTxt = tomSched.studyDay
-          ? `${tomSched.studyDay.blocks.length} kleine Lernblöcke (${studyDayProgress(tomSched.studyDay).totalMin} Min)`
-          : (isChinaDate(mIso) ? 'China-Reise (null Pflicht)' : 'Kein Pflicht-Lernblock');
-        const tomWhyTxt = tomSched.eff.china
-          ? 'Reisetag: null Pflichtdruck, Bewegung nur nach Lust & Energie.'
-          : (tomSched.g && !tomSched.r
-            ? tomSched.g.why
-            : workoutWhyText(tomSched.r, km, 'none', tomSched.eff.d.g === 'b'));
-
-        const ps = psOf(Math.max(0, todaySched.eff.w));
+        let trainTitle = 'Ruhetag';
+        if (sched.g && sched.r) trainTitle = `${sched.g.name} + ${sched.r.ti}`;
+        else if (sched.g) trainTitle = sched.g.name;
+        else if (sched.r) trainTitle = sched.r.ti;
+        const hasTrain = !!(sched.g || (sched.r && (sched.r.km > 0 || sched.r.bikeMin > 0)));
+        const blockTag = (sched.eff.w >= 9 && sched.eff.w <= 17) ? `Block W${sched.eff.w - 8}/9` : (sched.eff.w >= 0 ? `W${sched.eff.w}` : '');
 
         return `
-          <!-- HERO (Bliss Screen 2) -->
-          <section class="hero">
-            <div class="hero-greet">
-              <span>Hallo, Phil 😊</span>
-              <span class="hero-pill-mini">${fmtDatePretty(tIso)}</span>
-              <span class="hero-pill-mini">${daysToRace()} Tage bis Frankfurt</span>
-            </div>
-            <h1 class="hero-title">${esc(coach.heroTitle)}</h1>
-            <div class="hero-actions">
-              <button type="button" class="cta-pill" onclick="exportIcs('${tIso}', 14)">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="4"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
-                In Apple Kalender
-              </button>
-              <div class="hero-icon-group">
-                <button type="button" class="circle-btn" onclick="syncAll(false)" title="Jetzt synchronisieren" aria-label="Synchronisieren">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 1-15.5 6.3L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.3L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/></svg>
-                </button>
-                <button type="button" class="circle-btn" onclick="toggleBpForm()" title="Blutdruck eintragen" aria-label="Blutdruck">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
-                </button>
-                <button type="button" class="circle-btn" onclick="setTab('kopf')" title="Kopf frei öffnen" aria-label="Kopf frei">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-                </button>
-              </div>
-            </div>
-          </section>
-
-          <!-- BLISS BENTO GRID (2 Side-by-Side + 1 Full-Width Pill Card) -->
-          <section class="bento-2">
-            <button type="button" class="bento-card" onclick="toggleTodayTrainExpand()">
-              <div class="bento-head">
-                <span class="icon-badge ${tDone ? 'sage' : ''}">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18.5" cy="17.5" r="3.5"/><circle cx="5.5" cy="17.5" r="3.5"/><circle cx="15" cy="5" r="1"/><path d="M12 17.5V14l-3-3 4-3 2 3h2"/></svg>
-                </span>
-                <span class="bento-label">${esc(trLabel)}</span>
-              </div>
-              <div>
-                <div class="bento-big">${esc(trMetric)}</div>
-                <div class="bento-sub">${esc(trSub)}</div>
-              </div>
-            </button>
-
-            <button type="button" class="bento-card" onclick="setTab('lernen')">
-              <div class="bento-head">
-                <span class="icon-badge slate">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                </span>
-                <span class="bento-label">${esc(stLabel)}</span>
-              </div>
-              <div>
-                <div class="bento-big">${esc(stMetric)}</div>
-                <div class="bento-sub">${esc(stSub)}</div>
-                <div class="prog-track mt-2"><div class="prog-fill" style="width:${overallStudy.pct}%;background:var(--slate);"></div></div>
-              </div>
-            </button>
-          </section>
-
-          <!-- FULL-WIDTH BLISS PILL CARD: BLUTDRUCK & SCHNELL-KOPF-FREI -->
-          <section class="pill-card">
-            <div class="pill-card-row">
-              <div style="display:flex;align-items:center;gap:11px;min-width:0;">
-                <span class="icon-badge ${bpCls ? bpCls.tone : 'amber'}">
-                  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-                </span>
-                <div style="min-width:0;">
-                  <div style="font-weight:600;font-size:14px;">Blutdruck heute</div>
-                  <div class="xs muted">${bpToday ? `${bpToday.slot} · ${esc(bpCls.label)}` : 'Nach 5 Min Ruhe den Schnitt (2./3. Messung) eintragen'}</div>
-                </div>
-              </div>
-              <div style="display:flex;align-items:center;gap:8px;flex-shrink:0;">
-                ${bpToday ? `<strong style="font-size:20px;letter-spacing:-0.02em;">${bpToday.sys}/${bpToday.dia}</strong>` : ''}
-                <button type="button" class="cta-pill soft sm" onclick="toggleBpForm()">${bpFormOpen ? 'Schließen' : '+ Wert'}</button>
-              </div>
-            </div>
-            ${bpFormOpen ? `
-              <form class="form-row mt-3" style="padding-top:12px;border-top:1px solid var(--line);" onsubmit="submitBp(event)">
-                <input type="number" inputmode="numeric" id="bp-sys" class="inp inp-num" min="70" max="260" placeholder="SYS" required />
-                <span style="font-weight:700;color:var(--muted);">/</span>
-                <input type="number" inputmode="numeric" id="bp-dia" class="inp inp-num" min="40" max="160" placeholder="DIA" required />
-                <select id="bp-slot" class="sel" style="width:auto;">
-                  <option value="Morgens" ${defSlot === 'Morgens' ? 'selected' : ''}>Morgens</option>
-                  <option value="Abends" ${defSlot === 'Abends' ? 'selected' : ''}>Abends</option>
-                  <option value="Ruhe">Ruhe</option>
-                </select>
-                <input type="text" id="bp-note" class="inp" style="flex:1 1 160px;" maxlength="100" placeholder="Notiz (z. B. Ø 2./3. Messung)" />
-                <button type="submit" class="cta-pill sm">Speichern</button>
-              </form>` : ''}
-          </section>
-
-          <div class="stack mt-4">
-            <!-- HEUTE & MORGEN · FITBIT + BLUTDRUCK COACH-CHECK -->
-            <section class="card">
-              <div class="flex-between">
+          <section class="hero" style="padding-bottom:10px;">
+            <div class="flex-between" style="gap:8px;flex-wrap:wrap;">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <button type="button" class="circle-btn" style="width:36px;height:36px;" onclick="stepSelectedDay(-1)" aria-label="Vorheriger Tag">‹</button>
                 <div>
-                  <div class="section-kicker">Fitbit &amp; Blutdruck Coach-Check</div>
-                  <h2 class="card-title mt-2" style="margin-top:3px;">Heute &amp; Morgen · Warum genau so</h2>
+                  <h1 class="hero-title" style="font-size:clamp(22px,5.5vw,30px);max-width:none;line-height:1.15;">${isT ? 'Heute · ' : ''}${fmtDatePretty(iso)}</h1>
+                  ${blockTag ? `<div class="xs muted" style="margin-top:2px;">${esc(blockTag)}${sched.eff.w >= 9 && sched.eff.w <= 17 ? ' · 85 → 80 kg · Schneller &amp; Stärker' : ''}</div>` : ''}
                 </div>
-                <span class="tag ${coach.tone}">${esc(coach.badge)}</span>
+                <button type="button" class="circle-btn" style="width:36px;height:36px;" onclick="stepSelectedDay(1)" aria-label="Nächster Tag">›</button>
               </div>
+              ${!isT ? `<button type="button" class="cta-pill soft sm" onclick="goToday()">Heute</button>` : ''}
+            </div>
+          </section>
 
-              ${coach.latest ? `
-                <div class="metric-strip">
-                  <div class="metric-chip"><small>Ruhepuls</small><strong>${coach.latest.resting_hr_bpm != null ? coach.latest.resting_hr_bpm + ' bpm' : '–'}</strong></div>
-                  <div class="metric-chip"><small>Nacht-HRV</small><strong>${fmtNum(coach.latest.hrv_avg_ms)} ms</strong></div>
-                  <div class="metric-chip"><small>Schlaf heute / gestern</small><strong>${fmtNum(coach.latest.sleep_hours)} h <span class="xs muted">/ ${coach.prev && coach.prev.sleep_hours != null ? fmtNum(coach.prev.sleep_hours) + ' h' : '–'}</span></strong></div>
-                </div>` : ''}
+          <div class="metric-strip" style="margin-top:0;margin-bottom:12px;">
+            <div class="metric-chip">
+              <small>Erholung</small>
+              <strong style="font-size:13.5px;color:${coach.tone === 'sage' ? 'var(--sage)' : coach.tone === 'amber' ? 'var(--amber)' : 'var(--terra)'};">${coach.tone === 'sage' ? 'Grün' : coach.tone === 'amber' ? 'Achtung' : 'Pause'} <span class="xs muted" style="font-weight:500;">· ${rhrTxt} / ${hrvTxt}</span></strong>
+            </div>
+            <div class="metric-chip">
+              <small>Gewicht</small>
+              <strong style="font-size:13.5px;">${fbW ? fmtNum(fbW.weight_kg) + ' kg' : '–'} <span class="xs muted" style="font-weight:500;">→ 80</span></strong>
+            </div>
+            <div class="metric-chip">
+              <small>Nächste Klausur</small>
+              <strong style="font-size:13.5px;">${nextEx ? `${esc(nextEx.subj)} · ${nextExDays} T` : 'Geschafft!'}</strong>
+            </div>
+          </div>
 
-              <div class="why-box ${coach.tone === 'sage' ? '' : coach.tone} mt-3">
-                <strong>Warum heute genau so:</strong> ${esc(coach.summary)}
-              </div>
-
-              <div class="guidance-grid mt-3">
-                <div class="card-soft">
-                  <div class="flex-between">
-                    <span class="section-kicker">Heute · ${fmtDatePretty(tIso)}</span>
-                    <span class="tag ${km === 'run' ? 'sage' : 'slate'}">${km === 'bike' ? 'Knie: Rad Z2' : km === 'reintro' ? 'Knie: Walk/Run + Rad' : 'Knie: Laufen'}</span>
+          <div class="stack">
+            ${exam ? `
+              <section class="card" style="background:var(--terra-bg);border-color:rgba(181,73,58,0.28);padding:14px 18px;">
+                <div class="flex-between">
+                  <div>
+                    <div class="section-kicker" style="color:var(--terra);">🎓 KLAUSUR · ${esc(exam.time)}</div>
+                    <div style="font-weight:700;font-size:16px;margin-top:2px;">${esc(exam.name)} (${esc(exam.code)})</div>
                   </div>
-                  <div style="font-weight:600;margin-top:6px;">
-                    ${todaySched.g ? `Gym (${todaySched.g.dur}') · ` : ''}${todaySched.r ? esc(todaySched.r.ti) : 'Ruhetag'}
-                  </div>
-                  <div class="xs muted mt-2" style="margin-top:4px;">${esc(workoutWhyText(todaySched.r, km, bpTodayLevel(), todaySched.eff.d.g === 'b'))}</div>
-                  ${todayActs.length ? `<div class="mt-2">${todayActs.map(a => `<span class="tag sage">Fitbit Ist ✓ ${esc(a.name)} ${fmtNum(a.duration_min)}' (Ø ${a.avg_hr_bpm || '–'} bpm)</span>`).join(' ')}</div>` : ''}
-                </div>
-
-                <div class="card-soft">
-                  <div class="flex-between">
-                    <span class="section-kicker">Morgen · ${fmtDatePretty(mIso)}</span>
-                    <span class="tag">Vorschau</span>
-                  </div>
-                  <div style="font-weight:600;margin-top:6px;">${esc(tomParts.join(' · '))}</div>
-                  <div class="xs muted" style="margin-top:4px;"><strong>Warum morgen:</strong> ${esc(tomWhyTxt)}</div>
-                  <div class="xs muted" style="margin-top:4px;">Studium: ${esc(tomStudyTxt)}</div>
-                  <div class="xs" style="margin-top:6px;color:var(--ink-soft);"><strong>Für heute Abend:</strong> ${esc(coach.tomorrowTip)}</div>
-                </div>
-              </div>
-
-              <!-- INLINE KNIE-SWITCHER (immediately updates the "Warum?" text!) -->
-              <div class="flex-between mt-3" style="padding-top:12px;border-top:1px solid var(--line);">
-                <span class="xs muted" style="font-weight:600;">Knie-Modus direkt testen/wechseln:</span>
-                <div class="seg-pills">
-                  <button type="button" class="${km === 'bike' ? 'active' : ''}" onclick="setKneeMode('bike')">Rad Z2</button>
-                  <button type="button" class="${km === 'reintro' ? 'active' : ''}" onclick="setKneeMode('reintro')">20' Walk/Run + 25' Rad</button>
-                  <button type="button" class="${km === 'run' ? 'active' : ''}" onclick="setKneeMode('run')">Laufen</button>
-                </div>
-              </div>
-            </section>
-
-            ${todaySched.adaptations.length ? `
-              <section class="card">
-                <div class="section-kicker">Apple Kalender · Konflikt-Anpassung heute</div>
-                <div class="stack-sm mt-2">
-                  ${todaySched.adaptations.map(a => `<div class="why-box amber"><strong>${esc(a.title)}:</strong> ${esc(a.reason)}</div>`).join('')}
+                  <span class="tag terra">${esc(exam.dur)}</span>
                 </div>
               </section>` : ''}
 
-            <!-- TODAY TRAINING DETAILS -->
+            <!-- KARTE 1: TRAINING -->
             <section class="card">
-              <div class="flex-between">
+              <div class="flex-between" style="align-items:flex-start;">
                 <div>
-                  <div class="section-kicker">Training heute · Woche ${Math.max(0, todaySched.eff.w)}</div>
-                  <h2 class="card-title" style="margin-top:3px;">${todaySched.g ? esc(todaySched.g.name) + (todaySched.r ? ' + ' : '') : ''}${todaySched.r ? esc(todaySched.r.ti) : (!todaySched.g ? 'Kompletter Ruhetag' : '')}</h2>
+                  <div class="section-kicker" style="color:var(--sage);">● Training${hasTrain && sched.r && sched.r.km > 0 ? ` · ${fmtNum(sched.r.km)} km` : ''}</div>
+                  <h2 class="card-title" style="margin-top:3px;font-size:19px;">${esc(trainTitle)}</h2>
                 </div>
-                <div style="display:flex;gap:6px;">
-                  <button type="button" class="cta-pill soft sm" onclick="toggleTodayTrainExpand()">${todayTrainExpanded ? 'Kompakt' : 'Übungen & Details'}</button>
-                  <button type="button" class="cta-pill sm ${tDone ? '' : 'soft'}" onclick="toggleTrainingDone('${tIso}')">${tDone ? '✓ Erledigt' : 'Abhaken'}</button>
-                </div>
+                ${hasTrain ? `<button type="button" class="cta-pill sm ${dDone ? '' : 'soft'}" onclick="toggleTrainingDone('${iso}')">${dDone ? '✓ Erledigt' : 'Abhaken'}</button>` : `<span class="tag">Frei</span>`}
               </div>
 
-              <div class="why-box mt-3">
-                <strong>Warum diese Einheit heute?</strong> ${esc(todaySched.g ? todaySched.g.why + ' ' : '')}${esc(workoutWhyText(todaySched.r, km, bpTodayLevel(), todaySched.eff.d.g === 'b'))}
-              </div>
-
-              ${todayTrainExpanded ? `
-                <div class="stack-sm mt-3">
-                  ${todaySched.g ? `
-                    <div class="card-soft">
-                      <div class="section-kicker">Morning Gym · ${todaySched.g.dur} Min</div>
-                      <div class="xs muted mt-2" style="margin-top:4px;">${esc(todaySched.g.warm)} · ${esc(todaySched.g.note)}</div>
-                      <table class="tbl mt-2">
-                        <thead><tr><th>Übung</th><th>Sätze</th><th>Intensität</th><th>Pause</th></tr></thead>
-                        <tbody>${todaySched.g.exs.map(e => `<tr><td><strong>${esc(e[0])}</strong></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td><td>${esc(e[3])}</td></tr>`).join('')}</tbody>
-                      </table>
-                    </div>` : ''}
-                  ${todaySched.r && todaySched.r.st ? `
-                    <div class="card-soft">
-                      <div class="section-kicker">Ablauf &amp; Paces (${esc(ps.lab)})</div>
-                      <ul style="margin:6px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:4px;">
-                        ${todaySched.r.st.map(st => `<li>${esc(fill(st, ps))}</li>`).join('')}
-                      </ul>
-                    </div>` : ''}
+              ${dayActs.length ? `
+                <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;">
+                  ${dayActs.map(a => `<span class="tag sage">✓ ${esc(a.name)} · ${fmtNum(a.duration_min)}'${a.distance_km ? ' · ' + fmtNum(a.distance_km) + ' km' : ''}${a.avg_hr_bpm ? ' · Ø ' + a.avg_hr_bpm : ''}</span>`).join('')}
                 </div>` : ''}
+
+              ${sched.r && sched.r.st && sched.r.st.length ? `
+                <ul style="margin:10px 0 0;padding-left:18px;font-size:13.5px;display:grid;gap:4px;">
+                  ${sched.r.st.map(st => `<li>${esc(fill(st, ps))}</li>`).join('')}
+                </ul>` : (!sched.g && !sched.r ? `<div class="small muted mt-2">Heute erholen, locker spazieren und Protein hochhalten.</div>` : '')}
+
+              ${sched.g ? `
+                <details class="card-soft mt-3" style="padding:10px 13px;">
+                  <summary class="small" style="font-weight:600;">Kraft-Übungen anzeigen (${sched.g.dur} Min) ▾</summary>
+                  <table class="tbl mt-2">
+                    <thead><tr><th>Übung</th><th>Sätze</th><th>RIR</th></tr></thead>
+                    <tbody>${sched.g.exs.map(e => `<tr><td><strong>${esc(e[0])}</strong></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('')}</tbody>
+                  </table>
+                </details>` : ''}
             </section>
 
-            <!-- TODAY STUDY MINI-STEPS + ANTI-CHILLEN TIMER -->
+            <!-- KARTE 2: LERNEN -->
             <section class="card">
               <div class="flex-between">
                 <div>
-                  <div class="section-kicker">Studium heute · Weniger, aber sicher</div>
-                  <h2 class="card-title" style="margin-top:3px;">${todaySched.studyDay ? esc(todaySched.studyDay.mode) : 'Kein Pflichtblock heute'}</h2>
+                  <div class="section-kicker" style="color:var(--slate);">● Lernen${studyDay && studyProg.totalMin ? ` · ${studyProg.totalMin} Min` : ''}</div>
+                  <h2 class="card-title" style="margin-top:3px;font-size:19px;">${studyDay && studyDay.uni ? esc(studyDay.uni) : (studyDay && studyDay.blocks.length ? `${studyProg.totalBlocks} ${studyProg.totalBlocks === 1 ? 'Lernblock' : 'Lernblöcke'}` : 'Kein Pflichtblock')}</h2>
                 </div>
-                <button type="button" class="cta-pill soft sm" onclick="setTab('lernen')">Alle 8 Fächer (${overallStudy.pct} %)</button>
-              </div>
-              ${(() => {
-                const nextEx = EXAMS.find(ex => daysUntilIso(ex.date) >= 0);
-                if (!nextEx) return '';
-                const dLeft = daysUntilIso(nextEx.date);
-                return `<div class="xs muted mt-2">Nächste Klausur: <strong style="color:var(--ink);">${esc(nextEx.name)}</strong> (${esc(nextEx.dateLabel)} · in ${dLeft} ${dLeft === 1 ? 'Tag' : 'Tagen'}) · <a href="#" style="color:var(--accent);text-decoration:none;font-weight:600;" onclick="setTab('lernen');setStudySubTab('klausuren');return false;">Alle 8 Termine →</a></div>`;
-              })()}
-              ${todaySched.studyDay && todaySched.studyDay.uni ? `<div class="tag slate mt-2">Uni: ${esc(todaySched.studyDay.uni)}</div>` : ''}
-              <div class="card-soft mt-3" style="padding:10px 12px;">
-                <div class="flex-between" style="gap:8px;flex-wrap:wrap;">
-                  <div style="display:flex;align-items:center;gap:8px;">
-                    <span id="focus-timer-display" style="font-family:ui-monospace,SFMono-Regular,monospace;font-size:18px;font-weight:700;">${focusTimer.remSec > 0 ? fmtTimer(focusTimer.remSec) : '00:00'}</span>
-                    <span id="focus-timer-label" class="xs muted">${esc(focusTimer.label || 'Heimkomm-Ritual: Timer statt versacken')}</span>
-                  </div>
-                  <div class="form-row" style="gap:6px;">
-                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(30, '30\\x27 Heimkomm-Pause')">30' Pause</button>
-                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(45, '45\\x27 Fokus-Sprint')">45' Fokus</button>
-                    <button type="button" class="cta-pill soft sm" onclick="startFocusTimer(90, '90\\x27 Pflichtblock')">90' Block</button>
-                    ${focusTimer.remSec > 0 || focusTimer.label ? `<button type="button" id="focus-timer-toggle" class="cta-pill sm" onclick="toggleFocusTimer()">${focusTimer.running ? 'Pause' : 'Weiter'}</button><button type="button" class="cta-pill soft sm" onclick="resetFocusTimer()">Reset</button>` : ''}
-                  </div>
-                </div>
+                ${studyDay && studyProg.totalBlocks ? `<span class="tag ${studyDone ? 'sage' : 'slate'}">${studyProg.doneBlocks}/${studyProg.totalBlocks}${studyDone ? ' ✓' : ''}</span>` : ''}
               </div>
               <div class="stack-sm mt-3">
-                ${todaySched.studyDay && todaySched.studyDay.blocks.length
-                  ? todaySched.studyDay.blocks.map(renderStudyBlockCard).join('')
-                  : `<div class="card-soft small muted">Heute steht kein fester Pflichtblock an. Wenn du Lust auf 15 Minuten Fortschritt hast, schnapp dir einfach einen kleinen Schritt unter <strong>Lernen</strong>.</div>`}
+                ${studyDay && studyDay.blocks.length
+                  ? studyDay.blocks.map(renderStudyBlockCard).join('')
+                  : `<div class="card-soft small muted">Heute kein Pflichtblock — frei genießen.</div>`}
               </div>
-            </section>
-
-            <!-- QUICK "KOPF FREI" CAPTURE RIGHT ON HOME -->
-            <section class="card">
-              <div class="flex-between">
-                <div>
-                  <div class="section-kicker">Kopf frei · Stress abladen</div>
-                  <h2 class="card-title" style="margin-top:3px;">Schnell aus dem Kopf räumen</h2>
-                </div>
-                <button type="button" class="cta-pill soft sm" onclick="setTab('kopf')">Alle (${openDumpCount} offen)</button>
-              </div>
-              <form class="form-row mt-3" onsubmit="addBrainDump(event, 'home-kopf-inp')">
-                <input type="text" id="home-kopf-inp" class="inp" style="flex:1 1 200px;" placeholder="Was schwirrt dir gerade im Kopf herum? Einfach kurz parken..." maxlength="400" />
-                <button type="submit" class="cta-pill sm">Auslagern</button>
-              </form>
             </section>
           </div>`;
       }
 
       // ---------------------------------------------------------------------
-      // VIEW 2: KALENDER (Bliss Screen 3 Month Grid + Week + 53-Week Year)
+      // VIEW 2: WOCHE (7 Days Mo–So — Training + Lernen side by side)
       // ---------------------------------------------------------------------
-      function renderKalender() {
-        const header = `
+      function renderWoche() {
+        const w = curWeek;
+        const W = WEEKS[w];
+        const ph = PH[W.p];
+        const ps = psOf(w);
+        const km = USER.settings.knee_mode || 'run';
+        const dStart = dmShort(isoOfWeekDay(w, 0));
+        const dEnd = dmShort(isoOfWeekDay(w, 6)) + isoOfWeekDay(w, 6).slice(0, 4);
+        const wTitle = (w >= 9 && w <= 17) ? `Block W${w - 8}/9` : `Woche ${w}`;
+
+        let kmSum = 0, gymCount = 0, sessions = 0, done = 0;
+        for (let i = 0; i < 7; i++) {
+          const iso = isoOfWeekDay(w, i);
+          const { d } = dayEffByIso(iso);
+          if (d.g) gymCount++;
+          if (d.g || (d.r && (d.r.km > 0 || d.r.bikeMin > 0))) {
+            sessions++;
+            if (isTrainingDone(iso)) done++;
+          }
+          if (d.r && d.r.km > 0) kmSum += d.r.km;
+        }
+        const pct = sessions ? Math.round((done / sessions) * 100) : 0;
+
+        let daysHtml = '';
+        for (let i = 0; i < 7; i++) {
+          const iso = isoOfWeekDay(w, i);
+          const idx = w * 7 + i;
+          const isOpen = openWeekDays.has(idx);
+          const isT = iso === todayLocalIso();
+          const sched = buildDayScheduleWithConflicts(iso);
+          const dDone = isTrainingDone(iso);
+          const exam = examOnIso(iso);
+          const studyDay = sched.studyDay;
+          const studyProg = studyDayProgress(studyDay);
+          const studyDone = isStudyDayDone(studyDay);
+          const hasTrain = !!(sched.g || (sched.r && (sched.r.km > 0 || sched.r.bikeMin > 0)));
+
+          const gShort = sched.eff.d.g === 'ok1' ? 'OK 1' : sched.eff.d.g === 'ok2' ? 'OK 2' : sched.eff.d.g === 'b' ? 'Beine' : '';
+          let trainLine = 'Ruhetag';
+          if (gShort && sched.r) trainLine = `${gShort} + ${sched.r.ti}${sched.r.km ? ' (' + fmtNum(sched.r.km) + ' km)' : ''}`;
+          else if (gShort) trainLine = `Kraft · ${gShort} (${sched.g ? sched.g.dur : 45}')`;
+          else if (sched.r) trainLine = `${sched.r.ti}${sched.r.km ? ' (' + fmtNum(sched.r.km) + ' km)' : ''}`;
+
+          let learnLine = 'Frei';
+          if (exam) learnLine = `🎓 KLAUSUR: ${exam.name} (${exam.time})`;
+          else if (studyDay && studyDay.blocks.length && studyProg.totalMin > 0) {
+            const subjList = [...new Set(studyDay.blocks.filter(b => b.durMin > 0).map(b => b.subj))].join(', ');
+            learnLine = `${subjList} · ${studyProg.totalBlocks} ${studyProg.totalBlocks === 1 ? 'Block' : 'Blöcke'} (${studyProg.totalMin}')`;
+          } else if (studyDay && studyDay.blocks.length) {
+            learnLine = studyDay.blocks[0].title;
+          }
+
+          daysHtml += `
+            <article class="card" style="padding:14px 16px;${isT ? 'border:2px solid var(--ink);' : ''}${exam ? 'background:var(--terra-bg);border-color:rgba(181,73,58,0.3);' : ''}">
+              <div class="flex-between" style="cursor:pointer;align-items:flex-start;flex-wrap:nowrap;" onclick="toggleWeekDay(${idx})">
+                <div style="display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1;">
+                  <div style="min-width:44px;flex-shrink:0;">
+                    <strong style="font-size:14.5px;">${WD[i]}${isT ? ' •' : ''}</strong>
+                    <div class="xs muted">${dmShort(iso)}</div>
+                  </div>
+                  <div style="min-width:0;flex:1;display:grid;gap:4px;">
+                    <div class="small" style="font-weight:600;display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="cal-dot" style="background:var(--sage);width:7px;height:7px;flex-shrink:0;"></span>
+                      <span>${esc(trainLine)}</span>
+                      ${dDone ? '<span class="tag sage" style="padding:1px 6px;font-size:10.5px;">✓</span>' : ''}
+                    </div>
+                    <div class="small" style="color:${exam ? 'var(--terra)' : 'var(--ink-soft)'};font-weight:${exam ? '700' : '500'};display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                      <span class="cal-dot" style="background:${exam ? 'var(--terra)' : 'var(--slate)'};width:7px;height:7px;flex-shrink:0;"></span>
+                      <span>${esc(learnLine)}</span>
+                      ${studyDone ? '<span class="tag sage" style="padding:1px 6px;font-size:10.5px;">✓</span>' : ''}
+                    </div>
+                  </div>
+                </div>
+                <span class="muted" style="flex-shrink:0;padding-left:6px;">${isOpen ? '▴' : '▾'}</span>
+              </div>
+              ${isOpen ? `
+                <div class="stack-sm mt-3" style="padding-top:12px;border-top:1px solid var(--line);">
+                  ${sched.g ? `
+                    <div class="card-soft">
+                      <div class="section-kicker">${esc(sched.g.name)} · ${sched.g.dur} Min</div>
+                      <table class="tbl mt-2"><tbody>${sched.g.exs.map(e => `<tr><td><strong>${esc(e[0])}</strong></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('')}</tbody></table>
+                    </div>` : ''}
+                  ${sched.r && sched.r.st ? `<div class="card-soft"><div class="section-kicker">Ablauf (${esc(ps.lab)})</div><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">${sched.r.st.map(st => `<li>${esc(fill(st, ps))}</li>`).join('')}</ul></div>` : ''}
+                  ${studyDay && studyDay.blocks.length ? studyDay.blocks.map(renderStudyBlockCard).join('') : ''}
+                  <div class="flex-between">
+                    <button type="button" class="cta-pill soft sm" onclick="openDayView('${iso}')">Tag →</button>
+                    ${hasTrain ? `<button type="button" class="cta-pill sm ${dDone ? '' : 'soft'}" onclick="toggleTrainingDone('${iso}')">${dDone ? '✓ Training erledigt' : 'Training abhaken'}</button>` : ''}
+                  </div>
+                </div>` : ''}
+            </article>`;
+        }
+
+        return `
           <section class="hero" style="padding-bottom:10px;">
             <div class="flex-between">
-              <h1 class="hero-title" style="max-width:none;">Mein Kalender</h1>
-              <div class="seg-pills">
-                <button type="button" class="${calSubView === 'monat' ? 'active' : ''}" onclick="setCalSubView('monat')">Monat</button>
-                <button type="button" class="${calSubView === 'woche' ? 'active' : ''}" onclick="setCalSubView('woche')">Woche</button>
-                <button type="button" class="${calSubView === 'jahr' ? 'active' : ''}" onclick="setCalSubView('jahr')">53 Wochen</button>
+              <div>
+                <div class="section-kicker" style="color:${ph.c};">${esc(ph.n)}${W.dl ? ' · Entlastung' : ''}</div>
+                <h1 class="hero-title" style="font-size:clamp(22px,5.5vw,30px);max-width:none;margin-top:2px;">${esc(wTitle)} · ${dStart}–${dEnd}</h1>
+              </div>
+              <div class="month-pill" style="padding:4px 6px;">
+                <button type="button" onclick="stepWeek(-1)" ${w === 0 ? 'disabled' : ''}>‹</button>
+                <button type="button" onclick="stepWeek(1)" ${w === WEEKS.length - 1 ? 'disabled' : ''}>›</button>
               </div>
             </div>
-          </section>`;
+          </section>
 
-        if (calSubView === 'woche') return header + renderKalenderWoche();
-        if (calSubView === 'jahr') return header + renderKalenderJahr();
+          <div class="card" style="padding:14px 16px;margin-bottom:12px;">
+            <div class="metric-strip" style="margin-top:0;">
+              <div class="metric-chip"><small>Laufumfang</small><strong>${fmtNum(kmSum)} km</strong></div>
+              <div class="metric-chip"><small>Kraft</small><strong>${gymCount}×</strong></div>
+              <div class="metric-chip"><small>Erledigt</small><strong>${done} / ${sessions}</strong></div>
+            </div>
+            <div class="prog-track mt-2"><div class="prog-fill" style="width:${pct}%;"></div></div>
+            <div class="xs muted mt-2">${esc(W.note)}</div>
+          </div>
 
-        // MONAT VIEW (Screen 3 Bliss Tile Grid!)
+          <div class="stack">${daysHtml}</div>`;
+      }
+
+      // ---------------------------------------------------------------------
+      // VIEW 3: MONAT (Clean Month Grid + Day Preview)
+      // ---------------------------------------------------------------------
+      function renderMonat() {
         const { y, m } = calMonthYear;
         const firstDay = new Date(Date.UTC(y, m, 1));
-        const startOffset = (firstDay.getUTCDay() + 6) % 7; // 0=Mo
+        const startOffset = (firstDay.getUTCDay() + 6) % 7;
         const daysInMonth = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
         const prevMonthDays = new Date(Date.UTC(y, m, 0)).getUTCDate();
         const totalCells = Math.ceil((startOffset + daysInMonth) / 7) * 7;
         const tIso = todayLocalIso();
 
-        let countAll = 0, countTrain = 0, countStudy = 0, countExt = 0;
         const tiles = [];
         for (let c = 0; c < totalCells; c++) {
           let cy = y, cm = m, cd;
@@ -3726,49 +3708,42 @@ let LIVE_FITBIT = {
           const iso = `${cy}-${String(cm + 1).padStart(2, '0')}-${String(cd).padStart(2, '0')}`;
           const eff = dayEffByIso(iso);
           const hasTrain = !!(eff.d.g || (eff.d.r && (eff.d.r.km > 0 || eff.d.r.bikeMin > 0)));
-          const hasStudy = !!(STUDY_DAY_MAP[iso] && STUDY_DAY_MAP[iso].blocks.length);
-          const hasExt = externalEventsOnIso(iso).length > 0;
-          const hatched = isChinaDate(iso) || (!hasTrain && !other);
-          if (!other) {
-            if (hasTrain || hasStudy || hasExt) countAll++;
-            if (hasTrain) countTrain++;
-            if (hasStudy) countStudy++;
-            if (hasExt) countExt++;
-          }
+          const sDay = STUDY_DAY_MAP[iso];
+          const hasStudy = !!(sDay && sDay.blocks && sDay.blocks.some(b => (b.durMin || 0) > 0));
+          const hasExam = !!examOnIso(iso);
+          const matchesFilter = calFilter === 'alle'
+            || (calFilter === 'training' && hasTrain)
+            || (calFilter === 'lernen' && (hasStudy || hasExam));
 
           const showTrainDot = hasTrain && (calFilter === 'alle' || calFilter === 'training');
           const showStudyDot = hasStudy && (calFilter === 'alle' || calFilter === 'lernen');
-          const showExtDot   = hasExt   && (calFilter === 'alle' || calFilter === 'termine');
-          const matchesFilter = calFilter === 'alle'
-            || (calFilter === 'training' && hasTrain)
-            || (calFilter === 'lernen' && hasStudy)
-            || (calFilter === 'termine' && hasExt);
+          const showExamDot  = hasExam  && (calFilter === 'alle' || calFilter === 'lernen');
 
           tiles.push(`
-            <button type="button" class="cal-tile ${other ? 'other' : ''} ${!other && !matchesFilter && iso !== selectedIso ? 'dimmed' : ''} ${hatched && iso !== selectedIso ? 'hatched' : ''} ${iso === tIso ? 'is-today' : ''} ${iso === selectedIso ? 'selected' : ''}" onclick="selectCalDay('${iso}')">
+            <button type="button" class="cal-tile ${other ? 'other' : ''} ${!other && !matchesFilter && iso !== selectedIso ? 'dimmed' : ''} ${iso === tIso ? 'is-today' : ''} ${iso === selectedIso ? 'selected' : ''}" onclick="selectCalDay('${iso}')">
               <span class="num">${cd}</span>
               <span class="cal-dots">
                 ${showTrainDot ? `<span class="cal-dot" style="background:var(--sage);"></span>` : ''}
                 ${showStudyDot ? `<span class="cal-dot" style="background:var(--slate);"></span>` : ''}
-                ${showExtDot   ? `<span class="cal-dot" style="background:var(--amber);"></span>` : ''}
+                ${showExamDot  ? `<span class="cal-dot" style="background:var(--terra);"></span>` : ''}
               </span>
             </button>`);
         }
 
-        // Featured Bottom Card for selectedIso (Screen 3 bottom card!)
         const sel = buildDayScheduleWithConflicts(selectedIso);
-        const visibleSlots = sel.slots.filter(sl => {
-          if (calFilter === 'alle') return true;
-          if (calFilter === 'training') return sl.kind === 'gym' || sl.kind === 'cardio';
-          if (calFilter === 'lernen') return sl.kind === 'study' || sl.kind === 'uni';
-          return false; // 'termine' focuses on external/manual appointments
-        });
-        const firstSlot = visibleSlots[0] || sel.slots[0] || null;
-        const km = USER.settings.knee_mode || 'bike';
         const selDone = isTrainingDone(selectedIso);
-        const activeFilterCount = calFilter === 'alle' ? countAll : calFilter === 'training' ? countTrain : calFilter === 'lernen' ? countStudy : countExt;
+        const selExam = examOnIso(selectedIso);
+        const selHasTrain = !!(sel.g || (sel.r && (sel.r.km > 0 || sel.r.bikeMin > 0)));
+        let selTrainTxt = 'Ruhetag';
+        if (sel.g && sel.r) selTrainTxt = `${sel.g.name} + ${sel.r.ti}`;
+        else if (sel.g) selTrainTxt = sel.g.name;
+        else if (sel.r) selTrainTxt = `${sel.r.ti}${sel.r.km ? ' (' + fmtNum(sel.r.km) + ' km)' : ''}`;
 
-        return header + `
+        return `
+          <section class="hero" style="padding-bottom:10px;">
+            <h1 class="hero-title" style="font-size:clamp(24px,6vw,32px);max-width:none;">Monat</h1>
+          </section>
+
           <div class="cal-controls">
             <div class="month-pill">
               <button type="button" onclick="stepCalMonth(-1)" aria-label="Vorheriger Monat">‹</button>
@@ -3776,520 +3751,94 @@ let LIVE_FITBIT = {
               <button type="button" onclick="stepCalMonth(1)" aria-label="Nächster Monat">›</button>
             </div>
             <div class="seg-pills">
-              <button type="button" class="${calFilter === 'alle' ? 'active' : ''}" onclick="setCalFilter('alle')">Alle ${calFilter === 'alle' ? `<span class="seg-count">${activeFilterCount}</span>` : ''}</button>
-              <button type="button" class="${calFilter === 'training' ? 'active' : ''}" onclick="setCalFilter('training')">Training ${calFilter === 'training' ? `<span class="seg-count">${activeFilterCount}</span>` : ''}</button>
-              <button type="button" class="${calFilter === 'lernen' ? 'active' : ''}" onclick="setCalFilter('lernen')">Lernen ${calFilter === 'lernen' ? `<span class="seg-count">${activeFilterCount}</span>` : ''}</button>
-              <button type="button" class="${calFilter === 'termine' ? 'active' : ''}" onclick="setCalFilter('termine')">Termine ${calFilter === 'termine' ? `<span class="seg-count">${activeFilterCount}</span>` : ''}</button>
+              <button type="button" class="${calFilter === 'alle' ? 'active' : ''}" onclick="setCalFilter('alle')">Alle</button>
+              <button type="button" class="${calFilter === 'training' ? 'active' : ''}" onclick="setCalFilter('training')">Training</button>
+              <button type="button" class="${calFilter === 'lernen' ? 'active' : ''}" onclick="setCalFilter('lernen')">Lernen</button>
             </div>
           </div>
 
           <div class="cal-weekdays">${WD.map(d => `<div>${d}</div>`).join('')}</div>
           <div class="cal-grid">${tiles.join('')}</div>
 
-          <div class="xs muted mt-2" style="display:flex;gap:12px;flex-wrap:wrap;padding:4px 4px 0;">
+          <div class="xs muted mt-2" style="display:flex;gap:14px;flex-wrap:wrap;padding:4px;">
             <span><span class="cal-dot" style="display:inline-block;background:var(--sage);margin-right:4px;"></span>Training</span>
-            <span><span class="cal-dot" style="display:inline-block;background:var(--slate);margin-right:4px;"></span>Studium</span>
-            <span><span class="cal-dot" style="display:inline-block;background:var(--amber);margin-right:4px;"></span>Kalender-Termin</span>
-            <span>Schraffiert = Reise / Ruhetag</span>
+            <span><span class="cal-dot" style="display:inline-block;background:var(--slate);margin-right:4px;"></span>Lernen</span>
+            <span><span class="cal-dot" style="display:inline-block;background:var(--terra);margin-right:4px;"></span>Klausur</span>
           </div>
 
-          <!-- FEATURED SELECTED DAY CARD (Screen 3 Bottom Card) -->
-          <section class="featured-day">
-            <div class="flex-between" style="align-items:flex-start;">
+          <section class="featured-day" style="margin-top:14px;">
+            <div class="flex-between">
               <div>
-                <div class="featured-time">${firstSlot ? esc(firstSlot.start) : 'Frei'}</div>
-                <div class="small muted" style="margin-top:3px;">${WD_FULL[weekdayOfIso(selectedIso)]}, ${dmShort(selectedIso)}${selectedIso.slice(0, 4)}${sel.eff.w >= 0 ? ` · Marathon-Woche W${sel.eff.w}` : ''}</div>
+                <div style="font-weight:700;font-size:17px;">${WD_FULL[weekdayOfIso(selectedIso)]}, ${dmShort(selectedIso)}${selectedIso.slice(0, 4)}</div>
+                <div class="xs muted">${sel.eff.w >= 9 && sel.eff.w <= 17 ? `Block W${sel.eff.w - 8}/9` : (sel.eff.w >= 0 ? `Woche ${sel.eff.w}` : '')}</div>
               </div>
-              <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                <button type="button" class="cta-pill soft sm" onclick="toggleCalEventForm()">+ Termin</button>
-                <button type="button" class="cta-pill sm" onclick="exportIcs('${selectedIso}', 1, 'DailyOS_${selectedIso}.ics')">Tag → .ics</button>
-              </div>
+              <button type="button" class="cta-pill sm" onclick="openDayView('${selectedIso}')">Tag öffnen →</button>
             </div>
 
-            ${calEventFormOpen ? `
-              <form class="card-soft stack-sm mt-3" onsubmit="submitLocalEvent(event)">
-                <div class="section-kicker">Eigenen Termin eintragen (automatischer Konflikt-Check)</div>
-                <input type="text" id="ev-title" class="inp" placeholder="z. B. Arzttermin, Familientreffen, Klausur" required />
-                <div class="form-row">
-                  <input type="time" id="ev-start" class="inp" style="width:auto;" value="15:30" />
-                  <span class="muted">bis</span>
-                  <input type="time" id="ev-end" class="inp" style="width:auto;" value="17:00" />
-                  <label class="small" style="display:flex;align-items:center;gap:6px;cursor:pointer;">
-                    <input type="checkbox" id="ev-allday" /> Ganztägig
-                  </label>
-                  <button type="submit" class="cta-pill sm">Speichern &amp; Plan anpassen</button>
-                </div>
-              </form>` : ''}
-
-            ${sel.adaptations.length ? `
-              <div class="stack-sm mt-3">
-                ${sel.adaptations.map(a => `<div class="why-box amber"><strong>Konflikt gelöst (${esc(a.title)}):</strong> ${esc(a.reason)}</div>`).join('')}
-              </div>` : ''}
-
-            ${sel.ext.length ? `
-              <div class="mt-3">
-                <div class="section-kicker" style="margin-bottom:6px;">Deine Termine (Apple Kalender / Lokal)</div>
-                <div class="stack-sm">
-                  ${sel.ext.map(e => `
-                    <div class="card-soft flex-between" style="padding:10px 13px;">
-                      <div>
-                        <span class="tag amber">${e.all_day ? 'Ganztägig' : esc(e.start + '–' + e.end)}</span>
-                        <strong style="margin-left:8px;font-size:13.5px;">${esc(e.title)}</strong>
-                      </div>
-                      ${e.source === 'app' ? `<button type="button" class="cta-pill soft sm" style="padding:4px 10px;" onclick="deleteLocalEvent('${escAttrJs(e.id)}')">×</button>` : `<span class="xs muted">iCloud</span>`}
-                    </div>`).join('')}
-                </div>
+            ${selExam ? `
+              <div class="card-soft mt-3" style="background:var(--terra-bg);border-color:rgba(181,73,58,0.28);padding:10px 13px;">
+                <strong style="color:var(--terra);">🎓 ${esc(selExam.name)}</strong>
+                <div class="xs muted">${esc(selExam.time)} · ${esc(selExam.dur)}</div>
               </div>` : ''}
 
             <div class="divider"></div>
 
-            <!-- Scheduled timeline for selected day -->
             <div class="stack-sm">
-              ${visibleSlots.length ? visibleSlots.map(sl => {
-                const tagCls = sl.kind === 'gym' ? 'dark' : sl.kind === 'cardio' ? 'sage' : sl.kind === 'uni' ? 'plum' : 'slate';
-                const tagLbl = sl.kind === 'gym' ? 'Gym' : sl.kind === 'cardio' ? 'Ausdauer' : sl.kind === 'uni' ? 'Uni' : (sl.subj || 'Lernen');
-                return `
-                  <div class="card-soft">
-                    <div class="flex-between">
-                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                        <span class="tag ${tagCls}">${esc(sl.start)}–${esc(sl.end)} · ${esc(tagLbl)}</span>
-                        <strong style="font-size:14px;">${esc(sl.title)}</strong>
-                      </div>
-                      ${sl.kind === 'cardio' || sl.kind === 'gym' ? `<button type="button" class="cta-pill soft sm" style="padding:4px 10px;" onclick="toggleTrainingDone('${selectedIso}')">${selDone ? '✓' : 'Abhaken'}</button>` : ''}
-                    </div>
-                    ${sl.adapted ? `<div class="xs" style="color:var(--amber);font-weight:600;margin-top:5px;">↻ ${esc(sl.adapted)}</div>` : ''}
-                    ${sl.why ? `<div class="xs muted" style="margin-top:5px;"><strong>Warum:</strong> ${esc(sl.why)}</div>` : ''}
-                  </div>`;
-              }).join('') : `
-                <div class="card-soft small muted">
-                  ${calFilter === 'termine' ? (sel.ext.length ? 'Alle Termine für diesen Tag stehen oben.' : 'Kein externer Termin an diesem Tag.') : (sel.eff.china ? 'China-Reise (27.11.–06.12.): Komplett ohne Pflichtprogramm. Genieße die Reise!' : 'Keine Einträge für diesen Filter an diesem Tag – Erholung & Schlaf wirken Wunder.')}
-                </div>`}
-            </div>
-          </section>`;
-      }
-
-      function renderKalenderWoche() {
-        const w = curWeek;
-        const W = WEEKS[w];
-        const ph = PH[W.p];
-        const ps = psOf(w);
-        const km = USER.settings.knee_mode || 'bike';
-        const dStart = dmShort(isoOfWeekDay(w, 0));
-        const dEnd = dmShort(isoOfWeekDay(w, 6)) + isoOfWeekDay(w, 6).slice(0, 4);
-
-        let kmSum = 0, bikeSum = 0, sessions = 0, done = 0;
-        for (let i = 0; i < 7; i++) {
-          const iso = isoOfWeekDay(w, i);
-          const { d } = dayEffByIso(iso);
-          if (d.g || (d.r && (d.r.km > 0 || d.r.bikeMin > 0))) {
-            sessions++;
-            if (isTrainingDone(iso)) done++;
-          }
-          if (d.r && d.r.km > 0) kmSum += d.r.km;
-          if (d.r && d.r.bikeMin > 0) bikeSum += (d.r.totalMin || d.r.bikeMin);
-        }
-        const m = w <= 3 ? 83.5 : w <= 16 ? +(83.5 - ((w - 3) / 13) * 2.8).toFixed(1) : 80.7;
-        const nut = NUT[W.nut];
-        const kcal = Math.round((31 * m + (kmSum * m) / 7 + (bikeSum * 8.5) / 7 + 110 + nut.o) / 50) * 50;
-        const prot = Math.round((m * nut.p) / 5) * 5;
-        const pct = sessions ? Math.round((done / sessions) * 100) : 0;
-
-        let daysHtml = '';
-        for (let i = 0; i < 7; i++) {
-          const iso = isoOfWeekDay(w, i);
-          const idx = w * 7 + i;
-          const isOpen = openWeekDays.has(idx);
-          const isT = iso === todayLocalIso();
-          const sched = buildDayScheduleWithConflicts(iso);
-          const dDone = isTrainingDone(iso);
-          daysHtml += `
-            <article class="card" style="padding:15px 18px;${isT ? 'border:2px solid var(--ink);' : ''}">
-              <div class="flex-between" style="cursor:pointer;" onclick="toggleWeekDay(${idx})">
-                <div style="display:flex;align-items:center;gap:12px;">
-                  <div style="min-width:48px;">
-                    <strong style="font-size:15px;">${WD[i]}</strong>
-                    <div class="xs muted">${dmShort(iso)}</div>
-                  </div>
-                  <div>
-                    <div style="font-weight:600;font-size:14px;">
-                      ${sched.g ? `Gym · ` : ''}${sched.r ? esc(sched.r.ti) : (!sched.g ? 'Ruhetag' : 'OK-Kraft')}
-                      ${dDone ? ' <span class="tag sage">✓</span>' : ''}
-                    </div>
-                    <div class="xs muted">${sched.studyDay ? `Studium: ${sched.studyDay.blocks.length} Blöcke (${studyDayProgress(sched.studyDay).totalMin}')` : (sched.eff.china ? 'China-Reise · frei' : 'Kein Pflicht-Lernblock')}</div>
-                  </div>
+              <div class="card-soft flex-between" style="padding:10px 13px;">
+                <div style="display:flex;align-items:center;gap:8px;min-width:0;">
+                  <span class="cal-dot" style="background:var(--sage);flex-shrink:0;"></span>
+                  <strong style="font-size:13.5px;">${esc(selTrainTxt)}</strong>
                 </div>
-                <span class="muted">${isOpen ? '▴' : '▾'}</span>
+                ${selHasTrain ? `<button type="button" class="cta-pill soft sm" style="padding:4px 10px;" onclick="toggleTrainingDone('${selectedIso}')">${selDone ? '✓' : 'Abhaken'}</button>` : ''}
               </div>
-              ${isOpen ? `
-                <div class="stack-sm mt-3" style="padding-top:12px;border-top:1px solid var(--line);">
-                  <div class="why-box"><strong>Warum:</strong> ${esc(workoutWhyText(sched.r, km, isT ? bpTodayLevel() : 'none', sched.eff.d.g === 'b'))}</div>
-                  ${sched.g ? `
-                    <div class="card-soft">
-                      <div class="section-kicker">${esc(sched.g.name)} · ${sched.g.dur} Min</div>
-                      <table class="tbl mt-2"><tbody>${sched.g.exs.map(e => `<tr><td><strong>${esc(e[0])}</strong></td><td>${esc(e[1])}</td><td>${esc(e[2])}</td></tr>`).join('')}</tbody></table>
-                    </div>` : ''}
-                  ${sched.r && sched.r.st ? `<div class="card-soft"><div class="section-kicker">Ablauf (${esc(ps.lab)})</div><ul style="margin:6px 0 0;padding-left:18px;font-size:13px;">${sched.r.st.map(st => `<li>${esc(fill(st, ps))}</li>`).join('')}</ul></div>` : ''}
-                  ${sched.studyDay && sched.studyDay.blocks.length ? sched.studyDay.blocks.map(renderStudyBlockCard).join('') : ''}
-                  <div class="flex-between">
-                    <span class="xs muted">KH: ${esc(sched.eff.d.carb || '4–5 g/kg')} · Protein ≈ ${prot} g</span>
-                    <button type="button" class="cta-pill sm ${dDone ? '' : 'soft'}" onclick="toggleTrainingDone('${iso}')">${dDone ? '✓ Training erledigt' : 'Training abhaken'}</button>
-                  </div>
-                </div>` : ''}
-            </article>`;
-        }
 
-        return `
-          <div class="stack">
-            <section class="card">
-              <div class="flex-between">
-                <div>
-                  <div class="section-kicker" style="color:${ph.c};">Phase ${W.p} · ${esc(ph.n)}${W.dl ? ' · Entlastung' : ''}</div>
-                  <h2 class="card-title" style="margin-top:3px;">Woche ${w} · ${dStart}–${dEnd}</h2>
-                </div>
-                <div class="month-pill" style="padding:4px 6px;">
-                  <button type="button" onclick="stepWeek(-1)" ${w === 0 ? 'disabled' : ''}>‹</button>
-                  <button type="button" onclick="stepWeek(1)" ${w === WEEKS.length - 1 ? 'disabled' : ''}>›</button>
-                </div>
-              </div>
-              <div class="metric-strip">
-                <div class="metric-chip"><small>${bikeSum > 0 && kmSum === 0 ? 'Spinning Z2' : 'Laufumfang'}</small><strong>${bikeSum > 0 && kmSum === 0 ? bikeSum + ' Min' : fmtNum(kmSum) + ' km'}</strong></div>
-                <div class="metric-chip"><small>Ziel-Kalorien</small><strong>${fmtInt(kcal)} kcal</strong></div>
-                <div class="metric-chip"><small>Erledigt</small><strong>${done} / ${sessions}</strong></div>
-              </div>
-              <div class="prog-track mt-3"><div class="prog-fill" style="width:${pct}%;"></div></div>
-              <div class="xs muted mt-2">${esc(W.note)} · Paces (${esc(ps.lab)}): Easy ${ps.E}/km · MP ${ps.MP}/km · Schwelle ${ps.T}/km</div>
-            </section>
-            ${daysHtml}
-          </div>`;
-      }
-
-      function renderKalenderJahr() {
-        const curTW = Math.max(0, Math.min(WEEKS.length - 1, Math.floor(dayIdxOfIso(todayLocalIso()) / 7)));
-        let rows = '', lastP = 0;
-        for (let w = 0; w < WEEKS.length; w++) {
-          const W = WEEKS[w], ph = PH[W.p];
-          if (W.p !== lastP) {
-            lastP = W.p;
-            rows += `<tr><td colspan="9" style="padding-top:14px;font-weight:700;color:${ph.c};">Phase ${W.p} · ${esc(ph.n)} <span class="xs muted">${ph.s}</span></td></tr>`;
-          }
-          let cells = '', sKm = 0, sBike = 0;
-          for (let i = 0; i < 7; i++) {
-            const { d } = dayEffByIso(isoOfWeekDay(w, i));
-            const r = d.r;
-            const gSup = d.g === 'b' ? '<span class="g-sup">B</span>' : (d.g ? '<span class="g-sup">O</span>' : '');
-            if (!r || (!r.km && !r.bikeMin)) cells += `<td><span class="yr-tile empty">·${gSup}</span></td>`;
-            else if (r.t === 'Bike') { sBike += (r.totalMin || r.bikeMin); cells += `<td><span class="yr-tile bike">${r.totalMin || r.bikeMin}'${gSup}</span></td>`; }
-            else {
-              sKm += r.km;
-              const ev = r.t === 'Test' || r.t === 'Race' || r.t === 'Ultra';
-              const hard = r.t === 'Q' || (r.t === 'LR' && (r.km >= 18 || r.b2b));
-              cells += `<td><span class="yr-tile ${ev ? 'ev' : hard ? 'hard' : 'easy'}">${Math.round(r.km)}${gSup}</span></td>`;
-            }
-          }
-          rows += `<tr style="cursor:pointer;${w === curTW ? 'background:var(--slate-bg);' : ''}" onclick="goWeekFromYear(${w})">
-            <td style="white-space:nowrap;"><strong>W${w}</strong><div class="xs muted">${dmShort(isoOfWeekDay(w, 0))}</div></td>
-            ${cells}
-            <td style="text-align:right;font-weight:700;">${sKm > 0 ? fmtNum(sKm) : (sBike > 0 ? sBike + "'" : '0')}</td>
-          </tr>`;
-        }
-        return `
-          <section class="card" style="overflow-x:auto;">
-            <div class="xs muted" style="margin-bottom:10px;">Tippe eine Woche an, um alle Trainingstage &amp; Lernblöcke zu öffnen. <strong>O</strong> = Oberkörper · <strong>B</strong> = Beine (morgens).</div>
-            <table class="tbl" style="min-width:500px;">
-              <thead><tr><th>Woche</th><th>Mo</th><th>Di</th><th>Mi</th><th>Do</th><th>Fr</th><th>Sa</th><th>So</th><th style="text-align:right;">Sum</th></tr></thead>
-              <tbody>${rows}</tbody>
-            </table>
-          </section>`;
-      }
-
-      // ---------------------------------------------------------------------
-      // VIEW 3: LERNEN (Visual Study Progress Breakdown + Small Daily Steps)
-      // ---------------------------------------------------------------------
-      function renderLernen() {
-        const stats = studyOverallStats();
-        const todayStudy = STUDY_DAY_MAP[todayLocalIso()];
-        const todayProg = studyDayProgress(todayStudy);
-
-        let body = '';
-        if (studySubTab === 'faecher') {
-          body = `
-            <div class="grid-2-md">
-              ${SUBJECTS.map(sub => {
-                const tot = sub.items.length;
-                const dn = sub.items.filter(it => USER.subject_checks[it.id]).length;
-                const pct = tot ? Math.round((dn / tot) * 100) : 0;
-                const nextItem = sub.items.find(it => !USER.subject_checks[it.id]);
-                const isExp = expandedSubjects.has(sub.id);
-                return `
-                  <article class="card">
-                    <div class="flex-between" style="cursor:pointer;" onclick="toggleSubjectExpand('${sub.id}')">
-                      <div>
-                        <div style="display:flex;align-items:center;gap:7px;">
-                          <span class="cal-dot" style="width:9px;height:9px;background:${sub.color};"></span>
-                          <span class="xs muted" style="font-weight:700;">${esc(sub.code)} · ${esc(sub.prio)}</span>
-                        </div>
-                        <h3 class="card-title" style="margin-top:3px;">${esc(sub.name)}</h3>
-                      </div>
-                      <div style="text-align:right;">
-                        <div style="font-size:20px;font-weight:700;letter-spacing:-0.02em;">${pct} %</div>
-                        <div class="xs muted">${dn} / ${tot} Schritte</div>
-                      </div>
-                    </div>
-
-                    <!-- VISUAL SEGMENTED STEP BAR (shows every single small step lighting up!) -->
-                    <div class="seg-bar mt-3" aria-label="${pct} Prozent">
-                      ${sub.items.map(it => `<span style="${USER.subject_checks[it.id] ? `background:${sub.color};` : ''}"></span>`).join('')}
-                    </div>
-
-                    <div class="xs muted mt-2">${esc(sub.note)}</div>
-
-                    ${nextItem ? `
-                      <div class="why-box mt-3" style="border-left-color:${sub.color};cursor:pointer;" onclick="toggleSubjectTopic('${nextItem.id}')">
-                        <div class="xs" style="font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;">Nächster kleinster Schritt (tippen zum Abhaken)</div>
-                        <div style="font-weight:600;margin-top:3px;">${esc(nextItem.bite || nextItem.t)}</div>
-                      </div>` : `
-                      <div class="why-box mt-3"><strong>Alle Themen erarbeitet ✓</strong> – jetzt nur noch locker auffrischen!</div>`}
-
-                    <div class="mt-3">
-                      <button type="button" class="cta-pill soft sm" style="width:100%;justify-content:center;" onclick="toggleSubjectExpand('${sub.id}')">
-                        ${isExp ? 'Themen einklappen ▴' : `Alle ${tot} Bausteine anzeigen ▾`}
-                      </button>
-                    </div>
-
-                    ${isExp ? `
-                      <div class="stack-sm mt-3">
-                        ${sub.items.map(it => {
-                          const on = !!USER.subject_checks[it.id];
-                          return `
-                            <div class="step-row ${on ? 'done' : ''}" onclick="toggleSubjectTopic('${it.id}')">
-                              <span class="chk-circle ${on ? 'on' : ''}">${on ? '✓' : ''}</span>
-                              <div>
-                                <div style="font-size:13.5px;font-weight:500;${on ? 'text-decoration:line-through;' : ''}">${esc(it.t)}</div>
-                                <div class="xs muted" style="margin-top:2px;">Kleiner Einstieg: ${esc(it.bite)}</div>
-                              </div>
-                            </div>`;
-                        }).join('')}
-                      </div>` : ''}
-                  </article>`;
-              }).join('')}
-            </div>`;
-        } else if (studySubTab === 'wochen') {
-          const wk = STUDY_WEEKS[curStudyWeekIdx] || STUDY_WEEKS[0];
-          body = `
-            <div class="seg-pills" style="margin-bottom:14px;">
-              ${STUDY_WEEKS.map((w, idx) => `<button type="button" class="${idx === curStudyWeekIdx ? 'active' : ''}" onclick="selectStudyWeek(${idx})">${esc(w.short)}</button>`).join('')}
-            </div>
-            <section class="card">
-              <div class="section-kicker">${esc(wk.short)} · ${esc(wk.dates)} · ${esc(wk.tag)}</div>
-              <h2 class="card-title mt-2" style="margin-top:4px;">${esc(wk.focus)}</h2>
-            </section>
-            <div class="grid-2-md mt-3">
-              ${wk.days.map(d => `
-                <article class="card">
-                  <div class="flex-between">
-                    <div>
-                      <h3 class="card-title" style="font-size:16px;">${esc(d.day)}</h3>
-                      <div class="xs muted">${esc(d.mode)}</div>
-                    </div>
-                  </div>
-                  ${d.uni ? `<div class="tag slate mt-2">Uni: ${esc(d.uni)}</div>` : ''}
-                  <div class="stack-sm mt-3">${d.blocks.map(renderStudyBlockCard).join('')}</div>
-                </article>`).join('')}
-            </div>`;
-        } else if (studySubTab === 'klausuren') {
-          const blocks = ['Block A', 'Block B'];
-          body = `
-            <div class="why-box" style="margin-bottom:14px;">
-              <strong>WiSe 26/27 Strategie (Frankfurt UAS · 7 Klausuren · 30 ECTS):</strong> Ohne Baustatik (H 1 pausiert) liegen zwischen <strong>jeder einzelnen Prüfung 3 bis 5 volle Tage Pause</strong> – kein 0-Tage-Engpass mehr! Jeden Sonntag machen wir einen kurzen Rückblick mit Mini-Quiz im Chat und justieren die nächste Woche gezielt auf deine Lücken.
-            </div>
-            ${blocks.map(bl => {
-              const list = EXAMS.filter(e => e.block === bl);
-              return `
-                <section class="card" style="margin-bottom:14px;">
-                  <div class="section-kicker">${bl === 'Block A' ? 'Block A · 02.–10. Februar 2027 (3 Klausuren)' : 'Block B · 15.–25. Februar 2027 (4 Klausuren)'}</div>
-                  <div class="stack-sm mt-3">
-                    ${list.map(ex => {
-                      const m = SUBJ_META[ex.subj] || SUBJ_META.Puffer;
-                      const dl = daysUntilIso(ex.date);
-                      return `
-                        <div class="card-soft">
-                          <div class="flex-between" style="align-items:flex-start;gap:10px;">
-                            <div>
-                              <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                                <span class="cal-dot" style="width:8px;height:8px;background:${m.color};"></span>
-                                <span class="xs" style="font-weight:700;color:var(--ink-soft);">${esc(ex.code)} · Nr. ${esc(ex.nr)} · ${esc(ex.dur)}</span>
-                              </div>
-                              <div style="font-weight:600;font-size:15px;margin-top:3px;">${esc(ex.name)}</div>
-                              <div class="xs muted mt-2" style="margin-top:3px;"><strong>${esc(ex.dateLabel)} · ${esc(ex.time)}</strong> · FranCa-Anmeldung bis <strong>${esc(ex.regUntil)}</strong></div>
-                              <div class="xs muted" style="margin-top:2px;">${esc(ex.note)}</div>
-                            </div>
-                            <span class="tag ${dl <= 14 ? 'amber' : 'sage'}">${dl >= 0 ? `in ${dl} T` : 'Geschafft'}</span>
-                          </div>
-                        </div>`;
+              <div class="card-soft" style="padding:10px 13px;">
+                <div class="section-kicker" style="color:var(--slate);margin-bottom:6px;">● Lernen</div>
+                ${sel.studyDay && sel.studyDay.blocks.length ? `
+                  <div class="stack-sm">
+                    ${sel.studyDay.blocks.map(b => {
+                      const chk = !!USER.study_checks[b.id];
+                      return `<div style="display:flex;align-items:center;gap:9px;cursor:pointer;" onclick="toggleStudyBlock('${esc(b.id)}')">
+                        <span class="chk-circle ${chk ? 'on' : ''}" style="width:20px;height:20px;font-size:11px;">${chk ? '✓' : ''}</span>
+                        <span class="small" style="${chk ? 'text-decoration:line-through;opacity:0.65;' : ''}"><strong>${esc(b.subj)}:</strong> ${esc(b.title)} <span class="xs muted">(${esc(b.dur)})</span></span>
+                      </div>`;
                     }).join('')}
-                  </div>
-                </section>`;
-            }).join('')}`;
-        } else {
-          const phases = [
-            ['Woche 1 · 28. Dez–03. Jan 2027', 'KW 53: 3,5 h geschafft ✓ → Geo 2 & Stahlbau 100 % + Massivbau Kap. 1–3', 'Mo 28.12. erledigt (Verkehr Erdbau + Geo 2 SS 23 Aufg. 4 bis Nachweise) → Di 3 h Geo 2 (100 %) → Mi/Do Stahlbau (100 %) → 01.01. frei → Sa/So Massivbau Kap. 1–3 + 1. Sonntags-Check!'],
-            ['Phase 2 · 04.–31. Jan 2027', 'Alle 7 Fächer bis Fr 08.01. auf 100 % + Altklausuren', 'Uni-Tage max. 1 Block (75–90 Min.), Do/Fr max. 2 Blöcke, Sonntags-Review. Fristen: 19.01. Wasser · 22.01. BB · 27.01. Verkehr · 01.02. Massivbau. Pflicht-VL: Di 26.01. Wasser Abschluss!'],
-            ['Phase 3 · 02.–10. Feb 2027', 'Klausur-Block A (Wasser 02.02. · Baubetrieb 05.02. · Verkehr 10.02.)', '3–5 Tage Pause zwischen jeder Klausur. Mi 10.02. nach Verkehr ab mittags feiern!'],
-            ['Phase 4 · 11.–25. Feb 2027', 'Klausur-Block B (Massiv 15.02. · Holz 18.02. · Geo 2 22.02. · Stahl 25.02.)', '4 Klausuren in 11 Tagen – mit 3–4 Tagen Luft zwischen jeder Prüfung. Finale am Do 25.02.!']
-          ];
-          body = `
-            <div class="stack">
-              ${phases.map(([d, t, desc]) => `
-                <section class="card">
-                  <div class="section-kicker">${esc(d)}</div>
-                  <h3 class="card-title" style="margin-top:4px;">${esc(t)}</h3>
-                  <p class="small muted mt-2">${esc(desc)}</p>
-                </section>`).join('')}
-            </div>`;
-        }
-
-        return `
-          <section class="hero" style="padding-bottom:12px;">
-            <div class="hero-greet">
-              <span>Bauingenieurwesen WiSe 26/27 · 30 ECTS</span>
-              <span class="hero-pill-mini">Ziel ≤ 1,7</span>
-            </div>
-            <h1 class="hero-title" style="max-width:16ch;">Kleine Schritte, großes Ziel</h1>
-          </section>
-
-          <section class="card" style="margin-bottom:14px;">
-            <div class="flex-between">
-              <div>
-                <div class="section-kicker">Gesamtfortschritt über alle 7 Prüfungen</div>
-                <div style="font-size:30px;font-weight:600;letter-spacing:-0.03em;margin-top:4px;">${stats.pct} % <span class="small muted" style="font-weight:500;letter-spacing:0;">(${stats.done} von ${stats.total} Bausteinen)</span></div>
+                  </div>` : `<div class="xs muted">Kein Pflichtblock</div>`}
               </div>
-              <span class="tag sage">${todayProg.totalSteps > 0 ? `Heute: ${todayProg.doneSteps}/${todayProg.totalSteps} Mini-Schritte` : 'Heute: Frei / Setup'}</span>
             </div>
-            <div class="prog-track mt-3"><div class="prog-fill" style="width:${stats.pct}%;"></div></div>
-            <div class="why-box mt-3">
-              <strong>Anti-Überforderungs-Regel:</strong> An Uni-Tagen maximal <strong>1 Block (75–90 Min.)</strong> mit fester 30'-Heimkomm-Pause + Timer, an freien Tagen maximal <strong>2 Blöcke</strong>. Danach guten Gewissens zuklappen!
-            </div>
-            <div class="seg-pills mt-3">
-              <button type="button" class="${studySubTab === 'faecher' ? 'active' : ''}" onclick="setStudySubTab('faecher')">7 Fächer &amp; Schritte</button>
-              <button type="button" class="${studySubTab === 'wochen' ? 'active' : ''}" onclick="setStudySubTab('wochen')">Wochenplan</button>
-              <button type="button" class="${studySubTab === 'klausuren' ? 'active' : ''}" onclick="setStudySubTab('klausuren')">Klausuren</button>
-              <button type="button" class="${studySubTab === 'phasen' ? 'active' : ''}" onclick="setStudySubTab('phasen')">Phasen</button>
-            </div>
-          </section>
-
-          ${body}`;
+          </section>`;
       }
 
       // ---------------------------------------------------------------------
-      // VIEW 4: KOPF FREI (Brain-Dump / Mind-Clear Sanctuary)
+      // VIEW 4: SYNC & EINSTELLUNGEN (behind ⚙️ icon top-right)
       // ---------------------------------------------------------------------
-      function renderKopfFrei() {
-        const items = USER.brain_dump.items || [];
-        const openCnt = items.filter(x => x.status === 'open').length;
-        const parkedCnt = items.filter(x => x.status === 'parked').length;
-        const doneCnt = items.filter(x => x.status === 'done').length;
-        const visible = items.filter(x => x.status === kopfFilter);
-        const cats = ['Gedanke', 'Uni', 'Orga', 'Training', 'Später'];
-
-        return `
-          <section class="hero" style="padding-bottom:12px;">
-            <div class="hero-greet">
-              <span>Mentale Entlastung · 0 % Druck</span>
-              <span class="hero-pill-mini">${doneCnt + parkedCnt} aus dem Kopf geräumt</span>
-            </div>
-            <h1 class="hero-title" style="max-width:16ch;">Kopf frei</h1>
-          </section>
-
-          <section class="card">
-            <div class="section-kicker">Alles, was gerade im Hintergrund stresst – sofort hier ablegen</div>
-            <form class="stack-sm mt-3" onsubmit="addBrainDump(event, 'kopf-input')">
-              <textarea id="kopf-input" class="txt" placeholder="Schreib einfach ungefiltert auf, was dir durch den Kopf geht (To-Do, Gedanke, Sorge, Idee für Uni oder Reise)..."></textarea>
-              <div class="flex-between">
-                <div class="seg-pills">
-                  ${cats.map(c => `<button type="button" class="${kopfCategory === c ? 'active' : ''}" onclick="setKopfCategory('${c}')">${c}</button>`).join('')}
-                </div>
-                <button type="submit" class="cta-pill sm">Aus dem Kopf räumen</button>
-              </div>
-            </form>
-          </section>
-
-          <div class="mt-4">
-            <div class="seg-pills">
-              <button type="button" class="${kopfFilter === 'open' ? 'active' : ''}" onclick="setKopfFilter('open')">Offen <span class="seg-count">${openCnt}</span></button>
-              <button type="button" class="${kopfFilter === 'parked' ? 'active' : ''}" onclick="setKopfFilter('parked')">Geparkt <span class="seg-count">${parkedCnt}</span></button>
-              <button type="button" class="${kopfFilter === 'done' ? 'active' : ''}" onclick="setKopfFilter('done')">Losgelassen ✓ <span class="seg-count">${doneCnt}</span></button>
-            </div>
-          </div>
-
-          <div class="stack-sm mt-3">
-            ${visible.length ? visible.map(it => {
-              let dt = '';
-              if (it.created_at) {
-                const dObj = new Date(it.created_at);
-                dt = isNaN(dObj.getTime()) ? '' : dObj.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' }) + ' ' + dObj.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
-              }
-              return `
-                <article class="card" style="padding:14px 16px;">
-                  <div class="flex-between" style="align-items:flex-start;">
-                    <div style="flex:1;min-width:0;">
-                      <div style="display:flex;align-items:center;gap:6px;margin-bottom:5px;">
-                        <span class="tag">${esc(it.category)}</span>
-                        <span class="xs muted">${esc(dt)}</span>
-                      </div>
-                      <div style="font-size:14.5px;white-space:pre-wrap;${it.status === 'done' ? 'text-decoration:line-through;opacity:0.65;' : ''}">${esc(it.text)}</div>
-                    </div>
-                  </div>
-                  <div class="form-row mt-3">
-                    ${it.status !== 'done' ? `<button type="button" class="cta-pill sm" onclick="setBrainDumpStatus('${escAttrJs(it.id)}', 'done')">✓ Loslassen</button>` : `<button type="button" class="cta-pill soft sm" onclick="setBrainDumpStatus('${escAttrJs(it.id)}', 'open')">↩ Öffnen</button>`}
-                    ${it.status !== 'parked' ? `<button type="button" class="cta-pill soft sm" onclick="setBrainDumpStatus('${escAttrJs(it.id)}', 'parked')">⏸ Für später parken</button>` : `<button type="button" class="cta-pill soft sm" onclick="setBrainDumpStatus('${escAttrJs(it.id)}', 'open')">↩ Zurück zu Offen</button>`}
-                    <button type="button" class="cta-pill soft sm" style="margin-left:auto;" onclick="deleteBrainDump('${escAttrJs(it.id)}')">Löschen</button>
-                  </div>
-                </article>`;
-            }).join('') : `
-              <div class="card small muted" style="text-align:center;padding:28px 20px;">
-                ${kopfFilter === 'open' ? 'Dein Kopf ist gerade frei – wunderbar! Sobald dir etwas einfällt, leg es einfach oben ab.' : 'Hier liegt aktuell nichts.'}
-              </div>`}
-          </div>`;
-      }
-
-      // ---------------------------------------------------------------------
-      // VIEW 5: STATUS & SYNC (Fitbit, BP, GitHub Cloud, Apple Cal, 60k Ultra, VDOT)
-      // ---------------------------------------------------------------------
-      function renderStatus() {
-        const bpEntries = USER.blood_pressure.entries || [];
-        const bpToday = bpTodayLatest();
-        const bpLatest = bpToday || bpEntries[0] || null;
-        const bpAvg = bpAvg7d();
-        const bpCls = bpLatest ? bpClassify(bpLatest.sys, bpLatest.dia) : null;
+      function renderSync() {
         const gh = loadGhConfig();
         const isLoc = isLocalServerHost();
         const fbRec = (LIVE_FITBIT.recovery && LIVE_FITBIT.recovery[0]) || null;
         const fbEn = (LIVE_FITBIT.energy && LIVE_FITBIT.energy[0]) || null;
         const fbW = (LIVE_FITBIT.weights && LIVE_FITBIT.weights[0]) || null;
         const pagesIcsUrl = (gh.owner && gh.repo && !gh.private_data_repo) ? `https://${gh.owner}.github.io/${normRepoName(gh.repo)}/data/plan.ics` : '';
-        const curLoop = ULTRA_LOOPS[curUltraLoop];
-        const defSlot = new Date().getHours() < 14 ? 'Morgens' : 'Abends';
+        const km = USER.settings.knee_mode || 'run';
 
         return `
-          <section class="hero" style="padding-bottom:12px;">
-            <div class="hero-greet"><span>Gesundheit, Cloud-Sync &amp; Werkzeuge</span></div>
-            <h1 class="hero-title" style="max-width:none;">Status &amp; Sync</h1>
+          <section class="hero" style="padding-bottom:10px;">
+            <div class="flex-between">
+              <h1 class="hero-title" style="font-size:clamp(22px,5.5vw,30px);max-width:none;">Sync &amp; Einstellungen</h1>
+              <button type="button" class="cta-pill soft sm" onclick="setTab('tag')">← Zurück</button>
+            </div>
           </section>
 
           <div class="stack">
-            <!-- 1. GITHUB PAGES & 24/7 TWO-WAY SYNC -->
+            <!-- 1. GITHUB PAGES & 24/7 CLOUD-SYNC -->
             <section class="card">
               <div class="flex-between">
                 <div>
-                  <div class="section-kicker">Überall ohne WLAN (5G / LTE / China / Offline)</div>
+                  <div class="section-kicker">Überall aktuell (5G / iPhone / Offline)</div>
                   <h2 class="card-title" style="margin-top:3px;">GitHub Pages &amp; 2-Wege Cloud-Sync</h2>
                 </div>
-                <span class="tag ${gh.owner && gh.token ? 'sage' : 'amber'}">${gh.owner && gh.token ? 'Verbunden ✓' : 'Bereit zum Verbinden'}</span>
+                <span class="tag ${gh.owner && gh.token ? 'sage' : 'amber'}">${gh.owner && gh.token ? 'Verbunden ✓' : 'Bereit'}</span>
               </div>
-              <p class="small muted mt-2">
-                Über deinen neuen GitHub-Account läuft diese App per <strong>HTTPS</strong> weltweit auf 5G/LTE und synchronisiert <strong>Fitbit, Apple Kalender, Blutdruck, Haken &amp; „Kopf frei“ 24/7</strong> – auch wenn dein Windows-PC aus ist. Dein Token bleibt ausschließlich lokal im Browser gespeichert.
-              </p>
-
               <form class="stack-sm mt-3" onsubmit="saveGithubSettings(event)">
                 <div class="grid-2-md" style="gap:8px;">
                   <input type="text" id="gh-owner" class="inp" value="${esc(gh.owner)}" placeholder="GitHub Benutzername (z. B. phil-b)" />
@@ -4299,115 +3848,20 @@ let LIVE_FITBIT = {
                 </div>
                 <input type="password" id="gh-token" class="inp" value="${esc(gh.token)}" placeholder="GitHub Classic PAT (repo + workflow)" autocomplete="off" />
                 <div class="form-row">
-                  <button type="submit" class="cta-pill sm">Speichern &amp; 2-Wege-Sync testen</button>
-                  <button type="button" class="cta-pill soft sm" onclick="triggerGithubAction()">⚡ 24/7 Fitbit/Kalender Action auslösen</button>
+                  <button type="submit" class="cta-pill sm">Speichern &amp; Sync testen</button>
+                  <button type="button" class="cta-pill soft sm" onclick="triggerGithubAction()">⚡ 24/7 Action auslösen</button>
                   ${isLoc ? `<button type="button" class="cta-pill soft sm" onclick="deployToGithubLocal()">🚀 Auf GitHub veröffentlichen &amp; 24/7-Sync aktivieren</button>` : ''}
                 </div>
                 <div id="gh-deploy-msg" class="xs muted"></div>
               </form>
-
-              <details class="mt-3 card-soft">
-                <summary class="small">Schritt-für-Schritt-Anleitung (einmalig 3 Minuten)</summary>
-                <ol class="xs muted" style="margin:8px 0 0;padding-left:18px;display:grid;gap:5px;line-height:1.5;">
-                  <li>Auf GitHub → <strong>Settings → Developer settings → Personal access tokens → Tokens (classic)</strong> (Haken bei <code>repo</code> + <code>workflow</code>) erzeugen &amp; oben einfügen.</li>
-                  <li>Lokal am PC (<code>localhost:8315</code>) auf <strong>„Auf GitHub Pages veröffentlichen“</strong> klicken – erstellt automatisch das Repo, lädt die App sicher ohne Geheimdaten hoch und aktiviert GitHub Pages (kein <code>git.exe</code> nötig!).</li>
-                  <li>Unter <code>github.com/&lt;USER&gt;/&lt;REPO&gt;/settings/secrets/actions</code> einmalig deine 3 Fitbit-Secrets (<code>FITBIT_CLIENT_ID</code>, <code>FITBIT_CLIENT_SECRET</code>, <code>FITBIT_REFRESH_TOKEN</code>), optional <code>ICLOUD_EMAIL</code> + <code>ICLOUD_APP_PASSWORD</code> sowie (falls du ein Privates Daten-Repo nutzt) <code>DATA_REPO</code> (z. B. <code>daily-os-data</code>) + <code>DATA_REPO_TOKEN</code> (dein PAT) eintragen.</li>
-                  <li>Auf dem iPhone <code>https://&lt;USER&gt;.github.io/&lt;REPO&gt;/</code> öffnen → <strong>Teilen → Zum Home-Bildschirm</strong> → fertig!</li>
-                </ol>
-              </details>
+              <div class="xs muted mt-2">Hinweis: Classic PAT braucht repo + workflow (unter GitHub → Settings → Developer settings).</div>
             </section>
 
-            <!-- 2. APPLE KALENDER (ICLOUD CALDAV + .ICS) -->
+            <!-- 2. FITBIT 24/7 LIVE-TELEMETRIE -->
             <section class="card">
               <div class="flex-between">
                 <div>
-                  <div class="section-kicker">Apple Kalender · 2-Wege Sync &amp; Konflikt-Anpassung</div>
-                  <h2 class="card-title" style="margin-top:3px;">iCloud CalDAV &amp; 1-Klick .ics</h2>
-                </div>
-                <span class="tag ${LIVE_CALENDAR.icloud_status === 'connected' ? 'sage' : 'slate'}">${LIVE_CALENDAR.icloud_status === 'connected' ? 'iCloud aktiv ✓' : '.ics sofort bereit'}</span>
-              </div>
-              <p class="small muted mt-2">
-                Trägst du Termine in deinem Apple Kalender ein oder verschiebst eine Einheit, erkennt der Sync die Überschneidung und legt Training bzw. Lernblöcke automatisch auf freie Zeitfenster um.
-              </p>
-
-              <div class="form-row mt-3">
-                <button type="button" class="cta-pill sm" onclick="exportIcs(todayLocalIso(), 14)">📥 14 Tage in Apple Kalender (.ics)</button>
-                <button type="button" class="cta-pill soft sm" onclick="exportIcs(todayLocalIso(), 35, 'Phil_Daily_OS_Monat.ics')">📥 35 Tage (.ics)</button>
-              </div>
-              ${pagesIcsUrl ? `<div class="xs muted mt-2">Abo-URL für iPhone (Kalender → Kalenderabo): <code>${esc(pagesIcsUrl)}</code></div>` : ''}
-
-              ${isLoc ? `
-                <form class="stack-sm mt-3 card-soft" onsubmit="saveAndSyncIcloudLocal(event)">
-                  <div class="section-kicker">2-Wege iCloud CalDAV direkt verbinden (PC-Server)</div>
-                  <div class="grid-2-md" style="gap:8px;">
-                    <input type="email" id="ic-email" class="inp" placeholder="Apple-ID (E-Mail)" />
-                    <input type="password" id="ic-pass" class="inp" placeholder="App-Passwort (account.apple.com)" autocomplete="off" />
-                  </div>
-                  <div class="form-row">
-                    <input type="text" id="ic-cal" class="inp" style="flex:1 1 160px;" placeholder="Kalendername (leer = Standard)" />
-                    <button type="submit" class="cta-pill sm">↻ Mit Apple Kalender synchronisieren</button>
-                  </div>
-                  <div id="ic-msg" class="xs muted">${LIVE_CALENDAR.icloud_error ? 'Hinweis: ' + esc(LIVE_CALENDAR.icloud_error) : (LIVE_CALENDAR.updated ? 'Letzter Stand: ' + esc(LIVE_CALENDAR.updated) : '')}</div>
-                </form>` : `
-                <div class="card-soft xs muted mt-3">
-                  Für automatischen 24/7 2-Wege iCloud-Sync hinterlege einfach <code>ICLOUD_EMAIL</code>, <code>ICLOUD_APP_PASSWORD</code> (erstellt unter <em>account.apple.com</em>) und optional <code>ICLOUD_CALENDAR_NAME</code> als GitHub Actions Secrets. Termine kannst du auch jederzeit offline im Tab <strong>Kalender → + Termin</strong> für sofortigen Konflikt-Check eintragen!
-                </div>`}
-
-              ${(LIVE_CALENDAR.adaptations || []).length ? `
-                <div class="stack-sm mt-3">
-                  <div class="section-kicker">Erkannte Kalender-Anpassungen</div>
-                  ${LIVE_CALENDAR.adaptations.slice(0, 6).map(a => `<div class="why-box amber"><strong>${esc(a.title)}:</strong> ${esc(a.reason)}</div>`).join('')}
-                </div>` : ''}
-            </section>
-
-            <!-- 3. BLUTDRUCK-PROTOKOLL -->
-            <section class="card">
-              <div class="flex-between">
-                <div>
-                  <div class="section-kicker">Herz-Kreislauf &amp; Schutzregeln</div>
-                  <h2 class="card-title" style="margin-top:3px;">Blutdruck-Protokoll</h2>
-                </div>
-                <span class="tag ${bpCls ? bpCls.tone : ''}">${bpCls ? esc(bpCls.label) : 'Noch kein Wert'}</span>
-              </div>
-              <div class="metric-strip">
-                <div class="metric-chip"><small>Letzte Messung</small><strong>${bpLatest ? `${bpLatest.sys}/${bpLatest.dia}` : '–/–'}</strong></div>
-                <div class="metric-chip"><small>7-Tage-Schnitt</small><strong>${bpAvg ? `${bpAvg.sys}/${bpAvg.dia}` : '–/–'}</strong></div>
-                <div class="metric-chip"><small>Pulsdruck (7T)</small><strong>${bpAvg ? bpAvg.pp + ' mmHg' : '–'}</strong></div>
-              </div>
-              <form class="form-row mt-3" onsubmit="submitBp(event)">
-                <input type="number" inputmode="numeric" id="bp-sys" class="inp inp-num" min="70" max="260" placeholder="SYS" required />
-                <span style="font-weight:700;color:var(--muted);">/</span>
-                <input type="number" inputmode="numeric" id="bp-dia" class="inp inp-num" min="40" max="160" placeholder="DIA" required />
-                <select id="bp-slot" class="sel" style="width:auto;">
-                  <option value="Morgens" ${defSlot === 'Morgens' ? 'selected' : ''}>Morgens</option>
-                  <option value="Abends" ${defSlot === 'Abends' ? 'selected' : ''}>Abends</option>
-                  <option value="Ruhe">Ruhe</option>
-                </select>
-                <input type="text" id="bp-note" class="inp" style="flex:1 1 160px;" placeholder="Notiz (z. B. Ø 2./3. Messung)" />
-                <button type="submit" class="cta-pill sm">Speichern</button>
-              </form>
-              ${bpEntries.length ? `
-                <div class="stack-sm mt-3">
-                  ${bpEntries.slice(0, 8).map(e => {
-                    const ec = bpClassify(e.sys, e.dia);
-                    return `
-                      <div class="card-soft flex-between" style="padding:9px 13px;">
-                        <div>
-                          <span class="tag ${ec.tone}">${e.sys}/${e.dia}</span>
-                          <span class="small" style="margin-left:8px;font-weight:600;">${dmShort(e.date)} ${esc(e.time)} · ${esc(e.slot)}</span>
-                          ${e.note ? `<div class="xs muted" style="margin-top:2px;">${esc(e.note)}</div>` : ''}
-                        </div>
-                        <button type="button" class="cta-pill soft sm" style="padding:4px 10px;" onclick="deleteBp('${escAttrJs(e.id)}')">×</button>
-                      </div>`;
-                  }).join('')}
-                </div>` : ''}
-            </section>
-
-            <!-- 4. FITBIT 24/7 LIVE-TELEMETRIE -->
-            <section class="card">
-              <div class="flex-between">
-                <div>
-                  <div class="section-kicker">Google Health API v4 · 24/7</div>
+                  <div class="section-kicker">Google Health API v4 · Erholung &amp; Gewicht</div>
                   <h2 class="card-title" style="margin-top:3px;">Fitbit Telemetrie</h2>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -4417,48 +3871,92 @@ let LIVE_FITBIT = {
               </div>
               <div class="metric-strip">
                 <div class="metric-chip"><small>Ruhepuls / HRV</small><strong>${fbRec && fbRec.resting_hr_bpm != null ? fbRec.resting_hr_bpm + ' bpm' : '–'} · ${fbRec ? fmtNum(fbRec.hrv_avg_ms) + ' ms' : '–'}</strong></div>
-                <div class="metric-chip"><small>Schlaf (Deep / REM)</small><strong>${fbRec ? fmtNum(fbRec.sleep_hours) + ' h' : '–'} <span class="xs muted">${fbRec && fbRec.deep_min ? `(${fbRec.deep_min}'/${fbRec.rem_min}')` : ''}</span></strong></div>
-                <div class="metric-chip"><small>24h Verbrauch / Gewicht</small><strong>${fbEn && fbEn.calories_burned_kcal != null ? fmtInt(fbEn.calories_burned_kcal) + ' kcal' : '–'} · ${fbW ? fmtNum(fbW.weight_kg) + ' kg' : '–'}</strong></div>
+                <div class="metric-chip"><small>Schlaf</small><strong>${fbRec ? fmtNum(fbRec.sleep_hours) + ' h' : '–'}</strong></div>
+                <div class="metric-chip"><small>Gewicht / Verbrauch</small><strong>${fbW ? fmtNum(fbW.weight_kg) + ' kg' : '–'} · ${fbEn && fbEn.calories_burned_kcal != null ? fmtInt(fbEn.calories_burned_kcal) + ' kcal' : '–'}</strong></div>
               </div>
               <div class="stack-sm mt-3">
                 ${(LIVE_FITBIT.workouts || []).slice(0, 5).map(a => `
-                  <div class="card-soft flex-between" style="padding:9px 13px;">
-                    <div><strong>${esc(a.name)}</strong> <span class="xs muted">· ${dmShort(a.date)} ${esc(a.start_time)} · ${fmtNum(a.duration_min)} Min</span></div>
-                    <span class="tag sage">Ø ${a.avg_hr_bpm || '–'} bpm · ${a.calories_kcal || '–'} kcal</span>
+                  <div class="card-soft flex-between" style="padding:8px 12px;">
+                    <div><strong>${esc(a.name)}</strong> <span class="xs muted">· ${dmShort(a.date)} ${esc(a.start_time)} · ${fmtNum(a.duration_min)}'</span></div>
+                    <span class="tag sage">Ø ${a.avg_hr_bpm || '–'} bpm</span>
                   </div>`).join('')}
               </div>
               <div class="xs muted mt-2">Stand: ${esc(LIVE_FITBIT.updated)}</div>
             </section>
 
-            <!-- 5. 60K HAUSRUNDE ULTRA + VDOT + REGELN -->
+            <!-- 3. APPLE KALENDER (.ICS) -->
             <section class="card">
-              <div class="section-kicker">Woche 28 · Pfingstsamstag 15.05.2027</div>
-              <h2 class="card-title" style="margin-top:3px;">60-km-Hausrunden-Ultra (6 × 10 km)</h2>
-              <div class="loop-tabs mt-3">
-                ${ULTRA_LOOPS.map((u, i) => `<button type="button" class="loop-btn ${i === curUltraLoop ? 'active' : ''}" onclick="setUltraLoop(${i})">${esc(u.r)}<div class="xs" style="opacity:0.78;">${esc(u.km)}</div></button>`).join('')}
+              <div class="flex-between">
+                <div>
+                  <div class="section-kicker">Apple Kalender Export</div>
+                  <h2 class="card-title" style="margin-top:3px;">Kalender (.ics)</h2>
+                </div>
+                <span class="tag ${LIVE_CALENDAR.icloud_status === 'connected' ? 'sage' : 'slate'}">${LIVE_CALENDAR.icloud_status === 'connected' ? 'iCloud aktiv ✓' : 'Bereit'}</span>
               </div>
-              <div class="card-soft stack-sm">
-                <div class="flex-between"><strong>${esc(curLoop.r)} · ${esc(curLoop.km)}</strong><span class="tag sage">${esc(curLoop.tag)}</span></div>
-                <div class="small"><strong>Unterwegs (km +5):</strong> ${esc(curLoop.mid)}</div>
-                <div class="small"><strong>Haustür Pit-Stop:</strong> ${esc(curLoop.stop)}</div>
+              <div class="form-row mt-3">
+                <button type="button" class="cta-pill sm" onclick="exportIcs(todayLocalIso(), 14)">📥 14 Tage in Apple Kalender (.ics)</button>
+                <button type="button" class="cta-pill soft sm" onclick="exportIcs(todayLocalIso(), 35, 'Phil_Daily_OS_Monat.ics')">📥 35 Tage (.ics)</button>
               </div>
+              ${pagesIcsUrl ? `<div class="xs muted mt-2">Abo-URL: <code>${esc(pagesIcsUrl)}</code></div>` : ''}
+              ${isLoc ? `
+                <details class="mt-3 card-soft">
+                  <summary class="small">Optional: iCloud CalDAV 2-Wege verbinden ▾</summary>
+                  <form class="stack-sm mt-2" onsubmit="saveAndSyncIcloudLocal(event)">
+                    <div class="grid-2-md" style="gap:8px;">
+                      <input type="email" id="ic-email" class="inp" placeholder="Apple-ID (E-Mail)" />
+                      <input type="password" id="ic-pass" class="inp" placeholder="App-Passwort" autocomplete="off" />
+                    </div>
+                    <div class="form-row">
+                      <input type="text" id="ic-cal" class="inp" style="flex:1 1 160px;" placeholder="Kalendername (leer = Standard)" />
+                      <button type="submit" class="cta-pill sm">↻ Synchronisieren</button>
+                    </div>
+                    <div id="ic-msg" class="xs muted">${LIVE_CALENDAR.icloud_error ? esc(LIVE_CALENDAR.icloud_error) : ''}</div>
+                  </form>
+                </details>` : ''}
             </section>
 
+            <!-- 4. ALLE 7 KLAUSURTERMINE -->
             <section class="card">
               <details>
-                <summary class="card-title" style="font-size:16px;">VDOT-Stufen &amp; Wenn → Dann Coach-Regeln ▾</summary>
-                <div class="mt-3">
-                  <div class="section-kicker" style="margin-bottom:8px;">Aktive VDOT-Pace-Stufe</div>
-                  <div class="form-row">
-                    ${[['auto', 'Automatisch je Woche']].concat(Object.keys(PS).map(k => [k, `${k}: ${PS[k].lab}`])).map(([k, lbl]) => {
-                      const act = (k === 'auto' && !USER.settings.vdot_override) || USER.settings.vdot_override === k;
-                      return `<button type="button" class="cta-pill sm ${act ? '' : 'soft'}" onclick="setVdot('${k}')">${esc(lbl)}</button>`;
-                    }).join('')}
+                <summary class="card-title" style="font-size:16px;">Alle 7 Klausurtermine (WiSe 26/27) ▾</summary>
+                <div class="stack-sm mt-3">
+                  ${EXAMS.map(ex => {
+                    const dl = daysUntilIso(ex.date);
+                    return `
+                      <div class="card-soft flex-between" style="padding:9px 12px;">
+                        <div>
+                          <strong>${esc(ex.name)}</strong> <span class="xs muted">(${esc(ex.code)})</span>
+                          <div class="xs muted">${esc(ex.dateLabel)} · ${esc(ex.time)} · Frist: ${esc(ex.regUntil)}</div>
+                        </div>
+                        <span class="tag ${dl >= 0 && dl <= 14 ? 'terra' : 'slate'}">${dl >= 0 ? 'in ' + dl + ' T' : '✓'}</span>
+                      </div>`;
+                  }).join('')}
+                </div>
+              </details>
+            </section>
+
+            <!-- 5. KNIE-MODUS & VDOT -->
+            <section class="card">
+              <details>
+                <summary class="card-title" style="font-size:16px;">Knie-Modus &amp; Pace-Stufe (VDOT) ▾</summary>
+                <div class="stack-sm mt-3">
+                  <div>
+                    <div class="xs muted" style="margin-bottom:6px;font-weight:600;">Knie-Modus (W1–W8)</div>
+                    <div class="seg-pills">
+                      <button type="button" class="${km === 'run' ? 'active' : ''}" onclick="setKneeMode('run')">Laufen</button>
+                      <button type="button" class="${km === 'bike' ? 'active' : ''}" onclick="setKneeMode('bike')">Rad Z2</button>
+                      <button type="button" class="${km === 'reintro' ? 'active' : ''}" onclick="setKneeMode('reintro')">Walk/Run + Rad</button>
+                    </div>
                   </div>
-                  <div class="section-kicker mt-4" style="margin-bottom:6px;">Wenn → Dann Regeln</div>
-                  <table class="tbl">
-                    <tbody>${RULES.map(r => `<tr><td style="width:42%;color:var(--muted);">${esc(r[0])}</td><td><strong>${esc(r[1])}</strong></td></tr>`).join('')}</tbody>
-                  </table>
+                  <div>
+                    <div class="xs muted" style="margin-bottom:6px;font-weight:600;">Aktive VDOT-Pace-Stufe</div>
+                    <div class="form-row">
+                      ${[['auto', 'Auto']].concat(Object.keys(PS).map(k => [k, `${k}: ${PS[k].lab}`])).map(([k, lbl]) => {
+                        const act = (k === 'auto' && !USER.settings.vdot_override) || USER.settings.vdot_override === k;
+                        return `<button type="button" class="cta-pill sm ${act ? '' : 'soft'}" onclick="setVdot('${k}')">${esc(lbl)}</button>`;
+                      }).join('')}
+                    </div>
+                  </div>
                 </div>
               </details>
             </section>
@@ -4468,24 +3966,15 @@ let LIVE_FITBIT = {
       // =====================================================================
       // 11. MAIN RENDER & BOOTSTRAP
       // =====================================================================
-      function updateDockBadge() {
-        const openDump = (USER.brain_dump.items || []).filter(x => x.status === 'open').length;
-        const b = document.getElementById('dock-kopf-badge');
-        if (b) {
-          b.textContent = String(openDump);
-          b.style.display = openDump > 0 ? 'inline-flex' : 'none';
-        }
-      }
+      function updateDockBadge() {}
 
       function render() {
         const root = document.getElementById('app-root');
         if (!root) return;
-        updateDockBadge();
-        if (curTab === 'heute') root.innerHTML = renderHeute();
-        else if (curTab === 'kalender') root.innerHTML = renderKalender();
-        else if (curTab === 'lernen') root.innerHTML = renderLernen();
-        else if (curTab === 'kopf') root.innerHTML = renderKopfFrei();
-        else root.innerHTML = renderStatus();
+        if (curTab === 'tag') root.innerHTML = renderTag();
+        else if (curTab === 'woche') root.innerHTML = renderWoche();
+        else if (curTab === 'monat') root.innerHTML = renderMonat();
+        else root.innerHTML = renderSync();
       }
 
       applyTheme(USER.settings.theme || 'light');
@@ -4497,7 +3986,7 @@ let LIVE_FITBIT = {
       }
 
       if (location.hash === '#fitbit-connected') {
-        setTab('status');
+        setTab('sync');
         setTimeout(() => { if (window.syncFitbitLive) window.syncFitbitLive(); }, 250);
       }
 
@@ -4518,7 +4007,7 @@ let LIVE_FITBIT = {
                     private_data_repo: cfg.private_data_repo || '',
                     token: cur.token || ''
                   });
-                  if (curTab === 'status') render();
+                  if (curTab === 'sync') render();
                 }
               }
             })
